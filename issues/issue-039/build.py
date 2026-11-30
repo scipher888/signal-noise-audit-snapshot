@@ -437,7 +437,6 @@ def site_header(depth: str, variant: str = "shell") -> str:
       </div>
       <nav class="sn-nav" aria-label="Signal &amp; Noise"><a href="https://www.signalandnoise.email/about/">About</a> <a href="https://www.signalandnoise.email/subscribe/">Follow</a></nav>
     </div>
-    <nav class="sn-subnav" aria-label="The World Behind the Words"><a href="{depth}world/">World Behind the Words</a><span class="sn-sep" aria-hidden="true">&middot;</span><a href="{depth}signal-noise/">Publication</a><span class="sn-sep" aria-hidden="true">&middot;</span><a href="{depth}issues/" aria-current="page">Issues</a></nav>
   </div>
 </header>"""
 
