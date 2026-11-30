@@ -44,6 +44,13 @@
   border-bottom: 1px solid rgba(16, 40, 58, 0.14);
 }
 
+.sn-mastheads {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
 .sn-masthead {
   display: inline-flex;
   align-items: center;
@@ -60,6 +67,20 @@
 .sn-masthead:hover {
   color: #10283a;
   text-decoration: none;
+}
+
+.sn-masthead[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: #f3ca79;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.32em;
+}
+
+.sn-masthead-sep {
+  color: rgba(16, 40, 58, 0.25);
+  font-weight: 400;
+  font-size: 1rem;
+  user-select: none;
 }
 
 .sn-masthead .sn-mark {
