@@ -742,7 +742,19 @@ def source_index(page_dir: str) -> str:
 
 
 DECISION_QUOTES = {
-    "request": "For the machine only essay, let’s use the following question: “Can AI actually make learning and keeping up with complicated, boring subjects fun? If so, how?”",
+    'request': 'For the machine only essay, let’s use the following question: “Can AI actually make learning and keeping up with complicated, boring subjects fun? If so, how?”',
+    'claim_script': "Yes, let's include a claim-checking script.",
+    'link_gpt_neon': 'Can you provide a link to the human author/AI GPT and Neon essays here too?',
+    'link_gpt': 'Oh, and the GPT human/author essay please.',
+    'link_fable': "Sorry, meant the Claude fable human/AI essay (since you already linked GPT's)",
+    'selection': "Agree with Muse for the human/AI essay. Muses' inventions are close enough to reality I think we can leave them (artistic license). If it doesn't break anything, let's also include (from the borrowings you mentioned) - • Fables short take on 18th-century Society of Dilettanti • Astra's beat on making shorts and memes. Also, let's tweak the following: Borrow Title: In praise of the AI Dilettante. Change 'something I could not have built two years ago' to 'something I could not have built without AI'. Change 'Al is ushering in the age of the dilettante - and we should stop treating that word as an insult.' to something closer to: Al is ushering in the age of the dilettante - in the very best sense of this word. Change 'Rational people opted out.' to something closer to 'Rational people sometimes opt out.'",
+    'cut_fable': 'Let’s cut Fable’s short take (excellent but ruins the flow). And change “But the answer is not to sneer at dilettantism. It is to practice it honestly. The good dilettante knows exactly what they are: an amateur in the original sense, someone motivated by love or curiosity rather than profession.” To “But the good dilettante knows exactly what they are: an amateur in the original sense, someone motivated by love or curiosity rather than profession.” and see where our word count is.',
+    'spoils_weakens': 'Let’s just change “spoils” to “weakens” in this part: “Here is the detail that spoils my efficiency pitch:” And lock it as-is despite being a little over the limit.',
+    'proceed': 'Excellent. Please proceed.',
+    'verify_models': 'Wait, can you verify these are the models still running out audits?',
+    'use_sol_neon': 'Let’s use GPT 6.2 Sol (med) and Gemini Neon (med)  the audits…',
+    'sol_supervision': 'I should have updated you, but GPT 6.2 Sol can be excellent (with supervision) and auditing is one of its strong points….',
+    'ruling_a': 'Ruling A for both essays',
 }
 
 AUTHOR_LABEL = "The author"
@@ -841,27 +853,29 @@ def conversation_thread(page: str) -> str:
     parts.append(_ai(GROK + " · machine recommendation",
                      "<p>Recommended Claude Fable 5.2, unchanged.</p>"
                      + _artifact("Recommendation note", P("development/machine-comparison.md"), "machine-comparison")))
-    parts.append(_human(
-        "selection · about 9:12 PM",
-        "<p>The author chose Muse Wonder as the author-essay base, borrowed Gemini 4 Neon’s title and dek, accepted Muse’s invented personal details as artistic license, and asked for a redline that folded in Astra’s shorts-and-memes beat and, at that stage, a Fable Society of Dilettanti paragraph, with specified wording edits.</p>",
-        described=True, anchor="selection"))
+    parts.append(_human("follow-up · after the drafts", _esc_quote(DECISION_QUOTES["claim_script"])))
+    parts.append(_human("follow-up · after the drafts", _esc_quote(DECISION_QUOTES["link_gpt_neon"])))
+    parts.append(_human("follow-up · after the drafts", _esc_quote(DECISION_QUOTES["link_gpt"])))
+    parts.append(_human("follow-up · after the drafts", _esc_quote(DECISION_QUOTES["link_fable"])))
+    parts.append(_human("selection · about 9:12 PM", _esc_quote(DECISION_QUOTES["selection"]), anchor="selection"))
     parts.append(_ai(GROK + " · redline",
-                     "<p>A merged redline from the Muse draft, with the requested insertions and wording edits. Body length exceeded the 800–1,200 request once both insertions were kept; the overage was reported rather than silently cut.</p>"
+                     _esc_quote('Merged draft at 1,339 words (139 over cap); "in the very best sense of the word"; "Rational people sometimes opted out" (past tense kept); Dilettanti facts: 1734 conventional, Walpole wrote "in Italy". Suggested three trims.')
                      + _artifact("Merged redline (clean)", P("development/revision-history/muse-merged-v1.md"), "revisions")
                      + _artifact("Merged redline (marked)", P("development/revision-history/muse-merged-v1-redline.md"), "rev-redline")))
-    parts.append(_human(
-        "freeze approval · about 9:31 PM",
-        "<p>The author approved the freezes and said to proceed with the audit. The frozen author essay is the Muse base plus the Astra shorts-and-memes beat, Neon’s title and dek, and the author’s edits. A Fable Dilettanti paragraph considered in the redline was cut from the freeze. The machine essay is Claude Fable 5.2, unchanged.</p>",
-        described=True, anchor="approval"))
+    parts.append(_human("redline review · after 9:12 PM", _esc_quote(DECISION_QUOTES["cut_fable"])))
+    parts.append(_ai(GROK + " · redline edits", _esc_quote('Both edits in; 1,233 words, 33 over. Offered small trims or leaving it slightly over.')))
+    parts.append(_human("lock request · about 9:31 PM", _esc_quote(DECISION_QUOTES["spoils_weakens"])))
+    parts.append(_ai(GROK + " · freeze", _esc_quote('Locked at 1,233 words with sha256 fingerprint; machine essay (Fable 5.2) locked unchanged. Audit next on go-ahead.')))
+    parts.append(_human("approval · about 9:31 PM", _esc_quote(DECISION_QUOTES["proceed"]), anchor="approval"))
     parts.append(_step(
         f"<b>Author essay frozen</b> about 9:31 PM, 1,233 words of body, sha256 <code>{AUTHOR_HASH}</code>. "
         f"<b>Machine essay frozen</b>, byte-identical to the model output, sha256 <code>{MACHINE_HASH}</code>."
         + _artifact("Frozen author essay", P("essays/author-essay-FROZEN.md"), "freeze"),
         block=True))
-    parts.append(_human(
-        "official Stage C models · about 9:34 PM",
-        "<p>The owner directed that official Stage C use GPT-6.2 Sol (reasoning effort medium) and Gemini 4 Neon (reasoning effort medium), instead of the prior-issue slate (Kimi K3 and Claude Opus 4.1). Prompts, isolation, max_tokens 12,000, and the no-tools setting stayed unchanged. This was the owner’s explicit pick for this official Stage C.</p>",
-        described=True, anchor="stage-c-models"))
+    parts.append(_human("Stage C models · about 9:34 PM", _esc_quote(DECISION_QUOTES["verify_models"]), anchor="stage-c-models"))
+    parts.append(_ai(GROK + " · Stage C slate", _esc_quote('Confirmed Issue 38 used Kimi K3 (high) and Claude Opus 4.1; offered a newer critic.')))
+    parts.append(_human("Stage C models · about 9:34 PM", _esc_quote(DECISION_QUOTES["use_sol_neon"])))
+    parts.append(_human("Stage C models · about 9:34 PM", _esc_quote(DECISION_QUOTES["sol_supervision"])))
     parts.append(_step("Kimi K3 and Claude Opus 4.1 had already returned, four legs in all. Those returns were kept, clearly labeled supplementary, and are not official Stage C."))
     official = [
         ("GPT-6.2 Sol · reasoning medium · official critic of the author essay", "audit/stage-c/humanai-leg-a-gpt-6.2-sol.md"),
@@ -880,10 +894,8 @@ def conversation_thread(page: str) -> str:
     for who, rel in supp:
         parts.append(_ai(who, _artifact("Supplementary objections as returned (not official)", P(rel))))
     parts.append(_step(f"Official Stage C: four calls, each critic shown one freeze; ${AUDIT_COST}, no retries. Findings stay in the audit, not the essays. Grok Bot prepared the source checks and this record."))
-    parts.append(_human(
-        "rulings · 9:54 PM",
-        "<p>Ruling A for both essays: both ship byte-identical to the frozen files, and every nit and Stage C critique goes on the audit pages only. There is no editor’s or correction note above either essay.</p>",
-        described=True, anchor="rulings-message"))
+    parts.append(_ai(GROK + " · audit", _esc_quote('Audit complete: no fabrications; recommended Ruling A for both.')))
+    parts.append(_human("rulings · 9:54 PM", _esc_quote(DECISION_QUOTES["ruling_a"]), anchor="rulings-message"))
     parts.append(_step("Grok Bot opened this audit record and the newsletter pages as pull requests, prepared and not merged. Publication waits for the author. No audio yet."))
     return '<div class="thread" aria-label="Conversation, start to finish">' + "\n".join(parts) + "</div>"
 
@@ -919,7 +931,7 @@ def development_page() -> str:
 <p>Issue 39 is two essays and a source page. The human/AI essay is a Muse Wonder base with a GPT-6.2 Astra shorts-and-memes beat, a Gemini 4 Neon title and dek, and the author&rsquo;s wording edits. The machine essay is Claude Fable 5.2&rsquo;s answer to the author&rsquo;s question, unchanged; none of the machine runs saw the author&rsquo;s brain dump. Official Stage C critics were GPT-6.2 Sol and Gemini 4 Neon, each at reasoning medium, each shown one freeze. Kimi K3 and Claude Opus 4.1 were run first and are kept only as supplementary.</p>
 {PREP_NOTE}
 <p>{html.escape(STATUS)}</p>
-<p><strong>Coverage.</strong> The author&rsquo;s request is quoted from a verbatim excerpt of the machine-only instruction; the greeting at the top of that message is omitted. Later author turns are marked &ldquo;described, not verbatim&rdquo; because they reached the editor as relayed instructions rather than a verbatim transcript. The user-visible editorial thread is included here as those author turns and the editor&rsquo;s delivered artifacts and one-line summaries; chat replies are not invented. Model turns are the full outputs as returned. Exact assistant timestamps are not available. This record shows process and constraint. It does not prove the essays.</p>
+<p><strong>Coverage.</strong> The author&rsquo;s later turns in this record are quoted verbatim, typographic errors included. The issue request quotes a verbatim excerpt of the machine-only instruction; the greeting at the top of that message is omitted. Model turns are the full outputs as returned. Grok Bot&rsquo;s turns are its delivered artifacts and a condensed summary of each; its full chat replies are not reproduced. Exact assistant timestamps are not available. This record shows process and constraint. It does not prove the essays.</p>
 </div>
 <div class="chat-legend" aria-label="Legend">
 <span><i class="k-human" aria-hidden="true"></i> Right, blue: <b>the author</b></span>
@@ -1070,6 +1082,20 @@ def check_pages() -> None:
     for anchor in ["author-fable", "author-astra", "author-neon", "author-muse", "machine-fable", "machine-astra", "machine-neon", "machine-muse", "machine-question", "revisions", "source-material", "alternatives", "decision", "freeze"]:
         if f'id="{anchor}"' not in dev:
             raise SystemExit(f"missing development section {anchor}")
+    if "described, not verbatim" in dev or 'class="turn human described"' in dev:
+        raise SystemExit("described-not-verbatim author turns remain on the development page")
+    if re.search(r"\bSam\b", dev):
+        raise SystemExit("teammate name on the development page")
+    for token in [
+        "a claim-checking script",
+        "running out audits",
+        "Muses' inventions",
+        "Al is ushering",
+        "Ruling A for both essays",
+        "Excellent. Please proceed.",
+    ]:
+        if token not in html.unescape(dev):
+            raise SystemExit(f"verbatim author wording missing from development page: {token}")
     if str(COST_TOTAL) not in author or str(COST_TOTAL) not in dev or AUDIT_COST not in author:
         raise SystemExit("cost missing")
     if not index_lists_issue(index, 39) or not index_lists_issue(index, 38):
