@@ -3,10 +3,10 @@
 
 Adapted from issues/issue-037/build.py (same Markdown renderer, page shells,
 chat-bubble development record and derived index count). Frozen Markdown
-hashes are checked and never rewritten. Issue 39 is prepared, not published:
-its newsletter pages sit on an unmerged Signal & Noise web branch and it has
-no audio. The source page is the author's own brain dump, all of it written
-without AI, with one private link removed at the author's request.
+hashes are checked and never rewritten. Issue 39 is live: its three newsletter
+companions were merged (web PR 125) and it has no audio. The source page is
+the author's own brain dump, all of it written without AI, published verbatim
+with its typo.
 
     python3 issues/issue-039/build.py
     python3 issues/issue-039/build.py --check
@@ -47,13 +47,16 @@ QUESTIONS = (
     "Can AI actually make learning and keeping up with complicated, boring subjects fun? If so, how?",
 )
 
-STATUS = (
-    "Prepared November 29, 2026 (PT) for the author's review. Not published. "
-    "Rulings recorded: Ruling A for both essays (November 29, 2026, 9:54 PM PT). "
-    "Both ship byte-identical to the frozen files. Every nit and Stage C critique stays on the audit pages. "
-    "There is no editor's or correction note above either essay."
+RULING = (
+    "Rulings confirmed November 29, 2026: Ruling A for both essays "
+    "(November 29, 2026, 9:54 PM PT). Both ship byte-identical to the frozen files. "
+    "Every nit and Stage C critique stays on the audit pages. "
+    "There is no editor's or correction note above either essay. "
+    "The author then merged the Issue 39 pull requests (this record, PR 58, at 10:22:28 PM PST; "
+    "the newsletter pages, PR 125, at 10:22:43 PM PST)."
 )
-RULING = STATUS
+STATUS = RULING
+WEB_MERGE = "1e7ce159e413a227df2b8d513f6c803db6ce47bd"
 
 
 
@@ -382,11 +385,17 @@ def nav_bottom(page: str) -> str:
 
 
 PREP_NOTE = (
-    "<p><strong>Prepared, not published.</strong> "
-    "The three newsletter pages linked here are on an unmerged Signal &amp; Noise web branch. "
-    "Until the author approves publication and that change is merged, those links do not resolve. "
+    "<p><strong>The essay companions are live.</strong> "
+    "Signal &amp; Noise web pull request 125 was merged November 29, 2026, 10:22:43 PM PST, "
+    f"commit <code>{WEB_MERGE}</code>. "
+    "Rechecked for this record at about 10:26 PM PST: each of the three pages returned HTTP 200, "
+    "and the essay text on each live page rebuilds to its freeze hash. "
+    "The source page reproduces the published brain dump, written without AI, typo kept. "
+    "This audit record is the inspection surface for those live pages. "
     "No audio exists for Issue 39.</p>"
 )
+
+LIVE_MARK = "The essay companions are live."
 
 RULING_BLOCK = f"""<div class="callout coral" id="ruling"><p>{html.escape(STATUS)}</p>
 <ul>
@@ -395,6 +404,7 @@ RULING_BLOCK = f"""<div class="callout coral" id="ruling"><p>{html.escape(STATUS
 <li>Official Stage C critics were GPT-6.2 Sol (reasoning medium) and Gemini 4 Neon (reasoning medium). Kimi K3 and Claude Opus 4.1 were run first and are kept only as supplementary, clearly labeled, and are not official Stage C.</li>
 <li>Source checks and Stage C objections live only in this audit; the newsletter pages carry no corrective note above either essay. None is blocking under the floor definition, and none is described as a pass.</li>
 <li>No audio exists for Issue 39.</li>
+<li>The dual audit, Stage C synthesis and execution method were written before publication. Their pre-publication status sentences are historical. The rulings closed those choices; they did not withdraw any finding.</li>
 </ul>
 <p>This is an editorial disposition. It does not certify that the essays are true.</p></div>"""
 
@@ -451,7 +461,7 @@ def site_footer(depth: str) -> str:
       </div>
       <div class="footer-bottom">
         <a class="author-byline" href="https://scipher888.github.io/synthia-cipher/"><span class="cipher-glyph" aria-hidden="true"></span> by Synthia Cipher</a>
-        <span>Public snapshot &middot; November 2026 &middot; prepared for review</span>
+        <span>Public snapshot &middot; November 2026 &middot; essay companions live</span>
       </div>
     </div>
   </footer>"""
@@ -516,7 +526,7 @@ def author_page() -> str:
   <link rel="icon" href="../../favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Audit for Signal &amp; Noise Issue 39, {html.escape(AUTHOR_TITLE)}: source checks on the tutoring studies, official Stage C objections, and a full audit of the machine essay. Prepared for review.">
+  <meta name="description" content="Audit for Signal &amp; Noise Issue 39, {html.escape(AUTHOR_TITLE)}: source checks on the tutoring studies, official Stage C objections, and a full audit of the machine essay. Rulings confirmed. Essay companions are live.">
   <title>Issue 39 Audit - {html.escape(AUTHOR_TITLE)}</title>
   <link rel="stylesheet" href="../../assets/styles.css?v={CSS_V}">
   <script src="../../assets/site.js?v={JS_V}" defer></script>
@@ -674,8 +684,8 @@ def machine_essay_page() -> str:
 <p class="dek"><em>{html.escape(MACHINE_DEK)}</em></p>
 {provenance_aside("../")}
 {nav_top("machine-essay")}
-<div class="note"><p><strong>About this piece.</strong> This is a machine essay. It is not a second front door, and it is not a correction of the author&rsquo;s essay. Signal &amp; Noise stands behind the human/AI essay <a href="{AUTHOR_WEB}"><em>{html.escape(AUTHOR_TITLE)}</em></a>. This page is the inspection copy of freeze <code>machine-essay-FROZEN-v1.0</code>. Findings live on <a href="audit/">its audit</a>. The development record is <a href="../development/">the conversation behind this</a>. The newsletter page will be <a href="{MACHINE_WEB}">{html.escape(MACHINE_TITLE)}</a>.</p></div>
-<div class="note">{PREP_NOTE}<p>{html.escape(RULING)} The text below is the freeze, with the Markdown heading and dek markers removed and no other wording change.</p></div>
+<div class="note"><p><strong>About this piece.</strong> This is a machine essay. It is not a second front door, and it is not a correction of the author&rsquo;s essay. Signal &amp; Noise stands behind the human/AI essay <a href="{AUTHOR_WEB}"><em>{html.escape(AUTHOR_TITLE)}</em></a>. This page is the inspection copy of freeze <code>machine-essay-FROZEN-v1.0</code>. Findings live on <a href="audit/">its audit</a>. The development record is <a href="../development/">the conversation behind this</a>. The newsletter page is <a href="{MACHINE_WEB}">{html.escape(MACHINE_TITLE)}</a>.</p></div>
+<div class="note">{PREP_NOTE}<p>{html.escape(RULING)} The newsletter page is live and matches this freeze. The text below is the freeze, with the Markdown heading and dek markers removed and no other wording change.</p></div>
 {body}
 <div class="note"><p><strong>Attribution.</strong> Machine essay. Written by Claude Fable 5.2 (<code>anthropic/claude-fable-5.2</code> via OpenRouter, reasoning effort max, max_tokens 48,000) from the question and format instructions alone, in one single-turn run that finished on its first attempt. Grok Bot recommended it from four isolated generations, the author approved it, and nobody edited it. Run cost $1.656800. Freeze sha256 <code>{MACHINE_HASH}</code>. GPT-6.2 Astra, Gemini 4 Neon and Muse Wonder each wrote a separate answer; those are in <a href="../development/#alternatives">the development record</a>.</p></div>
 {nav_bottom("machine-essay")}
@@ -896,7 +906,7 @@ def conversation_thread(page: str) -> str:
     parts.append(_step(f"Official Stage C: four calls, each critic shown one freeze; ${AUDIT_COST}, no retries. Findings stay in the audit, not the essays. Grok Bot prepared the source checks and this record."))
     parts.append(_ai(GROK + " · audit", _esc_quote('Audit complete: no fabrications; recommended Ruling A for both.')))
     parts.append(_human("rulings · 9:54 PM", _esc_quote(DECISION_QUOTES["ruling_a"]), anchor="rulings-message"))
-    parts.append(_step("Grok Bot opened this audit record and the newsletter pages as pull requests, prepared and not merged. Publication waits for the author. No audio yet."))
+    parts.append(_step("Grok Bot opened this audit record and the newsletter pages as pull requests. The author merged them (audit PR 58 at 10:22:28 PM PST; web PR 125 at 10:22:43 PM PST). No audio yet."))
     return '<div class="thread" aria-label="Conversation, start to finish">' + "\n".join(parts) + "</div>"
 
 
@@ -925,7 +935,7 @@ def development_page() -> str:
 <body>
 <p class="kicker">The World Behind the Words &middot; Issue 39 &middot; Extended Development Record</p>
 <h1>Extended Development Record — {html.escape(AUTHOR_TITLE)}</h1>
-<p class="lede">Issue 39, November 29, 2026. The conversation behind both essays, start to finish: what the author said, what each model returned, and what the editor did. Prepared for review; not published. No audio.</p>
+<p class="lede">Issue 39, November 29, 2026. The conversation behind both essays, start to finish: what the author said, what each model returned, and what the editor did. The essay companions are live. No audio.</p>
 {nav_top("development")}
 <div class="frame"><span class="frame-name">Read first — what this record is</span>
 <p>Issue 39 is two essays and a source page. The human/AI essay is a Muse Wonder base with a GPT-6.2 Astra shorts-and-memes beat, a Gemini 4 Neon title and dek, and the author&rsquo;s wording edits. The machine essay is Claude Fable 5.2&rsquo;s answer to the author&rsquo;s question, unchanged; none of the machine runs saw the author&rsquo;s brain dump. Official Stage C critics were GPT-6.2 Sol and Gemini 4 Neon, each at reasoning medium, each shown one freeze. Kimi K3 and Claude Opus 4.1 were run first and are kept only as supplementary.</p>
@@ -964,7 +974,7 @@ def development_page() -> str:
 """
 
 
-INDEX_ROW = """          <article class="issue-row" data-issue-row data-status="complete" data-search="39 issue 39 in praise of the ai dilettante the tutor who never sighs dilettante tutoring bloom kestin bastani source material prepared for review machine companion machine-version issue-039-source-material">
+INDEX_ROW = """          <article class="issue-row" data-issue-row data-status="complete" data-search="39 issue 39 in praise of the ai dilettante the tutor who never sighs dilettante tutoring bloom kestin bastani source material rulings confirmed companions live machine companion machine-version issue-039-source-material">
             <div class="issue-index">39</div>
             <div class="issue-copy"><a href="https://scipher888.github.io/signal-noise-audit-snapshot/issues/issue-039/">In Praise of the AI Dilettante</a></div>
           </article>
@@ -1039,8 +1049,16 @@ def check_pages() -> None:
             raise SystemExit(f"private link or tracking parameter in {name}")
         if "spotify.com" in blob or "Audio companion" in blob:
             raise SystemExit(f"audio link in {name}; Issue 39 has no audio")
-        if "Prepared, not published." not in blob:
-            raise SystemExit(f"prepared status missing in {name}")
+        for stale in ("Prepared, not published", "prepared for review", "Prepared for review", "do not resolve",
+                      "unmerged Signal", "The newsletter page will be", "Publication waits for the author"):
+            if stale in blob:
+                raise SystemExit(f"stale status wording {stale!r} in {name}")
+        if LIVE_MARK not in blob or WEB_MERGE not in blob or "Rulings confirmed November 29, 2026" not in blob:
+            raise SystemExit(f"live-companion status missing in {name}")
+        if "No audio exists for Issue 39" not in blob and "No audio exists" not in blob:
+            # PREP_NOTE and the ruling box keep the no-audio sentence; tolerate "No audio." on short pages
+            if "No audio" not in blob:
+                raise SystemExit(f"no-audio status missing in {name}")
         if blob.count("The conversation behind this") < 2 or blob.count("Source material") < 2:
             raise SystemExit(f"nav incomplete in {name}")
         if "Written without AI</dt>" in blob:

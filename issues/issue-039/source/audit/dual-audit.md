@@ -1,5 +1,7 @@
 # Signal & Noise, Issue 39: dual source and floor audit
 
+*Update after publication: the rulings were confirmed on November 29, 2026, and the essays are live. The status sentences in this document were written before that and are kept as written; they did not withdraw any finding.*
+
 Prepared Nov 29, 2026, about 9:41 PM PT (America/Los_Angeles). Private; not published. Both freezes are unchanged. This is a record of objections and evidence, not a validation.
 
 - Sources: [SOURCE-LOG.md](sources/SOURCE-LOG.md). Methods: [execution method](execution-method.md). Official critic returns: [stage-c-synthesis.md](stage-c-synthesis.md). Claim-script: the supplementary claim-script (author: 2 PASS / 10 NEEDS-HUMAN; machine: 9 PASS / 3 NEEDS-HUMAN; no FAIL).
