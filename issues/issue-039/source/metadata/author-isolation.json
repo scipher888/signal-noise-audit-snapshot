@@ -1,0 +1,44 @@
+{
+  "issue": 39,
+  "stage": "author",
+  "prompt_sha256": "050f4172e1c99f9e6d6c791642e77cac895f6e0c1221988be2754d2249216898",
+  "messages_per_request": 1,
+  "system_prompt": null,
+  "tools": null,
+  "web_search": null,
+  "provider_fallbacks": false,
+  "included": [
+    "user editorial prompt verbatim, with the user brain dump verbatim in place of the placeholder"
+  ],
+  "excluded": [
+    "machine-only question",
+    "other model outputs"
+  ],
+  "runs": [
+    {
+      "label": "claude-fable-5.2",
+      "model": "anthropic/claude-fable-5.2",
+      "reasoning_effort": "max",
+      "max_tokens": 48000
+    },
+    {
+      "label": "gpt-6.2-astra",
+      "model": "openai/gpt-6.2-astra",
+      "reasoning_effort": "max",
+      "max_tokens": 32000
+    },
+    {
+      "label": "gemini-4-neon",
+      "model": "google/gemini-4-neon",
+      "reasoning_effort": "xhigh",
+      "max_tokens": 32000
+    },
+    {
+      "label": "muse-wonder",
+      "model": "meta/muse-wonder",
+      "reasoning_effort": "max",
+      "max_tokens": 32000
+    }
+  ],
+  "created_at_PT": "2026-11-29T19:52:36.526979-08:00"
+}
