@@ -4,9 +4,9 @@
 Adapted from issues/issue-037/build.py (same Markdown renderer, page shells,
 chat-bubble development record and derived index count). Frozen Markdown
 hashes are checked and never rewritten. Issue 39 is live: its three newsletter
-companions were merged (web PR 125) and it has no audio. The source page is
-the author's own brain dump, all of it written without AI, published verbatim
-with its typo.
+companions were merged (web PR 125) and its two Spotify audio companions are
+linked. The source page is the author's own brain dump, all of it written
+without AI, published verbatim with its typo.
 
     python3 issues/issue-039/build.py
     python3 issues/issue-039/build.py --check
@@ -37,6 +37,8 @@ SUPPLEMENTARY_COST = "0.321056776"
 AUTHOR_WEB = "https://www.signalandnoise.email/p/in-praise-of-the-ai-dilettante/"
 MACHINE_WEB = "https://www.signalandnoise.email/p/the-tutor-who-never-sighs/"
 SOURCE_WEB = "https://www.signalandnoise.email/p/issue-039-source-material/"
+AUTHOR_AUDIO = "https://open.spotify.com/episode/37FvQ8Ny2wnOAvlza3PJlT"
+MACHINE_AUDIO = "https://open.spotify.com/episode/0sh3lw5aSSXznofm7qMNz7"
 CSS_V = "de2cc137"
 JS_V = "0c872f22"
 
@@ -348,7 +350,7 @@ def prose_html(rel: str, page_dir: str) -> str:
 
 
 def cnav(page: str) -> str:
-    """Companion nav. Same labels on every Issue 39 surface. No audio exists."""
+    """Companion nav. Same labels on every Issue 39 surface."""
 
     def item(key: str, href: str, label: str) -> str:
         if key == page:
@@ -362,8 +364,8 @@ def cnav(page: str) -> str:
         "development": {"author-audit": "../", "machine-essay": "../machine-version/", "machine-audit": "../machine-version/audit/", "development": ""},
     }[page]
     sep = " &middot; "
-    author = sep.join([item("essay", AUTHOR_WEB, "The essay"), item("author-audit", rel["author-audit"], "The audit")])
-    machine = sep.join([item("machine-essay", rel["machine-essay"], "The essay"), item("machine-audit", rel["machine-audit"], "The audit")])
+    author = sep.join([item("essay", AUTHOR_WEB, "The essay"), f'<a href="{AUTHOR_AUDIO}">Audio companion</a>', item("author-audit", rel["author-audit"], "The audit")])
+    machine = sep.join([item("machine-essay", rel["machine-essay"], "The essay"), f'<a href="{MACHINE_AUDIO}">Audio companion</a>', item("machine-audit", rel["machine-audit"], "The audit")])
     source = item("source", SOURCE_WEB, "The piece")
     convo = item("development", rel["development"], "The conversation behind this")
     return (
@@ -391,8 +393,21 @@ PREP_NOTE = (
     "Rechecked for this record at about 10:26 PM PST: each of the three pages returned HTTP 200, "
     "and the essay text on each live page rebuilds to its freeze hash. "
     "The source page reproduces the published brain dump, written without AI, typo kept. "
-    "This audit record is the inspection surface for those live pages. "
-    "No audio exists for Issue 39.</p>"
+    "This audit record is the inspection surface for those live pages.</p>"
+)
+
+AUDIO_NOTE = (
+    "<p><strong>Audio companions are published Spotify episodes.</strong> "
+    "These are plain canonical links. This record does not embed a player and does not store audio files. "
+    f'<a href="{AUTHOR_AUDIO}">{html.escape(AUTHOR_TITLE)}</a>. '
+    "oEmbed, the canonical page, the embed, and a headless browser load each returned that title on November 29, 2026, about 10:50 PM PST. "
+    "The embed duration field is 281527 ms, which rounds to 4:42. "
+    f'<a href="{MACHINE_AUDIO}">{html.escape(MACHINE_TITLE)}</a>. '
+    "oEmbed, the canonical page, the embed, and a headless browser load each returned that title at the same time. "
+    "The embed duration field is 261256 ms, which rounds to 4:21. "
+    "Both narrations are xAI eve voice at 1.5&times;: title, dek, and the full frozen text, with no added intro or outro. "
+    "As in Issue 38, the machine essay&rsquo;s question-provenance note is on the page and is not spoken. "
+    "The reported API total does not include text-to-speech charges, which the service did not report, and none are added here.</p>"
 )
 
 LIVE_MARK = "The essay companions are live."
@@ -403,7 +418,7 @@ RULING_BLOCK = f"""<div class="callout coral" id="ruling"><p>{html.escape(STATUS
 <li>Machine freeze <code>machine-essay-FROZEN-v1.0</code>, sha256 <code>{MACHINE_HASH}</code>. It is Claude Fable 5.2&rsquo;s essay, unchanged. Its bytes match machine alternative 01.</li>
 <li>Official Stage C critics were GPT-6.2 Sol (reasoning medium) and Gemini 4 Neon (reasoning medium). Kimi K3 and Claude Opus 4.1 were run first and are kept only as supplementary, clearly labeled, and are not official Stage C.</li>
 <li>Source checks and Stage C objections live only in this audit; the newsletter pages carry no corrective note above either essay. None is blocking under the floor definition, and none is described as a pass.</li>
-<li>No audio exists for Issue 39.</li>
+<li>Audio companions are the two published Spotify episode links in the navigation. This repository does not store an audio file.</li>
 <li>The dual audit, Stage C synthesis and execution method were written before publication. Their pre-publication status sentences are historical. The rulings closed those choices; they did not withdraw any finding.</li>
 </ul>
 <p>This is an editorial disposition. It does not certify that the essays are true.</p></div>"""
@@ -547,7 +562,7 @@ def author_page() -> str:
         <div>
           <div class="issue-eyebrow"><p class="eyebrow">Issue 39 &middot; November 29, 2026 &middot; Synthia Cipher</p></div>
           <h1 class="page-title">{html.escape(AUTHOR_TITLE)}</h1>
-          <p class="lede">Audit for Issue 39. Intended issue date: November 29, 2026. Byline: Synthia Cipher. Companions: the <a href="{AUTHOR_WEB}">human/AI essay</a>, the <a href="{MACHINE_WEB}">machine essay</a>, and the <a href="{SOURCE_WEB}">source material</a>, which is the author&rsquo;s own brain dump, written without AI. No audio.</p>
+          <p class="lede">Audit for Issue 39. Intended issue date: November 29, 2026. Byline: Synthia Cipher. Companions: the <a href="{AUTHOR_WEB}">human/AI essay</a>, the <a href="{MACHINE_WEB}">machine essay</a>, and the <a href="{SOURCE_WEB}">source material</a>, which is the author&rsquo;s own brain dump, written without AI. Audio companions are linked above.</p>
           {nav_top("author-audit")}
         </div>
       </div>
@@ -559,6 +574,7 @@ def author_page() -> str:
             <p class="eyebrow">Audit record</p>
             <h2>The essay is the judgment. This page is the inspection surface.</h2>
             {PREP_NOTE}
+            {AUDIO_NOTE}
             <div class="callout mint"><p><strong>Canonicality.</strong> The essay Signal &amp; Noise stands behind is Issue 39, <em>{html.escape(AUTHOR_TITLE)}</em>, by the author. This page is its audit, not a second edition and not a corrected essay. The fact checks live here, at the author&rsquo;s request, so the essay reads as the author chose. The machine essay, <a href="{MACHINE_WEB}">{html.escape(MACHINE_TITLE)}</a>, is a companion; its inspection copy is <a href="machine-version/">on this record</a>. Author freeze sha256 <code>{AUTHOR_HASH}</code> ({author_words} whitespace-delimited words in the Markdown file, title and dek included). Machine freeze sha256 <code>{MACHINE_HASH}</code> ({machine_words} whitespace-delimited words, title and dek included).</p></div>
             {RULING_BLOCK}
           </section>
@@ -711,7 +727,7 @@ def machine_audit_page() -> str:
 <style>{AUDIT_CSS}</style></head><body><div class="wrap">
 {nav_top("machine-audit")}
 <div class="note mint"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 39, <a href="{AUTHOR_WEB}"><em>{html.escape(AUTHOR_TITLE)}</em></a>, by the author. The machine landing is freeze <code>machine-essay-FROZEN-v1.0</code> (sha256 <code>{MACHINE_HASH}</code>). The inspection copy is <a href="../">on this record</a>. The author audit is <a href="../../">here</a>. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
-<div class="note">{PREP_NOTE}</div>
+<div class="note">{PREP_NOTE}{AUDIO_NOTE}</div>
 {ruling}
 <h2 id="audit">Dual audit</h2>
 <p>Machine findings are M1&ndash;M9. Author findings A1&ndash;A10 are in the same document, so neither set is filed only on the other page.</p>
@@ -906,7 +922,8 @@ def conversation_thread(page: str) -> str:
     parts.append(_step(f"Official Stage C: four calls, each critic shown one freeze; ${AUDIT_COST}, no retries. Findings stay in the audit, not the essays. Grok Bot prepared the source checks and this record."))
     parts.append(_ai(GROK + " · audit", _esc_quote('Audit complete: no fabrications; recommended Ruling A for both.')))
     parts.append(_human("rulings · 9:54 PM", _esc_quote(DECISION_QUOTES["ruling_a"]), anchor="rulings-message"))
-    parts.append(_step("Grok Bot opened this audit record and the newsletter pages as pull requests. The author merged them (audit PR 58 at 10:22:28 PM PST; web PR 125 at 10:22:43 PM PST). No audio yet."))
+    parts.append(_step("Grok Bot opened this audit record and the newsletter pages as pull requests. The author merged them (audit PR 58 at 10:22:28 PM PST; web PR 125 at 10:22:43 PM PST)."))
+    parts.append(_step("Grok Bot rendered both essays as local listening copies (xAI eve voice, 1.5&times;). The author listened, approved them, and published both on Spotify. Audio companions are linked from both essays."))
     return '<div class="thread" aria-label="Conversation, start to finish">' + "\n".join(parts) + "</div>"
 
 
@@ -935,11 +952,12 @@ def development_page() -> str:
 <body>
 <p class="kicker">The World Behind the Words &middot; Issue 39 &middot; Extended Development Record</p>
 <h1>Extended Development Record — {html.escape(AUTHOR_TITLE)}</h1>
-<p class="lede">Issue 39, November 29, 2026. The conversation behind both essays, start to finish: what the author said, what each model returned, and what the editor did. The essay companions are live. No audio.</p>
+<p class="lede">Issue 39, November 29, 2026. The conversation behind both essays, start to finish: what the author said, what each model returned, and what the editor did. The essay companions are live. Audio companions are linked above.</p>
 {nav_top("development")}
 <div class="frame"><span class="frame-name">Read first — what this record is</span>
 <p>Issue 39 is two essays and a source page. The human/AI essay is a Muse Wonder base with a GPT-6.2 Astra shorts-and-memes beat, a Gemini 4 Neon title and dek, and the author&rsquo;s wording edits. The machine essay is Claude Fable 5.2&rsquo;s answer to the author&rsquo;s question, unchanged; none of the machine runs saw the author&rsquo;s brain dump. Official Stage C critics were GPT-6.2 Sol and Gemini 4 Neon, each at reasoning medium, each shown one freeze. Kimi K3 and Claude Opus 4.1 were run first and are kept only as supplementary.</p>
 {PREP_NOTE}
+{AUDIO_NOTE}
 <p>{html.escape(STATUS)}</p>
 <p><strong>Coverage.</strong> The author&rsquo;s later turns in this record are quoted verbatim, typographic errors included. The issue request quotes a verbatim excerpt of the machine-only instruction; the greeting at the top of that message is omitted. Model turns are the full outputs as returned. Grok Bot&rsquo;s turns are its delivered artifacts and a condensed summary of each; its full chat replies are not reproduced. Exact assistant timestamps are not available. This record shows process and constraint. It does not prove the essays.</p>
 </div>
@@ -974,7 +992,7 @@ def development_page() -> str:
 """
 
 
-INDEX_ROW = """          <article class="issue-row" data-issue-row data-status="complete" data-search="39 issue 39 in praise of the ai dilettante the tutor who never sighs dilettante tutoring bloom kestin bastani source material rulings confirmed companions live machine companion machine-version issue-039-source-material">
+INDEX_ROW = """          <article class="issue-row" data-issue-row data-status="complete" data-search="39 issue 39 in praise of the ai dilettante the tutor who never sighs dilettante tutoring bloom kestin bastani source material rulings confirmed companions live audio companion spotify machine companion machine-version issue-039-source-material">
             <div class="issue-index">39</div>
             <div class="issue-copy"><a href="https://scipher888.github.io/signal-noise-audit-snapshot/issues/issue-039/">In Praise of the AI Dilettante</a></div>
           </article>
@@ -1047,18 +1065,21 @@ def check_pages() -> None:
             raise SystemExit(f"secret-like or local path in {name}")
         if "dropbox.com" in blob or "rlkey=" in blob or "&amp;s=46" in blob or "?a=" in blob:
             raise SystemExit(f"private link or tracking parameter in {name}")
-        if "spotify.com" in blob or "Audio companion" in blob:
-            raise SystemExit(f"audio link in {name}; Issue 39 has no audio")
+        if blob.count(f'href="{AUTHOR_AUDIO}"') < 2 or blob.count(f'href="{MACHINE_AUDIO}"') < 2:
+            raise SystemExit(f"audio companion links missing in {name}")
+        if blob.count(">Audio companion</a>") != 4:
+            raise SystemExit(f"expected four Audio companion links in {name}")
+        if "open.spotify.com/embed" in blob or "spotify.com/episode/" in blob.replace(AUTHOR_AUDIO, "").replace(MACHINE_AUDIO, ""):
+            raise SystemExit(f"non-canonical or embed Spotify URL in {name}")
+        for stale_audio in ("No audio has been added", "No audio exists", "No audio.", "no audio companion", "Issue 39 has no audio"):
+            if stale_audio in blob:
+                raise SystemExit(f"stale no-audio wording {stale_audio!r} in {name}")
         for stale in ("Prepared, not published", "prepared for review", "Prepared for review", "do not resolve",
                       "unmerged Signal", "The newsletter page will be", "Publication waits for the author"):
             if stale in blob:
                 raise SystemExit(f"stale status wording {stale!r} in {name}")
         if LIVE_MARK not in blob or WEB_MERGE not in blob or "Rulings confirmed November 29, 2026" not in blob:
             raise SystemExit(f"live-companion status missing in {name}")
-        if "No audio exists for Issue 39" not in blob and "No audio exists" not in blob:
-            # PREP_NOTE and the ruling box keep the no-audio sentence; tolerate "No audio." on short pages
-            if "No audio" not in blob:
-                raise SystemExit(f"no-audio status missing in {name}")
         if blob.count("The conversation behind this") < 2 or blob.count("Source material") < 2:
             raise SystemExit(f"nav incomplete in {name}")
         if "Written without AI</dt>" in blob:
@@ -1114,6 +1135,8 @@ def check_pages() -> None:
     ]:
         if token not in html.unescape(dev):
             raise SystemExit(f"verbatim author wording missing from development page: {token}")
+    if "281527" not in author or "261256" not in author:
+        raise SystemExit("audio verification note missing from the author audit")
     if str(COST_TOTAL) not in author or str(COST_TOTAL) not in dev or AUDIT_COST not in author:
         raise SystemExit("cost missing")
     if not index_lists_issue(index, 39) or not index_lists_issue(index, 38):
