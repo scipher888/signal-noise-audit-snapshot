@@ -425,24 +425,17 @@ RULING_BLOCK = f"""<div class="callout coral" id="ruling"><p>{html.escape(STATUS
 
 
 
-def site_header(depth: str) -> str:
-    return f"""<a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="header-cta" href="https://www.signalandnoise.email" target="_blank" rel="noreferrer" aria-label="Read the Signal &amp; Noise newsletter">
-        <span>Read the Newsletter</span>
-        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5m0 0H8m7 0v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="brand" href="{depth}world/" aria-label="The World Behind the Words home">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
-        <span class="brand-copy"><strong>World Behind the Words</strong></span>
-      </a>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="{depth}signal-noise/">Publication</a>
-        <a href="{depth}issues/" aria-current="page">Issues</a>
-      </nav>
+def site_header(depth: str, variant: str = "shell") -> str:
+    skip = '<a class="skip-link" href="#main">Skip to content</a>\n  ' if variant == "shell" else ""
+    return f"""{skip}<header class="sn-site-head sn-site-head--{variant}" data-sn-header="1">
+  <div class="sn-head-inner">
+    <div class="sn-head-row">
+      <a class="sn-masthead" href="https://www.signalandnoise.email/"><svg class="sn-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17.5" r="11.5" fill="none" stroke="#10283a" stroke-width="2.4"/><circle cx="16" cy="17.5" r="6.8" fill="#0e2738"/><circle cx="16" cy="6" r="3.1" fill="#f3ca79"/></svg>Signal &amp; Noise</a>
+      <nav class="sn-nav" aria-label="Signal &amp; Noise"><a href="https://www.signalandnoise.email/daily-state/">Daily State</a> <a href="https://www.signalandnoise.email/archive/">Archive</a> <a href="https://www.signalandnoise.email/about/">About</a> <a href="https://www.signalandnoise.email/subscribe/">Follow</a></nav>
     </div>
-  </header>"""
+    <nav class="sn-subnav" aria-label="The World Behind the Words"><a href="{depth}world/">World Behind the Words</a><span class="sn-sep" aria-hidden="true">&middot;</span><a href="{depth}signal-noise/">Publication</a><span class="sn-sep" aria-hidden="true">&middot;</span><a href="{depth}issues/" aria-current="page">Issues</a></nav>
+  </div>
+</header>"""
 
 
 def site_footer(depth: str) -> str:
@@ -544,6 +537,7 @@ def author_page() -> str:
   <meta name="description" content="Audit for Signal &amp; Noise Issue 39, {html.escape(AUTHOR_TITLE)}: source checks on the tutoring studies, official Stage C objections, and a full audit of the machine essay. Rulings confirmed. Essay companions are live.">
   <title>Issue 39 Audit - {html.escape(AUTHOR_TITLE)}</title>
   <link rel="stylesheet" href="../../assets/styles.css?v={CSS_V}">
+  <link rel="stylesheet" href="../../assets/sn-header.css">
   <script src="../../assets/site.js?v={JS_V}" defer></script>
   <style>
     .issue-record-content h3,.issue-record-content h4{{margin-top:1.6rem}}
@@ -694,7 +688,9 @@ def machine_essay_page() -> str:
 <meta property="og:url" content="https://scipher888.github.io/signal-noise-audit-snapshot/issues/issue-039/machine-version/">
 <meta property="og:image" content="https://www.signalandnoise.email/assets/preview.png?v=09b48f76">
 <meta name="twitter:card" content="summary_large_image">
-<style>{MACHINE_CSS}{PROVENANCE_CSS}</style></head><body><div class="wrap">
+<style>{MACHINE_CSS}{PROVENANCE_CSS}</style>  <link rel="stylesheet" href="../../../assets/sn-header.css">
+</head><body><div class="wrap">
+{site_header("../../../", "inline")}
 <p class="kicker">The World Behind the Words &middot; Issue 39 &middot; The machine&rsquo;s version &middot; a machine essay</p>
 <h1>{html.escape(MACHINE_TITLE)}</h1>
 <p class="dek"><em>{html.escape(MACHINE_DEK)}</em></p>
@@ -724,7 +720,9 @@ def machine_audit_page() -> str:
 <html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Machine audit for Signal &amp; Noise Issue 39, {html.escape(MACHINE_TITLE)}. Every named study checked; no floor defects.">
 <title>Audit of the Machine's Version - {html.escape(MACHINE_TITLE)}</title>
-<style>{AUDIT_CSS}</style></head><body><div class="wrap">
+<style>{AUDIT_CSS}</style>  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+</head><body><div class="wrap">
+{site_header("../../../../", "inline")}
 {nav_top("machine-audit")}
 <div class="note mint"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 39, <a href="{AUTHOR_WEB}"><em>{html.escape(AUTHOR_TITLE)}</em></a>, by the author. The machine landing is freeze <code>machine-essay-FROZEN-v1.0</code> (sha256 <code>{MACHINE_HASH}</code>). The inspection copy is <a href="../">on this record</a>. The author audit is <a href="../../">here</a>. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
 <div class="note">{PREP_NOTE}{AUDIO_NOTE}</div>
@@ -946,10 +944,12 @@ def development_page() -> str:
 <title>Extended Development Record - {html.escape(AUTHOR_TITLE)}</title>
 <link rel="stylesheet" href="../conversation/conversation.css">
 <link rel="stylesheet" href="../../edr-chat.css">
+<link rel="stylesheet" href="../../../assets/sn-header.css">
 <script src="../../edr-chat.js" defer></script>
 <style>body{{max-width:900px}}.frame{{border:1px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;margin:1.2rem 0 1.6rem;background:#fcfcfc}}.frame p{{margin:.45rem 0}}.frame .frame-name{{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}}.session{{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:2.1rem;color:#333}}.cnav{{font-size:.84rem;color:var(--muted);margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}}.cnav.top{{margin:1.4rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid var(--line)}}.cnav dl{{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}}.cnav dt{{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}}.cnav dd{{margin:0}}.cnav .here{{font-weight:600;color:var(--ink)}}@media(max-width:640px){{.cnav dl{{grid-template-columns:1fr;gap:.1rem}}.cnav dt{{margin-top:.7rem}}.cnav dt:first-of-type{{margin-top:0}}}}.table-scroll{{overflow-x:auto}}table{{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}}th,td{{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}}hr{{border:0;border-top:1px solid var(--line);margin:1.4rem 0}}pre.seed{{white-space:pre-wrap;font-family:inherit;margin:.4rem 0}}.visually-hidden{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}@media(max-width:720px){{body{{padding-left:1rem;padding-right:1rem}}}}{SRC_CSS}</style>
 </head>
 <body>
+{site_header("../../../", "inline")}
 <p class="kicker">The World Behind the Words &middot; Issue 39 &middot; Extended Development Record</p>
 <h1>Extended Development Record — {html.escape(AUTHOR_TITLE)}</h1>
 <p class="lede">Issue 39, November 29, 2026. The conversation behind both essays, start to finish: what the author said, what each model returned, and what the editor did. The essay companions are live. Audio companions are linked above.</p>
