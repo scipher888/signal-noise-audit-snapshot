@@ -430,8 +430,12 @@ def site_header(depth: str, variant: str = "shell") -> str:
     return f"""{skip}<header class="sn-site-head sn-site-head--{variant}" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
-      <a class="sn-masthead" href="https://www.signalandnoise.email/"><svg class="sn-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17.5" r="11.5" fill="none" stroke="#10283a" stroke-width="2.4"/><circle cx="16" cy="17.5" r="6.8" fill="#0e2738"/><circle cx="16" cy="6" r="3.1" fill="#f3ca79"/></svg>Signal &amp; Noise</a>
-      <nav class="sn-nav" aria-label="Signal &amp; Noise"><a href="https://www.signalandnoise.email/daily-state/">Daily State</a> <a href="https://www.signalandnoise.email/archive/">Archive</a> <a href="https://www.signalandnoise.email/about/">About</a> <a href="https://www.signalandnoise.email/subscribe/">Follow</a></nav>
+      <div class="sn-mastheads">
+        <a class="sn-masthead" aria-current="page" href="https://www.signalandnoise.email/"><svg class="sn-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17.5" r="11.5" fill="none" stroke="#10283a" stroke-width="2.4"/><circle cx="16" cy="17.5" r="6.8" fill="#0e2738"/><circle cx="16" cy="6" r="3.1" fill="#f3ca79"/></svg>Signal &amp; Noise</a>
+        <span class="sn-masthead-sep" aria-hidden="true">|</span>
+        <a class="sn-masthead" href="https://www.signalandnoise.email/daily-state/">Daily State</a>
+      </div>
+      <nav class="sn-nav" aria-label="Signal &amp; Noise"><a href="https://www.signalandnoise.email/about/">About</a> <a href="https://www.signalandnoise.email/subscribe/">Follow</a></nav>
     </div>
     <nav class="sn-subnav" aria-label="The World Behind the Words"><a href="{depth}world/">World Behind the Words</a><span class="sn-sep" aria-hidden="true">&middot;</span><a href="{depth}signal-noise/">Publication</a><span class="sn-sep" aria-hidden="true">&middot;</span><a href="{depth}issues/" aria-current="page">Issues</a></nav>
   </div>
