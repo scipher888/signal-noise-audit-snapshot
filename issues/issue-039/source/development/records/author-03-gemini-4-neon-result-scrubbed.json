@@ -1,0 +1,45 @@
+{
+  "issue": 39,
+  "stage": "author",
+  "label": "03-gemini-4-neon",
+  "attempt": 1,
+  "model_requested": "google/gemini-4-neon",
+  "reasoning": {
+    "effort": "xhigh"
+  },
+  "max_tokens": 32000,
+  "prompt_sha256": null,
+  "started_at_PT": "2026-11-29T19:52:36.536675-08:00",
+  "http_status": 200,
+  "model": "google/gemini-4-neon",
+  "provider": "Google",
+  "finish_reason": null,
+  "usage": {
+    "prompt_tokens": 731,
+    "completion_tokens": 9124,
+    "total_tokens": 9855,
+    "cost": 0.139053,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.139053,
+      "upstream_inference_prompt_cost": 0.002193,
+      "upstream_inference_completions_cost": 0.13686
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6595,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "finished_at_PT": "2026-11-29T19:54:10.559697-08:00",
+  "errors": [],
+  "cost_usd": 0.139053,
+  "success": true,
+  "assistant_content": ""
+}
