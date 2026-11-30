@@ -441,41 +441,13 @@ def site_header(depth: str, variant: str = "shell") -> str:
 </header>"""
 
 
-def site_footer(depth: str) -> str:
-    return f"""<footer class="site-footer">
-    <div class="shell">
-      <div class="footer-grid">
-        <div class="footer-column">
-          <h3>Read</h3>
-          <a href="https://www.signalandnoise.email">Signal &amp; Noise</a>
-        </div>
-        <div class="footer-column">
-          <h3>Inspect</h3>
-          <a href="{depth}world/">World Behind the Words</a>
-          <a href="{depth}signal-noise/">Signal &amp; Noise</a>
-          <a href="{depth}issues/">Issues</a>
-          <a href="{depth}repository/">Source Repository</a>
-        </div>
-        <div class="footer-column">
-          <h3>Issue 39</h3>
-          <a href="{AUTHOR_WEB}">Read the issue</a>
-          <a href="machine-version/">The machine&rsquo;s version</a>
-          <a href="{SOURCE_WEB}">The source material</a>
-          <a href="development/">The conversation behind this</a>
-        </div>
-        <div class="footer-column">
-          <h3>Socials</h3>
-          <a class="footer-social" href="https://x.com/signalnoisepub" target="_blank" rel="noreferrer" aria-label="Signal &amp; Noise on X">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <a class="author-byline" href="https://scipher888.github.io/synthia-cipher/"><span class="cipher-glyph" aria-hidden="true"></span> by Synthia Cipher</a>
-        <span>Public snapshot &middot; November 2026 &middot; essay companions live</span>
-      </div>
-    </div>
-  </footer>"""
+def site_footer(depth: str = "", variant: str = "shell") -> str:
+    return f"""<footer class="sn-site-foot sn-site-foot--{variant}" data-sn-footer="1">
+  <div class="sn-foot-inner">
+    <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
+    <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a> · <a href="https://www.signalandnoise.email/feed.xml">RSS</a></p>
+  </div>
+</footer>"""
 
 
 SRC_CSS = (
