@@ -1,39 +1,26 @@
 <!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Machine audit for Signal &amp; Noise Issue 40, The Only Witness.">
-<title>Audit of the Machine's Version - The Only Witness</title>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;line-height:1.6;color:#1A1917;background:#F8F7F4;margin:0;padding:3rem 1.25rem 5rem}
-.wrap{max-width:48rem;margin:0 auto}
-h1{font-size:1.85rem;line-height:1.15;margin:.4rem 0 .6rem}
-h2{font-size:1.35rem;line-height:1.25;margin:2rem 0 .4rem}
-.kicker{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6B64}
-.dek{font-size:1.05rem}
-.note{font-family:system-ui,sans-serif;font-size:.86rem;color:#3B3934;border:1px solid #E2DFD8;border-left:4px solid #8A6A1F;padding:.9rem 1.1rem;border-radius:3px;background:#F1EFEA;margin:1.4rem 0}
-.note.coral{border-left-color:#A32B2B}
-.note.mint{border-left-color:#1F6F5C}
-.cnav{font-family:system-ui,sans-serif;font-size:.82rem;color:#6E6B64;margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid #E2DFD8}
-.cnav.top{margin:1.2rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid #E2DFD8}
-.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}
-.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}
-.cnav dd{margin:0}
-.cnav a{color:#1A1917}
-.cnav .here{font-weight:600}
-@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}
-p{margin:1rem 0}
-a{color:#1A1917}
-code{font-family:ui-monospace,monospace;font-size:.86em}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
-th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #E2DFD8;vertical-align:top}
-
-h1{font-size:1.6rem;line-height:1.2}
-h2{font-size:1.25rem;margin-top:2.6rem;border-bottom:1px solid #E2DFD8;padding-bottom:.4rem}
-h3{font-size:1.05rem;margin-top:1.6rem}
-hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
-</style><link rel="stylesheet" href="../../../../assets/sn-header.css">
-</head><body><div class="wrap">
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Machine audit for Signal &amp; Noise Issue 40, The Only Witness: ethical-floor check, GPT-6.2 Sol Stage C objections, cross-picks, and audit trail.">
+  <title>Audit of the Machine's Version - The Only Witness</title>
+  <link rel="stylesheet" href="../../../../assets/styles.css?v=de2cc137">
+  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+  <script src="../../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+  </style>
+</head>
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -45,10 +32,26 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
     </div>
   </div>
 </header>
-<nav class="cnav top" aria-label="Issue 40 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">The essay</a> &middot; <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-040-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-<div class="note mint"><p><strong>Canonicality.</strong> This page audits the machine essay for Issue 40 (<code>machine-essay-FROZEN-v1.0.md</code>, sha256 <code>814fea2d461772d010751b4225c019cddc4a9f3998e02c4c9ea12509a6bbcb3c</code>). Inspection copy: <a href="../">here</a>. Author audit: <a href="../../">here</a>. Development record: <a href="../../development/">the conversation behind this</a>.</p></div>
-<div class="note"><p><strong>Audio companions are published Spotify episodes.</strong> <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">AI Gave Us a Genie. We Needed a Fairy Godmother.</a> and <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">The Only Witness</a>. Both narrations use xAI eve voice at ~1.0&times; natural speed, loudness-normalized.</p></div>
-<div class="note coral" id="ruling"><p>Issue 40 disposition (December 5, 2026): Option A pre-publication Ethical Floor fix applied (replacing Muse Wonder&#x27;s invented &#x27;Three weeks later&#x27; timeline with &#x27;Before long,&#x27;), re-frozen, and re-audited by GPT-6.2 Sol (low). Both final freezes passed the Ethical Floor (FLOOR count: 0). All remaining ARGUMENT and SCOPE critiques live on these audit pages; both essays ship byte-identical to their final freezes with no corrective note above either essay.</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 40 &middot; December 5, 2026 &middot; Machine&rsquo;s version</p></div>
+          <h1 class="page-title">The Only Witness</h1>
+          <p class="lede">Machine audit for Issue 40 (December 5, 2026). Companions: the <a href="https://www.signalandnoise.email/p/the-only-witness/">machine essay</a> (<a href="../">inspection copy</a>), the <a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">human/AI essay</a> (<a href="../../">its audit</a>), and the <a href="https://www.signalandnoise.email/p/issue-040-source-material/">source material</a> written without AI.</p>
+          <nav class="cnav top" aria-label="Issue 40 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">The essay</a> &middot; <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-040-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="start">
+            <p class="eyebrow">Machine audit record</p>
+            <h2>The essay is the machine&rsquo;s. This page is its inspection surface.</h2>
+            <p><strong>Audio companions are published Spotify episodes.</strong> <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">AI Gave Us a Genie. We Needed a Fairy Godmother.</a> and <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">The Only Witness</a>. Both narrations use xAI eve voice at ~1.0&times; natural speed, loudness-normalized.</p>
+            <div class="callout mint"><p><strong>Canonicality.</strong> This page audits the machine essay for Issue 40, <em>The Only Witness</em> (<code>machine-essay-FROZEN-v1.0.md</code>, sha256 <code>814fea2d461772d010751b4225c019cddc4a9f3998e02c4c9ea12509a6bbcb3c</code>, 1183 whitespace tokens; byte-identical to Claude Fable 5.2). Inspection copy: <a href="../">here</a>. Author audit: <a href="../../">here</a>. Development record: <a href="../../development/">the conversation behind this</a>.</p></div>
+            <div class="callout coral" id="ruling"><p>Issue 40 disposition (December 5, 2026): Option A pre-publication Ethical Floor fix applied (replacing Muse Wonder&#x27;s invented &#x27;Three weeks later&#x27; timeline with &#x27;Before long,&#x27;), re-frozen, and re-audited by GPT-6.2 Sol (low). Both final freezes passed the Ethical Floor (FLOOR count: 0). All remaining ARGUMENT and SCOPE critiques live on these audit pages; both essays ship byte-identical to their final freezes with no corrective note above either essay.</p>
 <ul>
 <li>Author freeze <code>author-essay-FROZEN.md</code>, sha256 <code>8ed650fda20251239b43c6d37b5ab25ccf791bd648c0f8b1c815fd00c5965252</code>. Muse Wonder base + revision 1 (infinite critique regress / stopping rule) + author edits (em dashes 15 &rarr; 0, first-person kicker, Option A timeline fix).</li>
 <li>Machine freeze <code>machine-essay-FROZEN-v1.0.md</code>, sha256 <code>814fea2d461772d010751b4225c019cddc4a9f3998e02c4c9ea12509a6bbcb3c</code>. Claude Fable 5.2 verbatim, chosen by an isolated subagent with zero access to the author&rsquo;s brain dump or drafts.</li>
@@ -56,13 +59,15 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <li>Ethical Floor: 0 blocking defects remain on either final freeze. All ARGUMENT and SCOPE objections live here rather than above the essays.</li>
 </ul>
 <p>This is an editorial disposition. It does not certify that the essays are true.</p></div>
-<div class="note mint" id="cross-picks"><p><strong>Cross-Picks (Human vs. AI Taste Divergence).</strong> Each essay came from four isolated OpenRouter candidates (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon, Muse Wonder):</p>
+            <div class="callout mint" id="cross-picks"><p><strong>Cross-Picks (Human vs. AI Taste Divergence).</strong> Each essay came from four isolated OpenRouter candidates (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon, Muse Wonder):</p>
 <ul>
 <li><strong>Author essay:</strong> The human author picked <strong>Muse Wonder</strong> (revised) for readability and low cognitive load. The AI editorial partner would have picked <strong>Claude Fable 5.2</strong> (with GPT-6.2 Astra runner-up) from the initial four runs (<a href="../../development/#author-fable">read Fable&rsquo;s draft</a>).</li>
 <li><strong>Machine essay:</strong> The isolated Machine Essay editor locked <strong>Claude Fable 5.2</strong> (<em>The Only Witness</em>) verbatim. After that lock, the human author reviewed all four machine runs and named <strong>#1 Gemini 4 Neon</strong> (<em>The Trap of Frictionless Repair</em>, with Muse Wonder #2), noting that Neon independently converged on the genie problem from the cold question alone (<a href="../../development/#machine-neon">read Neon&rsquo;s draft</a>).</li>
 </ul></div>
-<h2 id="audit">Dual audit</h2>
-<h1 id="dual-audit-signal-noise-issue-40-dual-source-and-ethical-floor-audit">Signal &amp; Noise, Issue 40: dual source and ethical-floor audit</h1>
+          </section>
+          <section class="content-section" id="audit">
+            <h2>Dual audit</h2>
+            <h1 id="dual-audit-signal-noise-issue-40-dual-source-and-ethical-floor-audit">Signal &amp; Noise, Issue 40: dual source and ethical-floor audit</h1>
 <p>Prepared December 5, 2026 (PT). This is a record of objections and evidence, not a certification that either essay is true.</p>
 <ul><li>Method: <a href="../../source/audit/execution-method.md">execution-method.md</a>. Official critic synthesis: <a href="../../source/audit/stage-c-synthesis.md">stage-c-synthesis.md</a>.</li><li>Policy: Under the Issue 40 v2 playbook, <strong>Ethical Floor</strong> defects (fabricated events, quotes, or numbers presented as fact; unfair/defamatory named-person claims; unsafe medical/physiological advice) are corrected before publication. All other objections (<code>ARGUMENT</code>, <code>SCOPE</code>, <code>HYGIENE</code>) are published here rather than edited back into the essays.</li></ul>
 <p><strong>Final Freezes</strong> (hashes verified before final audit and build)</p>
@@ -70,8 +75,29 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <h2 id="dual-audit-executive-brief">Executive brief</h2>
 <p><strong>Blocking Ethical Floor defects remaining: none (<code>FLOOR count: 0</code> on both freezes).</strong></p>
 <ul><li><strong>One pre-publication Ethical Floor fix applied (Option A):</strong> Muse Wonder's draft opened paragraph 2 with <em>"Three weeks later we had more than 4,000 lines of instructions."</em> The author's raw brain dump reported <code>"over 4000 lines"</code> accumulating <em>"Over time"</em> without specifying three weeks. Rather than publish an invented timeline as first-person fact, the author directed Option A—changing <code>"Three weeks later"</code> to <code>"Before long,"</code>—and the updated freeze was re-audited by GPT-6.2 Sol (<code>low</code>).</li><li><strong>Remaining factual / rhetorical checks:</strong></li><li><em>Author essay:</em> No third-party studies, quotes, or named individuals are cited. <code>"more than 4,000 lines of instructions"</code> and <code>"find the insight nobody is talking about"</code> match the author's own Daily State of AI experience verbatim from the source material. <code>"We have spent three years marveling at a genie"</code> is loose era-level framing (roughly 3–4 years since mainstream LLM adoption), rhetorical rather than a reported measurement. <code>"Clippy"</code> is a well-known historical Microsoft Office assistant reference.</li><li><em>Machine essay:</em> Contains no named third-party studies, quotes, or living individuals. All workflow scenes (the effective-date amendment clause, billing-dispute classifier, judge-rubric escalation drift) are framed explicitly as representative hypotheticals illustrating the witness/attention mechanism.</li><li><strong>Independent Stage C objections:</strong> GPT-6.2 Sol (<code>low</code>) raised 4 <code>ARGUMENT</code> objections on the final author freeze and 4 objections (3 <code>ARGUMENT</code>, 1 <code>SCOPE</code>) on the machine freeze. None hits the Ethical Floor; all 8 live transparently in this audit.</li></ul>
-<h2 id="stage-c">Stage C synthesis</h2>
-<h1 id="stage-c-synthesis-stage-c-synthesis-issue-40">Stage C synthesis — Issue 40</h1>
+          </section>
+          <section class="content-section" id="rulings">
+            <h2>Rulings</h2>
+            <h1 id="RULINGS-issue-40-rulings-and-disposition">Issue 40: rulings and disposition</h1>
+<p><strong>December 5, 2026 (PT).</strong> Under the Signal &amp; Noise v2 Playbook (Ethical Floor rule):</p>
+<ol><li><strong>Pre-publication Ethical Floor fix (Option A):</strong> Muse Wonder's <code>"Three weeks later"</code> timeline (not present in the author's brain dump) was changed to <code>"Before long,"</code>, re-frozen, and re-audited by GPT-6.2 Sol (<code>low</code>).</li><li><strong>Audit disposition:</strong> Both final freezes cleared the Ethical Floor (<code>FLOOR count: 0</code>). All <code>ARGUMENT</code> and <code>SCOPE</code> critiques from GPT-6.2 Sol (<code>low</code>) live on the audit pages; both essays ship byte-identical to their final freezes with no corrective note above either essay.</li></ol>
+<ul><li>Author freeze: <code>essays/author-essay-FROZEN.md</code>, sha256 <code>8ed650fda20251239b43c6d37b5ab25ccf791bd648c0f8b1c815fd00c5965252</code>.</li><li>Machine freeze: <code>essays/machine-essay-FROZEN-v1.0.md</code>, sha256 <code>814fea2d461772d010751b4225c019cddc4a9f3998e02c4c9ea12509a6bbcb3c</code>.</li><li>Source material: <code>essays/source-material-PUBLIC.md</code>, sha256 <code>274bd8fe4ca2e02429d6ca6f29343f28019f51e2cb4f1b79c3a3029e8df73d0f</code>.</li></ul>
+<h2 id="RULINGS-cross-picks-taste-divergence-record">Cross-Picks (taste divergence record)</h2>
+<ul><li><strong>AI editorial partner's pick for the Human/AI essay:</strong> <strong>Claude Fable 5.2</strong> (from the initial 4 author-assist runs; author picked Muse Wonder for readability).</li><li><strong>Author's pick for the Machine essay:</strong> <strong>#1 Gemini 4 Neon</strong> (<em>The Trap of Frictionless Repair</em>, with Muse Wonder #2), chosen after the isolated Machine Essay editor locked Claude Fable 5.2 (<em>The Only Witness</em>) verbatim.</li></ul>
+          </section>
+          <section class="content-section" id="method">
+            <h2>How the audit was run</h2>
+            <h1 id="execution-method-audit-protocol-and-execution-disclosure-issue-40">Audit protocol and execution disclosure: Issue 40</h1>
+<p>Prepared December 5, 2026 (PT).</p>
+<h2 id="execution-method-protocol-v2-playbook">Protocol (v2 Playbook)</h2>
+<ul><li><strong>Independent auditor:</strong> <code>openai/gpt-6.2-sol</code> (reasoning effort <code>low</code>, <code>max_tokens: 12000</code>, <code>provider.allow_fallbacks: false</code>, no tools).</li><li><strong>Non-self-auditing rule:</strong> Because Gemini acted as the primary editorial partner on Issue 40, Gemini did not serve as a Stage C critic.</li><li><strong>Isolation:</strong> Each Stage C call saw only one frozen essay (never the other essay, never the author's brain dump, never alternative drafts).</li><li><strong>Ethical Floor rule:</strong> <code>FLOOR</code> = a fabricated event, quote, or number presented as fact; an unfair/defamatory claim about a named person; or unsafe medical/physiological advice. <code>FLOOR</code> items are fixed before publication; <code>ARGUMENT</code>, <code>SCOPE</code>, and <code>HYGIENE</code> critiques are published in the audit record without churning essay prose.</li></ul>
+<h2 id="execution-method-runs-executed">Runs executed</h2>
+<div class="table-scroll"><table><thead><tr><th>Leg</th><th>Essay</th><th>Model</th><th>Status</th><th>Cost (USD)</th></tr></thead><tbody><tr><td>Pre-fix author leg (superseded)</td><td>Author freeze v1 (had <em>"Three weeks later"</em>)</td><td><code>openai/gpt-6.2-sol</code> (<code>low</code>)</td><td><code>stop</code>, 5 ARGUMENT / 0 FLOOR</td><td>0.009906</td></tr><tr><td>Official machine leg</td><td>Machine freeze <code>v1.0</code></td><td><code>openai/gpt-6.2-sol</code> (<code>low</code>)</td><td><code>stop</code>, 3 ARGUMENT + 1 SCOPE / 0 FLOOR</td><td>0.0101985</td></tr><tr><td>Official author leg (final)</td><td>Author freeze (post-Option-A <em>"Before long,"</em>)</td><td><code>openai/gpt-6.2-sol</code> (<code>low</code>)</td><td><code>stop</code>, 4 ARGUMENT / 0 FLOOR</td><td>0.009586</td></tr></tbody></table></div>
+<p><strong>Total Stage C audit API cost:</strong> <code>$0.0296905</code> (<code>$0.0197845</code> for the two official final-freeze legs plus <code>$0.009906</code> for the superseded pre-fix leg).</p>
+          </section>
+          <section class="content-section" id="stage-c">
+            <h2>Stage C synthesis</h2>
+            <h1 id="stage-c-synthesis-stage-c-synthesis-issue-40">Stage C synthesis — Issue 40</h1>
 <p>Independent critic: <strong>GPT-6.2 Sol</strong> (<code>openai/gpt-6.2-sol</code>, reasoning effort <code>low</code>). Both final freezes passed with <strong>0 Ethical Floor (<code>FLOOR</code>) objections</strong>. All remaining critiques are <code>ARGUMENT</code> or <code>SCOPE</code> objections and stay in this audit record without altering the frozen essays.</p>
 <h2 id="stage-c-synthesis-author-essay-ai-gave-us-a-genie-we-needed-a-fairy-godmother">Author essay (<em>AI Gave Us a Genie. We Needed a Fairy Godmother.</em>)</h2>
 <p>On the final freeze (<code>8ed650fda2025123...</code>, post Option A timeline fix), GPT-6.2 Sol raised <strong>4 <code>ARGUMENT</code> objections</strong> (<code>FLOOR count: 0</code>):</p>
@@ -80,8 +106,8 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <h2 id="stage-c-synthesis-machine-essay-the-only-witness">Machine essay (<em>The Only Witness</em>)</h2>
 <p>On the frozen machine essay (<code>814fea2d461772d0...</code>), GPT-6.2 Sol raised <strong>4 objections</strong> (3 <code>ARGUMENT</code>, 1 <code>SCOPE</code>, <code>FLOOR count: 0</code>):</p>
 <ol><li><strong>Opening edit mechanics (<code>ARGUMENT</code>)</strong> — Saying the assistant "folds" the amendment sentence into the general rule doesn't show exactly what disappeared, leaving ambiguous whether a careful diff review alone should have caught it. <em>(Disposition: Audit log only.)</em></li><li><strong>Granting access vs. filtering evidence (<code>ARGUMENT</code>)</strong> — Conceding that an assistant reading raw traces can notice things the builder missed narrows the core claim from "nothing came outside you" to <em>unrecorded intent and rationale</em>. <em>(Disposition: Audit log only.)</em></li><li><strong>Drift example vs. recorded history (<code>ARGUMENT</code>)</strong> — An assistant given week-one goals in persistent history could also spot divergence and ask whether a change was intentional, just like a colleague. <em>(Disposition: Audit log only.)</em></li><li><strong>Unproven ranking at the close (<code>SCOPE</code>)</strong> — Claiming drift is "the slowest and costliest failure" and forgotten knowledge is "where most of the damage originates" reaches slightly wider than the essay's illustrative examples establish. <em>(Disposition: Audit log only.)</em></li></ol>
-<h2 id="stage-c-machine-sol">Official Stage C raw return — machine essay, GPT-6.2 Sol (low)</h2>
-<h1 id="machine-leg-a-gpt-6.2-sol-stage-c-return-machine-leg-a-gpt-6-2-sol">Stage C return — machine — leg-a-gpt-6.2-sol</h1>
+            <h2 id="stage-c-machine-sol">Official Stage C raw return — machine essay, GPT-6.2 Sol (low)</h2>
+            <h1 id="machine-leg-a-gpt-6.2-sol-stage-c-return-machine-leg-a-gpt-6-2-sol">Stage C return — machine — leg-a-gpt-6.2-sol</h1>
 <p>Model: <code>openai/gpt-6.2-sol</code> (reasoning effort: <code>low</code>) HTTP: 200 | Elapsed: 10.86s | Cost: $0.0101985</p>
 <hr>
 <ol><li><strong>The opening doesn’t show what the edit broke.</strong></li></ol>
@@ -93,9 +119,11 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <ol><li><strong>The ending ranks the failure without making the comparison.</strong></li></ol>
 <ul><li><strong>Passage:</strong> Drift is “the slowest and costliest failure,” and forgotten knowledge is “where most of the damage originates.”</li><li><strong>Objection:</strong> The examples show how these failures can be costly, not that they outrank other failures or account for most of the damage across long iterations.</li><li><strong>Why it lands:</strong> The essay earns the claim that this failure is easy to miss despite apparently successful edits and rising scores. The ranking is broader than the argument needs or supports.</li><li><strong>Severity:</strong> SCOPE</li></ul>
 <p><strong>Objection count: 4</strong> FLOOR count: 0</p>
-<h2 id="credits">Credits and cost</h2>
-<p>Actual OpenRouter API-reported total <strong>$5.5046595</strong> across 13 calls.</p>
-<h1 id="CREDITS-credits-and-attribution-issue-40">Credits and attribution — Issue 40</h1>
+          </section>
+          <section class="content-section" id="credits">
+            <h2>Credits and cost</h2>
+            <p>Actual OpenRouter API-reported total <strong>$5.5046595</strong> across 13 paid calls (Stage C audits: $0.0296905).</p>
+            <h1 id="CREDITS-credits-and-attribution-issue-40">Credits and attribution — Issue 40</h1>
 <p>Prepared December 5, 2026 (PT).</p>
 <p><strong>Human/AI essay</strong> (<em>AI Gave Us a Genie. We Needed a Fairy Godmother.</em>)</p>
 <ul><li><strong>Muse Wonder</strong> (<code>meta/muse-wonder</code>) wrote the initial author-assist draft and the revised draft (<code>04-muse-wonder-rev1.md</code>) incorporating the author's follow-up note on infinite critique regress and missing stopping rules.</li><li><strong>The author</strong> directed the thesis, supplied both the original brain dump and the follow-up note without AI, selected Muse Wonder's revised draft over Gemini 4 Neon's revised draft for readability, directed the wording change in the kicker (<em>"I am now exhausted by that sentence."</em>), directed removing the em dashes (15 to 0), and approved the Option A factual timeline fix (<em>"Three weeks later"</em> → <em>"Before long,"</em>) during the audit check.</li><li><strong>Gemini (editorial partner)</strong> orchestrated the isolated OpenRouter runs, prepared the comparative editorial notes, executed the em-dash thinning and redline edits, and built the web and audit records.</li><li><strong>Cross-pick (AI editorial partner's alternative pick):</strong> From the initial four author-assist runs, the AI editorial partner recommended <strong>Claude Fable 5.2</strong> (with GPT-6.2 Astra runner-up) for tight op-ed craft; the author chose <strong>Muse Wonder</strong> for human readability.</li></ul>
@@ -103,5 +131,18 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <ul><li><strong>Claude Fable 5.2</strong> (<code>anthropic/claude-fable-5.2</code>) wrote the published essay verbatim. Zero edits or splicing were applied to its text.</li><li><strong>Isolated Machine Essay Editor (Gemini subagent):</strong> Operated in a completely separate conversation context with zero access to the author's brain dump, editorial prompt, or Stage A drafts. Designed the reflective magazine-craft prompt from the originating question alone, ran all four isolated OpenRouter models (<code>Claude Fable 5.2</code>, <code>GPT-6.2 Astra</code>, <code>Gemini 4 Neon</code>, <code>Muse Wonder</code>), and selected Claude Fable 5.2 verbatim.</li><li><strong>Cross-pick (author's alternative pick):</strong> After the AI editor had locked Claude Fable 5.2, the author read all four machine runs and named <strong>Gemini 4 Neon</strong> (<em>The Trap of Frictionless Repair</em>) as #1 (with Muse Wonder #2), noting that Neon independently converged on the genie problem from the cold question alone.</li></ul>
 <p><strong>Official Stage C Independent Audit</strong></p>
 <ul><li><strong>GPT-6.2 Sol</strong> (<code>openai/gpt-6.2-sol</code>, reasoning effort <code>low</code>) audited both frozen essays in isolated single-turn calls. Because Gemini served as the primary editorial partner on Issue 40, Gemini did not self-audit its own editorial work.</li></ul>
-<nav class="cnav " aria-label="Issue 40 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">The essay</a> &middot; <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-040-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-</div></body></html>
+            <p>Per-run ledger: <a href="../../source/metadata/costs.json">costs.json</a>. Isolation check: <a href="../../source/metadata/isolation.json">isolation.json</a>.</p>
+          </section>
+          <nav class="cnav " aria-label="Issue 40 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">The essay</a> &middot; <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-040-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
+  <div class="sn-foot-inner">
+    <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
+    <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
+  </div>
+</footer>
+</body>
+</html>

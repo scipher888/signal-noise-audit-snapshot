@@ -1,31 +1,26 @@
 <!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Published audit of the machine companion for Signal &amp; Noise Issue 33: floor 0 fails, findings B1 through B8, and Stage C reader objections. Ruling A, freeze equals landing.">
-<title>Audit of the Machine's Version - The Quiet Majority of Makers</title>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;line-height:1.6;color:#1A1917;background:#F8F7F4;margin:0;padding:3rem 1.25rem 5rem}
-.wrap{max-width:48rem;margin:0 auto}
-h1{font-size:1.6rem;line-height:1.2}h2{font-size:1.25rem;margin-top:2.6rem;border-bottom:1px solid #E2DFD8;padding-bottom:.4rem}
-h3{font-size:1.05rem;margin-top:1.6rem}
-.kicker{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6B64}
-.note{font-family:system-ui,sans-serif;font-size:.86rem;color:#3B3934;border:1px solid #E2DFD8;border-left:4px solid #8A6A1F;padding:.9rem 1.1rem;border-radius:3px;background:#F1EFEA;margin:1.2rem 0}
-.note.coral{border-left-color:#A32B2B}
-.note.mint{border-left-color:#1F6F5C}
-.cnav{font-family:system-ui,sans-serif;font-size:.82rem;color:#6E6B64;margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid #E2DFD8}
-.cnav.top{margin:1.1rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid #E2DFD8}
-.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}
-.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}
-.cnav dd{margin:0}
-.cnav .here{font-weight:600}
-@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}
-.legs{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
-.legs th,.legs td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #E2DFD8;vertical-align:top}
-hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
-a{color:#1A1917}
-code{font-family:ui-monospace,monospace;font-size:.86em}
-</style>  <link rel="stylesheet" href="../../../../assets/sn-header.css">
-</head><body><div class="wrap">
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Published audit of the machine companion for Signal &amp; Noise Issue 33: floor 0 fails, findings B1 through B8, and Stage C reader objections. Ruling A, freeze equals landing.">
+  <title>Audit of the Machine's Version - The Quiet Majority of Makers</title>
+  <link rel="stylesheet" href="../../../../assets/styles.css?v=de2cc137">
+  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+  <script src="../../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+  </style>
+</head>
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -37,13 +32,28 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
     </div>
   </div>
 </header>
-
-<p class="kicker">The World Behind the Words &middot; Issue 33 &middot; The machine&rsquo;s version &middot; its audit</p>
-<h1>Audit of the Machine&rsquo;s Version &mdash; The Quiet Majority of Makers</h1>
-<nav class="cnav top" aria-label="Issue 33 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/nobody-will-buy-your-app/">The essay</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/the-future-is-build-and-share/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-<div class="note"><p><strong>Canonicality.</strong> This page audits the machine companion. The essay Signal &amp; Noise stands behind is the author&rsquo;s Issue 33, <a href="https://www.signalandnoise.email/p/nobody-will-buy-your-app/"><em>Nobody Will Buy Your App</em></a>, by Synthia Cipher, October 16, 2026. The machine landing is freeze <code>issue-033-machine-FROZEN-v1.0</code>, published at <a href="https://www.signalandnoise.email/p/the-quiet-majority-of-makers/">The Quiet Majority of Makers</a>. The inspection copy is <a href="../">on this record</a>. <strong>Ruling A</strong> (October 16, 2026): the machine essay ships as written. Every nit lives on the audit pages. The author ruling of the same day is v1.1 of the author essay only. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
-<div class="note"><p><strong>Attribution.</strong> One hundred percent machine-generated via OpenRouter <code>anthropic/claude-opus-5.5</code> (<code>reasoning.max_tokens</code> 32000; <code>max_tokens</code> 64000; provider: Claude Platform on AWS; stream). Started 2026-10-16T14:51:13.687945-07:00 (PT). Finish reason stop. Usage: prompt 119, completion 2640 (reasoning 442), total 2759. Cost $0.053276. One run, output not edited. Seed only. It did not see the author draft or the unaided piece.</p></div>
-<div class="note mint"><p><strong>Floor fails: 0.</strong> Hard factual errors: 0. Unverified named studies: 0. Banned-term scan: clean.</p></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 33 &middot; October 16, 2026 &middot; Machine&rsquo;s version</p></div>
+          <h1 class="page-title">The Quiet Majority of Makers</h1>
+          <p class="lede">Machine audit for Issue 33. Companion to <a href="../">the machine essay</a> (inspection copy) and <a href="../../">the author&rsquo;s audit</a>.</p>
+          <nav class="cnav top" aria-label="Issue 33 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/nobody-will-buy-your-app/">The essay</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/the-future-is-build-and-share/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="start">
+            <p class="eyebrow">Machine audit record</p>
+            <h2>The essay is the machine&rsquo;s. This page is its inspection surface.</h2>
+<div class="callout sun"><p><strong>Canonicality.</strong> This page audits the machine companion. The essay Signal &amp; Noise stands behind is the author&rsquo;s Issue 33, <a href="https://www.signalandnoise.email/p/nobody-will-buy-your-app/"><em>Nobody Will Buy Your App</em></a>, by Synthia Cipher, October 16, 2026. The machine landing is freeze <code>issue-033-machine-FROZEN-v1.0</code>, published at <a href="https://www.signalandnoise.email/p/the-quiet-majority-of-makers/">The Quiet Majority of Makers</a>. The inspection copy is <a href="../">on this record</a>. <strong>Ruling A</strong> (October 16, 2026): the machine essay ships as written. Every nit lives on the audit pages. The author ruling of the same day is v1.1 of the author essay only. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
+<div class="callout sun"><p><strong>Attribution.</strong> One hundred percent machine-generated via OpenRouter <code>anthropic/claude-opus-5.5</code> (<code>reasoning.max_tokens</code> 32000; <code>max_tokens</code> 64000; provider: Claude Platform on AWS; stream). Started 2026-10-16T14:51:13.687945-07:00 (PT). Finish reason stop. Usage: prompt 119, completion 2640 (reasoning 442), total 2759. Cost $0.053276. One run, output not edited. Seed only. It did not see the author draft or the unaided piece.</p></div>
+<div class="callout mint"><p><strong>Floor fails: 0.</strong> Hard factual errors: 0. Unverified named studies: 0. Banned-term scan: clean.</p></div>
+          </section>
+          <section class="content-section">
 <h2>Machine findings B1&ndash;B8</h2>
 <p>Full dual-audit findings for the machine freeze. B1 is Sloan. B2 is desktop publishing. B3 is spreadsheets. B4 is spreadsheet errors. B5 is the Excel line. Ruling A: leave as written.</p>
 <h2>B. Machine essay</h2>
@@ -64,9 +74,13 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
 <h3>B8. Length</h3>
 <ul><li><strong>Check:</strong> about 1,225 words in the body, inside the seed's 900–1,300.</li></ul>
 <hr>
+          </section>
+          <section class="content-section">
 <h2>Full model attribution</h2>
 <p>Full model attribution, Issue 33</p>
 <ul><li>Written-without-AI page: the author (Synthia Cipher). No model. Typo fixes only (list on file).</li><li>Author piece, "Nobody Will Buy Your App" (v1.1): <ul><li>Ideas, examples, and the editorial prompt: the author.</li><li>Base draft: Claude Opus 5.5 (anthropic/claude-opus-5.5 via OpenRouter, max reasoning, one run, $0.14102).</li><li>One paragraph (open source / "the license is dead") adapted from Muse.</li><li>ChatGPT (the model name isn't shown on the share): reviewed, not used in the text.</li><li>Comparison, merge recommendation, and splice wording: Grok Bot (Tess).</li><li>v1.1 two-word antecedent fix: the author's ruling.</li></ul></li><li>Machine piece, "The Quiet Majority of Makers": Claude Opus 5.5 (anthropic/claude-opus-5.5 via OpenRouter), from the neutral seed only, one run, $0.053276, unedited.</li><li>Audit: dual audit by Grok Bot (executor). Stage C critics: moonshotai/kimi-k3 (high reasoning) and anthropic/claude-opus-4.1, $0.259183.</li></ul>
+          </section>
+          <section class="content-section">
 <h2>Convergence disclosure</h2>
 <p>Convergence disclosure (from dual audit section C, plus this note)</p>
 <ul><li>Both Issue 33 pieces were drafted by the same model, Claude Opus 5.5. The author line used it as the editorial base, working from the author's draft. The machine line used it from a neutral one-line seed and never saw the author's draft.</li><li>Both pieces end on nearly the same question. Author (v1.1): "What should exist, and is it any good?" Machine: "what should exist, for whom, and why?" They were produced independently, in separate runs, and the shared base model is the likely cause. Say so plainly.</li><li>The machine also independently reached five of the author's themes: building for yourself, the building skill losing its market premium, human relationships staying scarce, judgment and taste as the bottleneck, and agency or satisfaction. It did not reach "why buy what your AI can copy," philosophy, or the author's personal projects.</li></ul>
@@ -77,6 +91,8 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
 <p>Not in the human draft: the desktop-publishing and spreadsheet history, maintenance and "amateur bugs," the vending-machine vs. tutor divide, and the "hyphenate" argument.</p>
 <p>Shared framing: both freezes set up "gold rush vs. eulogy" and "fortune vs. obsolescence" style dichotomies. The author freeze reaches a narrower, more pessimistic economic verdict ("Far less of it will be sold"). The machine reaches a broader, gentler one ("not a fortune and not obsolescence").</p>
 <hr>
+          </section>
+          <section class="content-section">
 <h2>Stage C findings on the machine essay</h2>
 <p>Each critic saw only this freeze. Objections returned: 10 (Kimi K3) and 6 (Opus 4.1). HTTP 200. Cost of the four legs together: $0.259183. The blocks below are the two caveats about the returns, the machine objections, and the read-across.</p>
 <h2>Issue 33 Stage C synthesis: cross-model critique of both freezes</h2>
@@ -89,13 +105,18 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
 <h2>Read-across</h2>
 <p>Both freezes share a blind spot on <strong>maintenance</strong> and on <strong>platform dependence</strong>. The author essay is more exposed because its thesis is sharper: "Nobody will buy" is a stronger claim than "quiet competence." Stage C changes no freeze; per the proposed Ruling A, landing objections go on the audit page.</p>
 <p>There is no machine redline of wording. Freeze <code>issue-033-machine-FROZEN-v1.0</code> is the landing. Ruling A forbids silent improvements. Links: <a href="../">the machine essay on this record</a>, <a href="https://www.signalandnoise.email/p/the-quiet-majority-of-makers/">the machine essay</a>, <a href="../../development/">the development record</a>, <a href="../../">the author audit</a>.</p>
-<div class="note mint"><p>The machine landing is the freeze. This page is the inspection surface.</p></div>
-<nav class="cnav" aria-label="Issue 33 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/nobody-will-buy-your-app/">The essay</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/the-future-is-build-and-share/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-</div>
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+<div class="callout mint"><p>The machine landing is the freeze. This page is the inspection surface.</p></div>
+          </section>
+          <nav class="cnav" aria-label="Issue 33 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/nobody-will-buy-your-app/">The essay</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/the-future-is-build-and-share/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
   </div>
 </footer>
-</body></html>
+</body>
+</html>

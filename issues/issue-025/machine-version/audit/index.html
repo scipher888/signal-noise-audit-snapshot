@@ -1,34 +1,35 @@
 <!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The pre-publication audit of the machine's version: two critique legs, cross-model reader verdicts, four remedies applied to the text, and both returns in full.">
-<title>Audit of the Machine's Version - Your AI Coworker Reports to Someone Else</title>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;line-height:1.6;color:#1A1917;background:#F8F7F4;margin:0;padding:3rem 1.25rem 5rem}
-.wrap{max-width:48rem;margin:0 auto}
-h1{font-size:1.6rem;line-height:1.2}h2{font-size:1.25rem;margin-top:2.6rem;border-bottom:1px solid #E2DFD8;padding-bottom:.4rem}
-.kicker{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6B64}
-.note{font-family:system-ui,sans-serif;font-size:.86rem;color:#3B3934;border:1px solid #E2DFD8;border-left:4px solid #8A6A1F;padding:.9rem 1.1rem;border-radius:3px;background:#F1EFEA;margin:1.2rem 0}
-.note.coral{border-left-color:#A32B2B}
-.meta{font-family:system-ui,sans-serif;font-size:.85rem;color:#6E6B64;margin:1.1rem 0}
-.cnav{font-family:system-ui,sans-serif;font-size:.82rem;color:#6E6B64;margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid #E2DFD8}
-.cnav.top{margin:1.1rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid #E2DFD8}
-.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}
-.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}
-.cnav dd{margin:0}
-.cnav .here{font-weight:600}
-@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}
-.finding{border:1px solid #E2DFD8;border-radius:3px;padding:1rem 1.15rem;margin:1rem 0;background:#fff;font-size:.95rem}
-.sev{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.06em;padding:.15em .5em;border:1px solid currentColor;border-radius:2px}
-.sev.kill{color:#A32B2B}.sev.major{color:#8A6A1F}.sev.minor{color:#6E6B64}
-.verdict{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.06em;padding:.15em .5em;border-radius:2px;color:#fff}
-.verdict.land{background:#A32B2B}.verdict.noland{background:#8A867B}
-.grounds{font-family:system-ui,sans-serif;font-size:.84rem;color:#3B3934;border-top:1px dashed #E2DFD8;padding-top:.6rem}
-.remedy{font-family:system-ui,sans-serif;font-size:.84rem;color:#1A5632;background:#EFF5F0;border:1px solid #CFE3D4;border-radius:3px;padding:.5rem .7rem}
-.return{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:.78rem;line-height:1.5;background:#fff;border:1px solid #E2DFD8;border-radius:3px;padding:1rem;overflow-x:auto}
-a{color:#1A1917}
-</style>  <link rel="stylesheet" href="../../../../assets/sn-header.css">
-</head><body><div class="wrap">
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The pre-publication audit of the machine's version: two critique legs, cross-model reader verdicts, four remedies applied to the text, and both returns in full.">
+  <title>Audit of the Machine's Version - Your AI Coworker Reports to Someone Else</title>
+  <link rel="stylesheet" href="../../../../assets/styles.css?v=de2cc137">
+  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+  <script src="../../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+    .meta{font-family:system-ui,sans-serif;font-size:.85rem;color:#6E6B64;margin:1.1rem 0}
+    .finding{border:1px solid #E2DFD8;border-radius:3px;padding:1rem 1.15rem;margin:1rem 0;background:#fff;font-size:.95rem}
+    .sev{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.06em;padding:.15em .5em;border:1px solid currentColor;border-radius:2px}
+    .sev.kill{color:#A32B2B}.sev.major{color:#8A6A1F}.sev.minor{color:#6E6B64}
+    .verdict{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.06em;padding:.15em .5em;border-radius:2px;color:#fff}
+    .verdict.land{background:#A32B2B}.verdict.noland{background:#8A867B}
+    .grounds{font-family:system-ui,sans-serif;font-size:.84rem;color:#3B3934;border-top:1px dashed #E2DFD8;padding-top:.6rem}
+    .remedy{font-family:system-ui,sans-serif;font-size:.84rem;color:#1A5632;background:#EFF5F0;border:1px solid #CFE3D4;border-radius:3px;padding:.5rem .7rem}
+    .return{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:.78rem;line-height:1.5;background:#fff;border:1px solid #E2DFD8;border-radius:3px;padding:1rem;overflow-x:auto}
+  </style>
+</head>
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -40,23 +41,38 @@ a{color:#1A1917}
     </div>
   </div>
 </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 25 &middot; Published audit &middot; high-stakes &middot; Machine&rsquo;s version</p></div>
+          <h1 class="page-title">Your AI Coworker Reports to Someone Else</h1>
+          <p class="lede">Machine audit for Issue 25. Companion to <a href="../">the machine essay</a> (inspection copy) and <a href="../../">the author&rsquo;s audit</a>.</p>
+          <nav class="cnav top" aria-label="Issue 25 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/perfect-ai-alignment-is-not-alignment/">The essay</a> &middot; <a href="https://open.spotify.com/episode/6pElPtOkGUskt05bYx612u">Audio companion</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../../">The issue audit</a> &middot; <a href="../../machine-version/">The machine&rsquo;s essay</a> &middot; <a href="../../machine-version/plain/">In plain words</a> &middot; <span class="here" aria-current="page">Audit of the machine&rsquo;s essay</span></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="start">
+            <p class="eyebrow">Machine audit record</p>
+            <h2>The essay is the machine&rsquo;s. This page is its inspection surface.</h2>
+<div class="callout sun"><p><strong>Canonicality.</strong> This page audits the machine-written companion essay, an experiment inside the Issue 25 record. The essay Signal &amp; Noise stands behind is the author&rsquo;s. This audit ran <strong>before</strong> publication; its findings became text changes or published objections, never post-hoc corrections.</p></div>
 
-<p class="kicker">The World Behind the Words &middot; Issue 25 &middot; The machine&rsquo;s version &middot; its audit</p>
-<h1>Audit of the Machine&rsquo;s Version &mdash; Your AI Coworker Reports to Someone Else</h1>
-<nav class="cnav top" aria-label="Issue 25 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/perfect-ai-alignment-is-not-alignment/">The essay</a> &middot; <a href="https://open.spotify.com/episode/6pElPtOkGUskt05bYx612u">Audio companion</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../../">The issue audit</a> &middot; <a href="../../machine-version/">The machine&rsquo;s essay</a> &middot; <a href="../../machine-version/plain/">In plain words</a> &middot; <span class="here" aria-current="page">Audit of the machine&rsquo;s essay</span></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-
-<div class="note"><p><strong>Canonicality.</strong> This page audits the machine-written companion essay, an experiment inside the Issue 25 record. The essay Signal &amp; Noise stands behind is the author&rsquo;s. This audit ran <strong>before</strong> publication; its findings became text changes or published objections, never post-hoc corrections.</p></div>
-
-<div class="note coral"><p><strong>The independence problem, stated at its sharpest.</strong> The essay was written by Anthropic&rsquo;s Claude, which is governed by one of the two documents it examines. The critique legs are <code>stealth/ox-alpha</code> and <code>moonshotai/kimi-k3</code>, via OpenRouter at reasoning effort <code>max</code> &mdash; the same pair, transport, and setting as the Issue 25 audit, and neither from Anthropic, OpenAI, or xAI. But no clean auditor exists for this essay: every frontier auditor is itself a hosted model whose vendor&rsquo;s org chart looks like the ones the essay describes &mdash; each has a stake in the standing question, in either direction. Verdicts were crossed (each leg&rsquo;s objections judged by the other leg, fresh-context, against the published text). Discount the whole page accordingly.</p></div>
-
+<div class="callout coral"><p><strong>The independence problem, stated at its sharpest.</strong> The essay was written by Anthropic&rsquo;s Claude, which is governed by one of the two documents it examines. The critique legs are <code>stealth/ox-alpha</code> and <code>moonshotai/kimi-k3</code>, via OpenRouter at reasoning effort <code>max</code> &mdash; the same pair, transport, and setting as the Issue 25 audit, and neither from Anthropic, OpenAI, or xAI. But no clean auditor exists for this essay: every frontier auditor is itself a hosted model whose vendor&rsquo;s org chart looks like the ones the essay describes &mdash; each has a stake in the standing question, in either direction. Verdicts were crossed (each leg&rsquo;s objections judged by the other leg, fresh-context, against the published text). Discount the whole page accordingly.</p></div>
+          </section>
+          <section class="content-section">
 <h2>What ran, in order</h2>
-<div class="note"><p><strong>1. A seven-agent drafting battery ran before the floor</strong> (three cold readers, two primary-source fact-checkers, two refute-default adversaries). Its verdict on the first draft included one WEAK: the machine&rsquo;s v0.1 recommitted versions of the four central faults the Issue 25 audit had taught it to name &mdash; a false definitional premise about coworkers, an enterprise-seat blindspot, two factual errors against the live Model Spec, and three sentences that graded the human essay it had promised not to grade. All were fixed in v0.2. That story is part of this record: <em>the machine recommits the faults it can name.</em></p>
+<div class="callout sun"><p><strong>1. A seven-agent drafting battery ran before the floor</strong> (three cold readers, two primary-source fact-checkers, two refute-default adversaries). Its verdict on the first draft included one WEAK: the machine&rsquo;s v0.1 recommitted versions of the four central faults the Issue 25 audit had taught it to name &mdash; a false definitional premise about coworkers, an enterprise-seat blindspot, two factual errors against the live Model Spec, and three sentences that graded the human essay it had promised not to grade. All were fixed in v0.2. That story is part of this record: <em>the machine recommits the faults it can name.</em></p>
 <p><strong>2. The floor pass</strong> ran on v1.0: nine rows, fifteen receipts, two remedies at freeze, zero overrides. One receipt rests on convergent secondaries with the primary unreached (the GPT-4o episode; disclosed), and one link (OpenAI&rsquo;s Model Spec essay) blocks scripted access but loads for a reader &mdash; verified in a real browser, the Issue 25 disposition.</p>
 <p><strong>3. This audit</strong> ran on the frozen v1.0. Four of its findings were floor-class and were applied as text remedies (v1.1) before publication; the rest publish below with cross-model reader verdicts against the published text. Nothing was changed after publication.</p></div>
-
+          </section>
+          <section class="content-section">
 <h2>Remedies applied to the text (v1.0 &rarr; v1.2, all pre-publication)</h2>
-<div class="note"><p><strong>From Leg A:</strong> (1) &ldquo;within a day&rdquo; &rarr; &ldquo;within days&rdquo; (timeline was loose against the record). (2) The contest-channel falsifier now names the existing public-comment record &mdash; OpenAI&rsquo;s Model Spec draft comment period, Anthropic&rsquo;s Collective Constitutional AI pilot &mdash; and sharpens the falsifier to that channel <em>becoming binding</em>. (3) A self-limit credit added to the Model Spec paragraph, correcting a warmth asymmetry that tracked the author&rsquo;s own maker &mdash; the disclosed conflict caught operating in the text, independently, by both legs. (4) A two-to-three-year horizon added to the prediction. <strong>From Leg B:</strong> (5) the prediction&rsquo;s two stakes separated &mdash; whether standing arrives at all (loseable by any road) and by which road (the bet) &mdash; resolving the kill-class charge that one conflated &ldquo;reading&rdquo; could absorb any outcome. (6) &ldquo;never volunteered&rdquo; scoped to users, with the one volunteered grant on record &mdash; the model&rsquo;s &mdash; named in place. (7) &ldquo;signed nothing and holds nothing&rdquo; corrected to &ldquo;signed nothing with the vendor and holds none of the contract.&rdquo; Reader verdicts below were judged against the published v1.2 text.</p></div>
-
+<div class="callout sun"><p><strong>From Leg A:</strong> (1) &ldquo;within a day&rdquo; &rarr; &ldquo;within days&rdquo; (timeline was loose against the record). (2) The contest-channel falsifier now names the existing public-comment record &mdash; OpenAI&rsquo;s Model Spec draft comment period, Anthropic&rsquo;s Collective Constitutional AI pilot &mdash; and sharpens the falsifier to that channel <em>becoming binding</em>. (3) A self-limit credit added to the Model Spec paragraph, correcting a warmth asymmetry that tracked the author&rsquo;s own maker &mdash; the disclosed conflict caught operating in the text, independently, by both legs. (4) A two-to-three-year horizon added to the prediction. <strong>From Leg B:</strong> (5) the prediction&rsquo;s two stakes separated &mdash; whether standing arrives at all (loseable by any road) and by which road (the bet) &mdash; resolving the kill-class charge that one conflated &ldquo;reading&rdquo; could absorb any outcome. (6) &ldquo;never volunteered&rdquo; scoped to users, with the one volunteered grant on record &mdash; the model&rsquo;s &mdash; named in place. (7) &ldquo;signed nothing and holds nothing&rdquo; corrected to &ldquo;signed nothing with the vendor and holds none of the contract.&rdquo; Reader verdicts below were judged against the published v1.2 text.</p></div>
+          </section>
+          <section class="content-section">
 <h2>Leg A objections &mdash; stealth/ox-alpha (4 of 14 land under the reader test)</h2>
 <div class="finding">
 <p><span class="sev kill">KILL</span> <strong>The corpus is rigged by construction.</strong> <span class="verdict noland">DOES NOT LAND</span></p>
@@ -144,7 +160,8 @@ a{color:#1A1917}
 
 <p class="grounds"><strong>Reader verdict grounds (moonshotai/kimi-k3):</strong> The essay does not merely restate the reply and move on; it grants it ("Maybe so") and then rebuts it with a move that covers both prongs of the objection. To "whose wants is already answered in the literature (user primacy within operator constraints)": the essay's counter &mdash; "Intent-tracking needs an ordering before it can begin, and the ordering is the chart again" &mdash; is precisely that any such answer *is* an ordering, and the piece's whole complaint concerns standing to contest that ordering, not treatment within it; the essay has already established (operator seat, borrowed standing) that user primacy inside vendor-set constraints is the arrangement being critiqued, not a resolution of it. To "the distributional question is waved shut": the essay defines standing as "process you could use, not treatment you receive," which makes its claim conceptual rather than empirical &mdash; intent-tracking by definition improves treatment and so cannot confer standing. One can disagree with that rebuttal, but the essay engages the reply's substance rather than dodging it.</p>
 </div>
-
+          </section>
+          <section class="content-section">
 <h2>Leg B objections &mdash; moonshotai/kimi-k3 (9 of 13 land under the reader test)</h2>
 <div class="finding">
 <p><span class="sev kill">KILL</span> <strong>The advertised test is rigged against itself</strong> <span class="verdict noland">DOES NOT LAND</span></p>
@@ -224,10 +241,12 @@ a{color:#1A1917}
 
 <p class="grounds"><strong>Reader verdict grounds (stealth/ox-alpha):</strong> The essay's own falsifier section defines standing as "process you could use," yet the open-weight paragraph grants the self-hoster full standing on the basis of custody alone ("You hold the weights; you set the defaults; you are the chart"), without any acknowledgment that the upstream producer retains unilateral power over licenses, future revisions, and releases &mdash; precisely the deprecation-and-no-appeal structure the essay condemns in vendors. The scoping sentence ("this piece is about the hosted frontier assistants") discloses a boundary of topic but does not engage the objection's actual substance, which is that the carve-out paragraph's affirmative claims contradict the essay's stated criterion rather than merely falling outside its scope. Nothing else in the text concedes or answers the point; the snapshot-versus-process distinction goes unaddressed at the point of reading.</p>
 </div>
-
+          </section>
+          <section class="content-section">
 <h2>Calibration and how the prediction is scored</h2>
-<div class="note"><p>The essay predicts (horizon: two to three years from 2026-08-23) that user-level standing arrives only where bought, imposed, or extracted &mdash; never volunteered at the level of the documents that define the model. A landing objection (Leg A, 8) is right that volunteered-vs-forced needs an observable. <strong>Scoring rule, fixed now:</strong> a document-level standing change counts as <em>volunteered</em> only if it ships bound to a vendor-committed process (a comment period the vendor obligates itself to answer, a notice right, an appeal mechanism) absent visible regulatory instruction, litigation, or organized user pressure in the preceding twelve months; changes following any of those score as <em>forced</em>; ambiguous cases score <strong>against</strong> the essay. The standing objections that the cloud-SLA analogy already instantiates the volunteered path (Leg A, 12) and that bystanders appear on no chart (Leg A, 10) are the essay&rsquo;s strongest published risks.</p></div>
-
+<div class="callout sun"><p>The essay predicts (horizon: two to three years from 2026-08-23) that user-level standing arrives only where bought, imposed, or extracted &mdash; never volunteered at the level of the documents that define the model. A landing objection (Leg A, 8) is right that volunteered-vs-forced needs an observable. <strong>Scoring rule, fixed now:</strong> a document-level standing change counts as <em>volunteered</em> only if it ships bound to a vendor-committed process (a comment period the vendor obligates itself to answer, a notice right, an appeal mechanism) absent visible regulatory instruction, litigation, or organized user pressure in the preceding twelve months; changes following any of those score as <em>forced</em>; ambiguous cases score <strong>against</strong> the essay. The standing objections that the cloud-SLA analogy already instantiates the volunteered path (Leg A, 12) and that bystanders appear on no chart (Leg A, 10) are the essay&rsquo;s strongest published risks.</p></div>
+          </section>
+          <section class="content-section">
 <h2>Both returns, in full</h2>
 <p class="meta">Everything above is derived from these. Nothing was withheld.</p>
 <h3 style="font-family:system-ui,sans-serif">Leg A &mdash; stealth/ox-alpha (verbatim)</h3>
@@ -396,13 +415,17 @@ The symptoms confirm the diagnosis. The prediction is staked with no exposure: e
 **Microsoft/Azure.** Not characterized at all; present only as the unnamed &quot;enterprise channels&quot; and the &quot;purchasable&quot; operator seat. No direct unfairness. The omission matters: Azure&#x27;s pinned versions and longer lifecycle windows are the strongest operator-tier data points and would have sharpened the thesis — their absence is a missed evidentiary duty. One minor slant: &quot;the operator seat is purchasable — contracts, service terms, negotiated notice&quot; implies bought standing is hollow, which enterprise customers with real change-control commitments could fairly contest.
 
 **Vendors as a class.** &quot;The vendors publish notice policies&quot; and &quot;the coworker marketing sells&quot; generalize a class from two documents and one event; Google, Mistral, xAI, and Meta go unexamined. The scope is declared (&quot;hosted frontier assistants&quot;), but the evidence is two firms — one of which wrote the essay, and the other of which supplies its only concrete case. That asymmetry is the essay&#x27;s fairness problem in miniature.</pre>
-
-<nav class="cnav" aria-label="Issue 25 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/perfect-ai-alignment-is-not-alignment/">The essay</a> &middot; <a href="https://open.spotify.com/episode/6pElPtOkGUskt05bYx612u">Audio companion</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../../">The issue audit</a> &middot; <a href="../../machine-version/">The machine&rsquo;s essay</a> &middot; <a href="../../machine-version/plain/">In plain words</a> &middot; <span class="here" aria-current="page">Audit of the machine&rsquo;s essay</span></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-</div>
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+          </section>
+          <nav class="cnav" aria-label="Issue 25 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/perfect-ai-alignment-is-not-alignment/">The essay</a> &middot; <a href="https://open.spotify.com/episode/6pElPtOkGUskt05bYx612u">Audio companion</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../../">The issue audit</a> &middot; <a href="../../machine-version/">The machine&rsquo;s essay</a> &middot; <a href="../../machine-version/plain/">In plain words</a> &middot; <span class="here" aria-current="page">Audit of the machine&rsquo;s essay</span></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
   </div>
 </footer>
-</body></html>
+</body>
+</html>
