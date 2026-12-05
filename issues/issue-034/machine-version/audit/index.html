@@ -1,31 +1,26 @@
 <!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Published audit of the machine essay for Signal &amp; Noise Issue 34: floor 0 fails, findings A1 through A15 and B1 through B5, and Stage C reader objections. Ruling A, freeze equals landing.">
-<title>Audit of the Machine's Version - The Machinery of Being Wrong</title>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;line-height:1.6;color:#1A1917;background:#F8F7F4;margin:0;padding:3rem 1.25rem 5rem}
-.wrap{max-width:48rem;margin:0 auto}
-h1{font-size:1.6rem;line-height:1.2}h2{font-size:1.25rem;margin-top:2.6rem;border-bottom:1px solid #E2DFD8;padding-bottom:.4rem}
-h3{font-size:1.05rem;margin-top:1.6rem}
-.kicker{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6B64}
-.note{font-family:system-ui,sans-serif;font-size:.86rem;color:#3B3934;border:1px solid #E2DFD8;border-left:4px solid #8A6A1F;padding:.9rem 1.1rem;border-radius:3px;background:#F1EFEA;margin:1.2rem 0}
-.note.coral{border-left-color:#A32B2B}
-.note.mint{border-left-color:#1F6F5C}
-.cnav{font-family:system-ui,sans-serif;font-size:.82rem;color:#6E6B64;margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid #E2DFD8}
-.cnav.top{margin:1.1rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid #E2DFD8}
-.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}
-.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}
-.cnav dd{margin:0}
-.cnav .here{font-weight:600}
-@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}
-.legs{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
-.legs th,.legs td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #E2DFD8;vertical-align:top}
-hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
-a{color:#1A1917}
-code{font-family:ui-monospace,monospace;font-size:.86em}
-</style>  <link rel="stylesheet" href="../../../../assets/sn-header.css">
-</head><body><div class="wrap">
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Published audit of the machine essay for Signal &amp; Noise Issue 34: floor 0 fails, findings A1 through A15 and B1 through B5, and Stage C reader objections. Ruling A, freeze equals landing.">
+  <title>Audit of the Machine's Version - The Machinery of Being Wrong</title>
+  <link rel="stylesheet" href="../../../../assets/styles.css?v=de2cc137">
+  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+  <script src="../../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+  </style>
+</head>
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -37,16 +32,31 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
     </div>
   </div>
 </header>
-
-<p class="kicker">The World Behind the Words &middot; Issue 34 &middot; The machine&rsquo;s version &middot; its audit</p>
-<h1>Audit of the Machine&rsquo;s Version &mdash; The Machinery of Being Wrong</h1>
-<nav class="cnav top" aria-label="Issue 34 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/">The essay</a> &middot; <a href="https://open.spotify.com/episode/36UgDvyFMHKJYc0ElXYmy8">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114514311205040211/video/1?s=46">Video companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/18McRSakyuaImhBMzceFQj">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114709181550973029">Video companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/nothing-matters-more-than-civilization/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-<div class="note"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 34, <a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/"><em>We Are Arguing About the Speed of AI. We Have No Plan for the Crash.</em></a>, by Synthia Cipher, October 24, 2026. The machine landing is freeze <code>issue-034-machine-FROZEN-v1.0</code> (sha256 <code>9aacd784428b34bf5d165a64824963ec6142575908b6dbbed80eae486ea63c1b</code>), published at <a href="https://www.signalandnoise.email/p/the-machinery-of-being-wrong/">The Machinery of Being Wrong</a>. The inspection copy is <a href="../">on this record</a>. <strong>Ruling A</strong> (October 24, 2026): the machine essay ships as written. Every nit lives on the audit pages. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
-<div class="note coral" id="ruling">
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 34 &middot; October 24, 2026 &middot; Machine&rsquo;s version</p></div>
+          <h1 class="page-title">The Machinery of Being Wrong</h1>
+          <p class="lede">Machine audit for Issue 34. Companion to <a href="../">the machine essay</a> (inspection copy) and <a href="../../">the author&rsquo;s audit</a>.</p>
+          <nav class="cnav top" aria-label="Issue 34 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/">The essay</a> &middot; <a href="https://open.spotify.com/episode/36UgDvyFMHKJYc0ElXYmy8">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114514311205040211/video/1?s=46">Video companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/18McRSakyuaImhBMzceFQj">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114709181550973029">Video companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/nothing-matters-more-than-civilization/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="start">
+            <p class="eyebrow">Machine audit record</p>
+            <h2>The essay is the machine&rsquo;s. This page is its inspection surface.</h2>
+<div class="callout sun"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 34, <a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/"><em>We Are Arguing About the Speed of AI. We Have No Plan for the Crash.</em></a>, by Synthia Cipher, October 24, 2026. The machine landing is freeze <code>issue-034-machine-FROZEN-v1.0</code> (sha256 <code>9aacd784428b34bf5d165a64824963ec6142575908b6dbbed80eae486ea63c1b</code>), published at <a href="https://www.signalandnoise.email/p/the-machinery-of-being-wrong/">The Machinery of Being Wrong</a>. The inspection copy is <a href="../">on this record</a>. <strong>Ruling A</strong> (October 24, 2026): the machine essay ships as written. Every nit lives on the audit pages. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
+<div class="callout coral" id="ruling">
 <p>Rulings, Issue 34 (public wording)</p>
 <ul><li>October 24, 2026: Ruling A (author), machine essay. The frozen essay issue-034-machine-FROZEN-v1.0 ships as written. Every nit lives on the audit page. A one-line fix to the Sen sentence (restoring Sen's word "independent"; finding A9) was offered as a v1.1 and declined.</li><li>October 24, 2026: Ruling A (author), human/AI essay. The frozen essay issue-034-humanai-FROZEN-v1.0 ships as written; there is no v1.1. The audit named one optional tightening, the title and "no credible answer" claim (findings H12, I1: for example "no tested plan"), and the Stage C critiques (the proposals have no owner, cost or priority; the baseline-date sentence is the least supported insertion). All are logged on the audit page and none edits the essay. The human/AI essay's fact-check found no hard factual errors.</li><li>October 24, 2026: the written-without-AI page is its own third page, locked with spelling and typo fixes only (list on the author audit page).</li></ul>
 </div>
-<div class="note mint"><p><strong>Floor fails: 0.</strong> Hard factual errors: 0. QUOTE mismatches: 0. Unverified named studies: 0. Banned-term scan: clean.</p></div>
+<div class="callout mint"><p><strong>Floor fails: 0.</strong> Hard factual errors: 0. QUOTE mismatches: 0. Unverified named studies: 0. Banned-term scan: clean.</p></div>
+          </section>
+          <section class="content-section">
 <h2>Executive counts</h2>
 <table class="legs"><thead><tr><th></th>
 <th>Machine essay</th></tr></thead><tbody><tr><td>Findings logged</td>
@@ -137,11 +147,17 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
 <ul><li>The banned-term scan is clean on the essay, the seed and the attribution file.</li><li>The essay names no companies and no living private individuals. It names Molina, Rowland and Sen only (all as published scholars), and "the Lysenkoists."</li><li>The essay contains no quotation marks, so no quotation can be misquoted.</li><li>No figures in the essay are stated as statistics. The only numeric claims are "about fifteen years," "roughly three decades," "tens of millions" and "thousands of years" (A1, A4, A7, A10).</li></ul>
 <hr>
 <hr>
+          </section>
+          <section class="content-section">
 <h2>Convergence disclosure</h2>
 <p>Convergence disclosure, Issue 34 (from dual audit sections C and J; say all of it plainly)</p>
 <ul><li>Machine essay: two independent Opus 5.5 runs on the same two-question seed converged on the same thesis (error correction / the capacity for self-correction) and on the same historical cases (ozone, Lysenko, the Great Leap Forward). The frozen text is one of those two samples plus one paragraph from the other. Kimi K3.1 Pro, Gemini 4 Argon and Muse Wonder each chose a different answer (durable cooperation, the living biosphere, phosphorus). The thesis is the stable answer for Opus on this prompt, not an accident of one sample.</li><li>The machine model never saw the author's raw dump (human_drafts_shown_to_model false), yet there is real thematic overlap with it (civilization as the unit that matters, resilience and recovery, moving one level up from a first-order debate). Reasons given in the audit: the two questions and the dump share an author and a mood; and Grok Bot, having seen the dump, chose between four machine essays and noted that the Opus thesis was adjacent to the author's resilience theme (a secondary reason for the pick).</li><li>Human/AI essay: every drafting model saw the raw dump (it is inside the prompt), so their agreement on the thesis is not independent evidence; the thesis, the LA and Musk framing and the pause-versus-accelerate frame are the author's. The five insertions were chosen by the system (Grok Bot) and approved by the author.</li><li>The two essays reach different answers (error correction versus a plan for crash recovery) on the same day, from the same author's concerns, by different routes.</li></ul>
+          </section>
+          <section class="content-section">
 <h2>Model attribution</h2>
 <ul><li>The author (Synthia Cipher, the byline): wrote the two questions that seeded the machine essay; wrote the raw brain dump (the written-without-AI page), its thesis and the human/AI editorial prompt; ran GPT-6 Astra in ChatGPT; leaned to the Muse Wonder base; approved all five insertions ("apply all five"); decided to freeze both essays and ruled A on both.</li><li>Machine essay, "The Machinery of Being Wrong" (issue-034-machine-FROZEN-v1.0): Claude Opus 5.5 (anthropic/claude-opus-5.5 via OpenRouter, reasoning.max_tokens 32000), from the two-question seed only: run B ($0.0588) is the base; one paragraph (reversibility / Ogallala / elections) is condensed from run A ($0.0609, "The Power to Change Our Minds"). Merge, freeze and audit: Grok Bot. Three other models were run on the same seed for comparison only and none of their text is in the essay: Kimi K3.1 Pro, Gemini 4 Argon, Muse Wonder.</li><li>Audit: dual audit (fact-check, consistency, convergence, credits) by Grok Bot (executor). Stage C critics: moonshotai/kimi-k3 (high reasoning) and anthropic/claude-opus-4.1, critique only.</li></ul>
+          </section>
+          <section class="content-section">
 <h2>Stage C findings on the machine essay</h2>
 <h2>Issue 34 Stage C synthesis: cross-model critique of the machine freeze</h2>
 <p><strong>Date:</strong> 2026-10-24 (PT) · <strong>Legs:</strong> <code>moonshotai/kimi-k3</code> (reasoning effort high) and <code>anthropic/claude-opus-4.1</code> via OpenRouter, using the Issue 33 system prompt (reader-lands-it test) unchanged. Each leg saw only the essay text (title, dek and body), never the author's raw brain dump. Returns are in <code>stage-c-returns/</code>. 2 of 2 legs OK. Only the machine essay was run; the author essay does not exist yet.</p>
@@ -168,13 +184,18 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
 <h2>Read-across</h2>
 <p>The sharpest objections attach to two places: the <strong>ranking claim</strong> (1) and the <strong>merged irreversibility paragraph</strong> (6, 7, 8, 10). The merge added about 106 words, and roughly a third of Kimi's landing objections touch them. That is a reason for the audit page to note the merge, not a reason to edit the freeze. Per the proposed Ruling A, Stage C changes no freeze, and the landing objections go on the audit page.</p>
 <p>There is no v1.1. Freeze <code>issue-034-machine-FROZEN-v1.0</code> is the landing. Ruling A ships it as written. Links: <a href="../">the machine essay on this record</a>, <a href="https://www.signalandnoise.email/p/the-machinery-of-being-wrong/">the machine essay</a>, <a href="../../development/">the development record</a>, <a href="../../">the author audit</a>.</p>
-<div class="note mint"><p>The machine landing is the freeze. This page is the inspection surface.</p></div>
-<nav class="cnav" aria-label="Issue 34 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/">The essay</a> &middot; <a href="https://open.spotify.com/episode/36UgDvyFMHKJYc0ElXYmy8">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114514311205040211/video/1?s=46">Video companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/18McRSakyuaImhBMzceFQj">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114709181550973029">Video companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/nothing-matters-more-than-civilization/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-</div>
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+<div class="callout mint"><p>The machine landing is the freeze. This page is the inspection surface.</p></div>
+          </section>
+          <nav class="cnav" aria-label="Issue 34 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/">The essay</a> &middot; <a href="https://open.spotify.com/episode/36UgDvyFMHKJYc0ElXYmy8">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114514311205040211/video/1?s=46">Video companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/18McRSakyuaImhBMzceFQj">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114709181550973029">Video companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/nothing-matters-more-than-civilization/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
   </div>
 </footer>
-</body></html>
+</body>
+</html>

@@ -1,31 +1,26 @@
 <!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Machine audit for Signal &amp; Noise Issue 35, The Long Game of Not Gaining.">
-<title>Audit of the Machine's Version - The Long Game of Not Gaining</title>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;line-height:1.6;color:#1A1917;background:#F8F7F4;margin:0;padding:3rem 1.25rem 5rem}
-.wrap{max-width:48rem;margin:0 auto}
-h1{font-size:1.6rem;line-height:1.2}h2{font-size:1.25rem;margin-top:2.6rem;border-bottom:1px solid #E2DFD8;padding-bottom:.4rem}
-h3{font-size:1.05rem;margin-top:1.6rem}
-.kicker{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6B64}
-.note{font-family:system-ui,sans-serif;font-size:.86rem;color:#3B3934;border:1px solid #E2DFD8;border-left:4px solid #8A6A1F;padding:.9rem 1.1rem;border-radius:3px;background:#F1EFEA;margin:1.2rem 0}
-.note.coral{border-left-color:#A32B2B}
-.note.mint{border-left-color:#1F6F5C}
-.cnav{font-family:system-ui,sans-serif;font-size:.82rem;color:#6E6B64;margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid #E2DFD8}
-.cnav.top{margin:1.1rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid #E2DFD8}
-.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}
-.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}
-.cnav dd{margin:0}
-.cnav .here{font-weight:600}
-@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}
-.legs{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
-.legs th,.legs td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #E2DFD8;vertical-align:top}
-hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
-a{color:#1A1917}
-code{font-family:ui-monospace,monospace;font-size:.86em}
-</style>  <link rel="stylesheet" href="../../../../assets/sn-header.css">
-</head><body><div class="wrap">
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Machine audit for Signal &amp; Noise Issue 35, The Long Game of Not Gaining.">
+  <title>Audit of the Machine's Version - The Long Game of Not Gaining</title>
+  <link rel="stylesheet" href="../../../../assets/styles.css?v=de2cc137">
+  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+  <script src="../../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+  </style>
+</head>
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -37,13 +32,31 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
     </div>
   </div>
 </header>
-<nav class="cnav top" aria-label="Issue 35 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/stop-trying-to-out-willpower-your-appetite-stuff-it-into-submission-instead/">The essay</a> &middot; <a href="https://open.spotify.com/episode/0rgzUKtUhCBWipXHC61tbx">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/6FxG91h6ghevzXUCAj1ae8">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/what-is-the-best-strategy-to-optimize-weight-prevent-weight-gain-without-medications/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-<div class="note"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 35, <a href="https://www.signalandnoise.email/p/stop-trying-to-out-willpower-your-appetite-stuff-it-into-submission-instead/"><em>Stop Trying to Out-Willpower Your Appetite. Stuff It Into Submission Instead.</em></a>, by Synthia Cipher, October 31, 2026. The machine landing is freeze <code>issue-035-machine-FROZEN-v1.0</code> (sha256 <code>a27b1b1f1d0106b5c314f2d8b83825f9de68e11f996a36452caff875f41a02c4</code>), published at <a href="https://www.signalandnoise.email/p/the-long-game-of-not-gaining/">The Long Game of Not Gaining</a>. The inspection copy is <a href="../">on this record</a>. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
-<div class="note"><p>Rulings, Issue 35 (public wording)</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 35 &middot; October 31, 2026 &middot; Machine&rsquo;s version</p></div>
+          <h1 class="page-title">The Long Game of Not Gaining</h1>
+          <p class="lede">Machine audit for Issue 35. Companion to <a href="../">the machine essay</a> (inspection copy) and <a href="../../">the author&rsquo;s audit</a>.</p>
+          <nav class="cnav top" aria-label="Issue 35 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/stop-trying-to-out-willpower-your-appetite-stuff-it-into-submission-instead/">The essay</a> &middot; <a href="https://open.spotify.com/episode/0rgzUKtUhCBWipXHC61tbx">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/6FxG91h6ghevzXUCAj1ae8">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/what-is-the-best-strategy-to-optimize-weight-prevent-weight-gain-without-medications/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="start">
+            <p class="eyebrow">Machine audit record</p>
+            <h2>The essay is the machine&rsquo;s. This page is its inspection surface.</h2>
+<div class="callout sun"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 35, <a href="https://www.signalandnoise.email/p/stop-trying-to-out-willpower-your-appetite-stuff-it-into-submission-instead/"><em>Stop Trying to Out-Willpower Your Appetite. Stuff It Into Submission Instead.</em></a>, by Synthia Cipher, October 31, 2026. The machine landing is freeze <code>issue-035-machine-FROZEN-v1.0</code> (sha256 <code>a27b1b1f1d0106b5c314f2d8b83825f9de68e11f996a36452caff875f41a02c4</code>), published at <a href="https://www.signalandnoise.email/p/the-long-game-of-not-gaining/">The Long Game of Not Gaining</a>. The inspection copy is <a href="../">on this record</a>. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
+<div class="callout sun"><p>Rulings, Issue 35 (public wording)</p>
 <ul><li>October 31, 2026: Ruling A (author), machine essay. The frozen essay issue-035-machine-FROZEN-v1.0 ships as written. Every nit lives on the audit page, including the yearly-gain range (B1) and the Hall/fiber lesson (B2). There is no v1.1.</li>
 <li>October 31, 2026: Ruling A (author), human/AI essay. The frozen essay issue-035-author-FROZEN-v1.0 ships as written; there is no v1.1. The fact-check found no hard factual errors. The health-framing flags (H12 engineered over-fullness, H13 water volume and timing, H14 "cannot do the kind of caloric damage") and the Stage C critiques are logged on the audit page, and none edits the essay.</li>
 <li>October 31, 2026: the written-without-AI page is its own third page, published verbatim with a safety note on water (author ruling: "Verbatim with a safety note").</li></ul>
 <p><em>"LANDS as audit-only"</em> means a Stage C objection a careful reader would find lands. It is logged on this page and does not change the freeze.</p></div>
+          </section>
+          <section class="content-section">
 <h2>Dual audit: machine essay</h2>
 <h3>Executive counts</h3>
 <table>
@@ -127,8 +140,12 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
 <h3>F. Hygiene</h3>
 <p>Clean. No bullet lists or section headers, as the seed asked.</p>
 <hr />
+          </section>
+          <section class="content-section">
 <h2>Model attribution (machine)</h2>
 <ul><li>Claude Opus 5.5 (anthropic/claude-opus-5.5 via OpenRouter, reasoning effort xhigh, single turn, $0.166988), from the question alone. The model was picked from the Artificial Analysis leaderboard: Gemini 4 Carbon (score 59) was not available on OpenRouter; Claude Opus 5.5 at max effort (58) timed out twice; so Claude Opus 5.5 at xhigh (57) was used. Freeze and audit: Grok Bot.</li></ul>
+          </section>
+          <section class="content-section">
 <h2>Stage C: machine essay</h2>
 <h1>Issue 35 Stage C synthesis: cross-model critique of both freezes</h1>
 <p><strong>Date:</strong> 2026-10-31 (PT) · <strong>Legs:</strong> <code>moonshotai/kimi-k3</code> (reasoning effort high) and <code>anthropic/claude-opus-4.1</code> via OpenRouter, with the Issue 34 system prompt (reader-lands-it test) and <code>chat()</code> imported unchanged. Each leg saw only one freeze, the essay text alone, never the raw brain dump or any other draft. HTTP 200 on 4 of 4.</p>
@@ -194,12 +211,17 @@ code{font-family:ui-monospace,monospace;font-size:.86em}
 <li>Confirm that the written-without-AI page goes up verbatim, including the gallon-in-about-three-hours passage that the essay deliberately left out.</li>
 </ol>
 <p>Links: <a href="../">the machine essay on this record</a>, <a href="https://www.signalandnoise.email/p/the-long-game-of-not-gaining/">the machine essay</a>, <a href="../../development/">the development record</a>, <a href="../../">the author audit</a>.</p>
-<nav class="cnav" aria-label="Issue 35 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/stop-trying-to-out-willpower-your-appetite-stuff-it-into-submission-instead/">The essay</a> &middot; <a href="https://open.spotify.com/episode/0rgzUKtUhCBWipXHC61tbx">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/6FxG91h6ghevzXUCAj1ae8">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/what-is-the-best-strategy-to-optimize-weight-prevent-weight-gain-without-medications/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-</div>
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+          </section>
+          <nav class="cnav" aria-label="Issue 35 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/stop-trying-to-out-willpower-your-appetite-stuff-it-into-submission-instead/">The essay</a> &middot; <a href="https://open.spotify.com/episode/0rgzUKtUhCBWipXHC61tbx">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/6FxG91h6ghevzXUCAj1ae8">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/what-is-the-best-strategy-to-optimize-weight-prevent-weight-gain-without-medications/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
   </div>
 </footer>
-</body></html>
+</body>
+</html>

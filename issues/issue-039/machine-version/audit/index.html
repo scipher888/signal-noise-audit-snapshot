@@ -1,39 +1,26 @@
 <!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Machine audit for Signal &amp; Noise Issue 39, The Tutor Who Never Sighs. Every named study checked; no floor defects.">
-<title>Audit of the Machine's Version - The Tutor Who Never Sighs</title>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;line-height:1.6;color:#1A1917;background:#F8F7F4;margin:0;padding:3rem 1.25rem 5rem}
-.wrap{max-width:48rem;margin:0 auto}
-h1{font-size:1.85rem;line-height:1.15;margin:.4rem 0 .6rem}
-h2{font-size:1.35rem;line-height:1.25;margin:2rem 0 .4rem}
-.kicker{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6B64}
-.dek{font-size:1.05rem}
-.note{font-family:system-ui,sans-serif;font-size:.86rem;color:#3B3934;border:1px solid #E2DFD8;border-left:4px solid #8A6A1F;padding:.9rem 1.1rem;border-radius:3px;background:#F1EFEA;margin:1.4rem 0}
-.note.coral{border-left-color:#A32B2B}
-.note.mint{border-left-color:#1F6F5C}
-.cnav{font-family:system-ui,sans-serif;font-size:.82rem;color:#6E6B64;margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid #E2DFD8}
-.cnav.top{margin:1.2rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid #E2DFD8}
-.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}
-.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}
-.cnav dd{margin:0}
-.cnav a{color:#1A1917}
-.cnav .here{font-weight:600}
-@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}
-p{margin:1rem 0}
-a{color:#1A1917}
-code{font-family:ui-monospace,monospace;font-size:.86em}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
-th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #E2DFD8;vertical-align:top}
-
-h1{font-size:1.6rem;line-height:1.2}
-h2{font-size:1.25rem;margin-top:2.6rem;border-bottom:1px solid #E2DFD8;padding-bottom:.4rem}
-h3{font-size:1.05rem;margin-top:1.6rem}
-hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
-</style>  <link rel="stylesheet" href="../../../../assets/sn-header.css">
-</head><body><div class="wrap">
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Machine audit for Signal &amp; Noise Issue 39, The Tutor Who Never Sighs. Every named study checked; no floor defects.">
+  <title>Audit of the Machine's Version - The Tutor Who Never Sighs</title>
+  <link rel="stylesheet" href="../../../../assets/styles.css?v=de2cc137">
+  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+  <script src="../../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+  </style>
+</head>
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -45,11 +32,27 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
     </div>
   </div>
 </header>
-
-<nav class="cnav top" aria-label="Issue 39 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/in-praise-of-the-ai-dilettante/">The essay</a> &middot; <a href="https://open.spotify.com/episode/37FvQ8Ny2wnOAvlza3PJlT">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/0sh3lw5aSSXznofm7qMNz7">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-039-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-<div class="note mint"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 39, <a href="https://www.signalandnoise.email/p/in-praise-of-the-ai-dilettante/"><em>In Praise of the AI Dilettante</em></a>, by the author. The machine landing is freeze <code>machine-essay-FROZEN-v1.0</code> (sha256 <code>841c6de38e4fd69cb505c01f8f6edb930d288860faecd45a00af45589b831345</code>). The inspection copy is <a href="../">on this record</a>. The author audit is <a href="../../">here</a>. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
-<div class="note"><p><strong>The essay companions are live.</strong> Signal &amp; Noise web pull request 125 was merged November 29, 2026, 10:22:43 PM PST, commit <code>1e7ce159e413a227df2b8d513f6c803db6ce47bd</code>. Rechecked for this record at about 10:26 PM PST: each of the three pages returned HTTP 200, and the essay text on each live page rebuilds to its freeze hash. The source page reproduces the published brain dump, written without AI, typo kept. This audit record is the inspection surface for those live pages.</p><p><strong>Audio companions are published Spotify episodes.</strong> These are plain canonical links. This record does not embed a player and does not store audio files. <a href="https://open.spotify.com/episode/37FvQ8Ny2wnOAvlza3PJlT">In Praise of the AI Dilettante</a>. oEmbed, the canonical page, the embed, and a headless browser load each returned that title on November 29, 2026, about 10:50 PM PST. The embed duration field is 281527 ms, which rounds to 4:42. <a href="https://open.spotify.com/episode/0sh3lw5aSSXznofm7qMNz7">The Tutor Who Never Sighs</a>. oEmbed, the canonical page, the embed, and a headless browser load each returned that title at the same time. The embed duration field is 261256 ms, which rounds to 4:21. Both narrations are xAI eve voice at 1.5&times;: title, dek, and the full frozen text, with no added intro or outro. As in Issue 38, the machine essay&rsquo;s question-provenance note is on the page and is not spoken. The reported API total does not include text-to-speech charges, which the service did not report, and none are added here.</p></div>
-<div class="note coral" id="ruling"><p>Rulings confirmed November 29, 2026: Ruling A for both essays (November 29, 2026, 9:54 PM PT). Both ship byte-identical to the frozen files. Every nit and Stage C critique stays on the audit pages. There is no editor&#x27;s or correction note above either essay. The author then merged the Issue 39 pull requests (this record, PR 58, at 10:22:28 PM PST; the newsletter pages, PR 125, at 10:22:43 PM PST).</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 39 &middot; November 29, 2026 &middot; Machine&rsquo;s version</p></div>
+          <h1 class="page-title">The Tutor Who Never Sighs</h1>
+          <p class="lede">Machine audit for Issue 39 (November 29, 2026). Companions: the <a href="https://www.signalandnoise.email/p/the-tutor-who-never-sighs/">machine essay</a> (<a href="../">inspection copy</a>), the <a href="https://www.signalandnoise.email/p/in-praise-of-the-ai-dilettante/">human/AI essay</a> (<a href="../../">its audit</a>), and the <a href="https://www.signalandnoise.email/p/issue-039-source-material/">source material</a> written without AI.</p>
+          <nav class="cnav top" aria-label="Issue 39 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/in-praise-of-the-ai-dilettante/">The essay</a> &middot; <a href="https://open.spotify.com/episode/37FvQ8Ny2wnOAvlza3PJlT">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/0sh3lw5aSSXznofm7qMNz7">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-039-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="start">
+            <p class="eyebrow">Machine audit record</p>
+            <h2>The essay is the machine&rsquo;s. This page is its inspection surface.</h2>
+            <p><strong>The essay companions are live.</strong> Signal &amp; Noise web pull request 125 was merged November 29, 2026, 10:22:43 PM PST, commit <code>1e7ce159e413a227df2b8d513f6c803db6ce47bd</code>. Rechecked for this record at about 10:26 PM PST: each of the three pages returned HTTP 200, and the essay text on each live page rebuilds to its freeze hash. The source page reproduces the published brain dump, written without AI, typo kept. This audit record is the inspection surface for those live pages.</p>
+            <p><strong>Audio companions are published Spotify episodes.</strong> These are plain canonical links. This record does not embed a player and does not store audio files. <a href="https://open.spotify.com/episode/37FvQ8Ny2wnOAvlza3PJlT">In Praise of the AI Dilettante</a>. oEmbed, the canonical page, the embed, and a headless browser load each returned that title on November 29, 2026, about 10:50 PM PST. The embed duration field is 281527 ms, which rounds to 4:42. <a href="https://open.spotify.com/episode/0sh3lw5aSSXznofm7qMNz7">The Tutor Who Never Sighs</a>. oEmbed, the canonical page, the embed, and a headless browser load each returned that title at the same time. The embed duration field is 261256 ms, which rounds to 4:21. Both narrations are xAI eve voice at 1.5&times;: title, dek, and the full frozen text, with no added intro or outro. As in Issue 38, the machine essay&rsquo;s question-provenance note is on the page and is not spoken. The reported API total does not include text-to-speech charges, which the service did not report, and none are added here.</p>
+            <div class="callout mint"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 39, <a href="https://www.signalandnoise.email/p/in-praise-of-the-ai-dilettante/"><em>In Praise of the AI Dilettante</em></a>, by the author. The machine landing is freeze <code>machine-essay-FROZEN-v1.0</code> (sha256 <code>841c6de38e4fd69cb505c01f8f6edb930d288860faecd45a00af45589b831345</code>). The inspection copy is <a href="../">on this record</a>. The author audit is <a href="../../">here</a>. The development record is <a href="../../development/">the conversation behind this</a>.</p></div>
+            <div class="callout coral" id="ruling"><p>Rulings confirmed November 29, 2026: Ruling A for both essays (November 29, 2026, 9:54 PM PT). Both ship byte-identical to the frozen files. Every nit and Stage C critique stays on the audit pages. There is no editor&#x27;s or correction note above either essay. The author then merged the Issue 39 pull requests (this record, PR 58, at 10:22:28 PM PST; the newsletter pages, PR 125, at 10:22:43 PM PST).</p>
 <ul>
 <li>Author freeze <code>author-essay-FROZEN.md</code>, sha256 <code>c7e3c152f2fd2e6b86c05b533584b32f1b438ae835d92a94cbcbd047140d086c</code>. Muse Wonder is the base; GPT-6.2 Astra contributed the shorts-and-memes beat; Gemini 4 Neon contributed the title and dek; the author made the wording edits in the freeze. Artistic-license personal details stay in the essay at the author&rsquo;s request.</li>
 <li>Machine freeze <code>machine-essay-FROZEN-v1.0</code>, sha256 <code>841c6de38e4fd69cb505c01f8f6edb930d288860faecd45a00af45589b831345</code>. It is Claude Fable 5.2&rsquo;s essay, unchanged. Its bytes match machine alternative 01.</li>
@@ -59,9 +62,11 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <li>The dual audit, Stage C synthesis and execution method were written before publication. Their pre-publication status sentences are historical. The rulings closed those choices; they did not withdraw any finding.</li>
 </ul>
 <p>This is an editorial disposition. It does not certify that the essays are true.</p></div>
-<h2 id="audit">Dual audit</h2>
-<p>Machine findings are M1&ndash;M9. Author findings A1&ndash;A10 are in the same document, so neither set is filed only on the other page.</p>
-<h1 id="dual-audit-signal-noise-issue-39-dual-source-and-floor-audit">Signal &amp; Noise, Issue 39: dual source and floor audit</h1>
+          </section>
+          <section class="content-section" id="audit">
+            <h2>Dual audit</h2>
+            <p>Machine findings are M1&ndash;M9. Author findings A1&ndash;A10 are in the same document, so neither set is filed only on the other page.</p>
+            <h1 id="dual-audit-signal-noise-issue-39-dual-source-and-floor-audit">Signal &amp; Noise, Issue 39: dual source and floor audit</h1>
 <p><em>Update after publication: the rulings were confirmed on November 29, 2026, and the essays are live. The status sentences in this document were written before that and are kept as written; they did not withdraw any finding.</em></p>
 <p>Prepared Nov 29, 2026, about 9:41 PM PT (America/Los_Angeles). Private; not published. Both freezes are unchanged. This is a record of objections and evidence, not a validation.</p>
 <ul><li>Sources: <a href="../../source/audit/sources/SOURCE-LOG.md">SOURCE-LOG.md</a>. Methods: <a href="../../source/audit/execution-method.md">execution method</a>. Official critic returns: <a href="../../source/audit/stage-c-synthesis.md">stage-c-synthesis.md</a>. Claim-script: the supplementary claim-script (author: 2 PASS / 10 NEEDS-HUMAN; machine: 9 PASS / 3 NEEDS-HUMAN; no FAIL).</li><li>Default recommendation is Ruling A (findings stay in the audit; freezes untouched). See <a href="../../source/RULINGS.md">RULINGS.md</a>.</li></ul>
@@ -114,8 +119,10 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <ul><li><strong>Muse Wonder:</strong> base of the author essay.</li><li><strong>GPT-6.2 Astra:</strong> shorts-and-memes beat (and related tinkering/attention material) carried into the author freeze.</li><li><strong>Gemini 4 Neon:</strong> title <em>In Praise of the AI Dilettante</em> and the dek <em>Welcome to the age of the dilettante.</em></li><li><strong>Claude Fable 5.2:</strong> the machine essay, byte-identical in the freeze. A Fable "Society of Dilettanti" paragraph was considered in an earlier redline and was <strong>cut</strong> from the frozen author text.</li><li><strong>Owner edits:</strong> among them, "ushering in the age of the dilettante — in the very best sense of the word"; "Rational people sometimes opted out" (past tense kept); "Here is the detail that weakens my efficiency pitch" (owner changed "spoils" to "weakens"); the "sneer at dilettantism / practice it honestly" sentences were cut.</li><li><strong>Grok Bot / the editor:</strong> merge work, isolation, freezes, this audit, and process running. Not a co-author of either opinion.</li></ul>
 <h2 id="dual-audit-recommended-rulings">Recommended rulings</h2>
 <p><strong>Author: A. Machine: A.</strong> No FLOOR. No narrow B is offered. Word-count overage is already disclosed. This audit does not authorize publication, a PR, an email, or a change to either freeze.</p>
-<h2 id="stage-c">Stage C synthesis</h2>
-<h1 id="stage-c-synthesis-issue-39-stage-c-synthesis">Issue 39 Stage C synthesis</h1>
+          </section>
+          <section class="content-section" id="stage-c">
+            <h2>Stage C synthesis</h2>
+            <h1 id="stage-c-synthesis-issue-39-stage-c-synthesis">Issue 39 Stage C synthesis</h1>
 <p>Prepared Nov 29, 2026, about 9:41 PM PT (America/Los_Angeles). Private; not published.</p>
 <p><strong>Official critics</strong> (owner an owner message): GPT-6.2 Sol, reasoning effort medium (<code>openai/gpt-6.2-sol</code>), and Gemini 4 Neon, reasoning effort medium (<code>google/gemini-4-neon</code>). Issue 38 prompts, isolation, <code>max_tokens</code> 12,000, no tools. All four official legs succeeded on the first attempt. Returns are in <code>audit/stage-c/</code>. Reported official cost: $0.180037.</p>
 <p>Neither official critic alleged a fabricated event, quote, or number. Their objections are ARGUMENT, SCOPE, or HYGIENE.</p>
@@ -140,9 +147,9 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <p>Both official critics flag the leap from a carefully built, one-course tutor to "any subject, at any hour"; the mismatch between evidence (constrained tutors) and advice (prompt a general chatbot carefully); and the incomplete verification story. Neon stresses sycophancy and unknown unknowns; Sol stresses missing citations and an over-sharp effort rule. Again, argument and scope, not invented studies or numbers.</p>
 <h2 id="stage-c-synthesis-supplementary-kimi-k3-opus-4-1-not-official">Supplementary Kimi K3 / Opus 4.1 (not official)</h2>
 <p>Kept only for the record, under <code>audit/stage-c/supplementary-kimi-opus/</code>. Those four legs also treated the freezes as argumentatively vulnerable rather than factually fabricated, and they raised several of the same points (hoped-for sports pipeline, old middles, "any subject," verification gaps, "did no such damage" / carefully-built vs. general chatbot). They are not part of the official Stage C and were not used to decide recommended rulings.</p>
-<h2 id="stage-c-machine-sol">Official Stage C raw return — machine essay, GPT-6.2 Sol</h2>
-<p>Official critic text. Dispositions are in the synthesis. GPT-6.2 Sol (<code>openai/gpt-6.2-sol</code>, reasoning medium).</p>
-<h1 id="machine-leg-a-gpt-6.2-sol-stage-c-official-machine-leg-a-gpt-6-2-sol">Stage C (official) — machine-leg-a-gpt-6.2-sol</h1>
+            <h2 id="stage-c-machine-sol">Official Stage C raw return — machine essay, GPT-6.2 Sol</h2>
+            <p>Official critic text. Dispositions are in the synthesis. GPT-6.2 Sol (<code>openai/gpt-6.2-sol</code>, reasoning medium).</p>
+            <h1 id="machine-leg-a-gpt-6.2-sol-stage-c-official-machine-leg-a-gpt-6-2-sol">Stage C (official) — machine-leg-a-gpt-6.2-sol</h1>
 <ol><li><strong>Someone else’s delight doesn’t establish that your boredom is fixable.</strong></li></ol>
 <ul><li><strong>Passage:</strong> The existence of people who enjoy accounting standards “means boredom lives in the meeting between a particular person and a particular presentation.”</li><li><strong>Objection:</strong> Different people enjoying different things shows that boredom isn’t an intrinsic property of a subject. It doesn’t show that changing the presentation will make a given person interested.</li><li><strong>Why it lands:</strong> “It means” makes the opening anecdote carry an inference the essay itself qualifies near the end: sometimes there is no reason to care.</li><li><strong>Severity:</strong> ARGUMENT</li></ul>
 <ol><li><strong>The evidence for the tutoring claim is narrower than “for any subject.”</strong></li></ol>
@@ -160,9 +167,9 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <ol><li><strong>The research claims are harder to check than the essay’s own advice would suggest.</strong></li></ol>
 <ul><li><strong>Passage:</strong> “Later research puts the advantage lower,” “a recent experiment at Harvard,” and “a study led by researchers at the University of Pennsylvania.”</li><li><strong>Objection:</strong> The essay gives precise-sounding comparisons but no titles, links, or other reliable pointers. “Roughly twice as much” also leaves the reader to infer what was measured.</li><li><strong>Why it lands:</strong> These findings carry much of the argument, and the essay explicitly tells readers to inspect the source passage behind consequential claims. It doesn’t give them a straightforward way to do that here.</li><li><strong>Severity:</strong> HYGIENE</li></ul>
 <p><strong>Count: 8 objections.</strong></p>
-<h2 id="stage-c-machine-neon">Official Stage C raw return — machine essay, Gemini 4 Neon</h2>
-<p>Official critic text. Gemini 4 Neon (<code>google/gemini-4-neon</code>, reasoning medium).</p>
-<h1 id="machine-leg-b-gemini-4-neon-stage-c-official-machine-leg-b-gemini-4-neon">Stage C (official) — machine-leg-b-gemini-4-neon</h1>
+            <h2 id="stage-c-machine-neon">Official Stage C raw return — machine essay, Gemini 4 Neon</h2>
+            <p>Official critic text. Gemini 4 Neon (<code>google/gemini-4-neon</code>, reasoning medium).</p>
+            <h1 id="machine-leg-b-gemini-4-neon-stage-c-official-machine-leg-b-gemini-4-neon">Stage C (official) — machine-leg-b-gemini-4-neon</h1>
 <ol><li><strong>Quote/paraphrase:</strong> The essay cites the UPenn study (where an ordinary chatbot left math students scoring <em>worse</em> on exams than students who never used it, while a hint-only version did not) and the Harvard physics experiment ("The words to hold on to are 'carefully built'"). Yet its practical advice for the reader is simply to self-regulate with an ordinary AI: "provided you let it make you work," "asking it to question you more than it tells you, and every so often closing the laptop."</li></ol>
 <ul><li><strong>Objection:</strong> The essay's own evidence undermines its prescription. The empirical successes came from specially engineered, constrained tutoring systems, not from ordinary users using willpower and clever prompting to fight a default chatbot's urge to hand over the answer.</li><li><strong>Why it lands:</strong> A careful reader will notice the bait-and-switch. If default chatbots actively hurt learning when learners let them do the thinking, telling bored or intimidated adults to act as their own instructional designers—and to resist the easiest path every time—puts the exact burden back on the learner that the tutor was supposed to lift.</li><li><strong>Severity:</strong> ARGUMENT</li></ul>
 <ol><li><strong>Quote/paraphrase:</strong> In paragraph 9, the essay addresses AI hallucination by advising: "ask where in the source the claim appears and go read that passage." Yet in paragraph 5, the food-truck owner asks open-ended tax questions about a $9,000 griddle with no source document attached; and in paragraph 9 itself, the essay tells readers to ask "why the change was made and who objected," right after noting that "the document itself rarely tells you the plot."</li></ol>
@@ -176,9 +183,9 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <ol><li><strong>Quote/paraphrase:</strong> "The people who read accounting standards for pleasure... know enough for each new paragraph to land on something... Reaching that point used to take years, and most of us quit well before. Now it is possible to begin there, with a question about a griddle."</li></ol>
 <ul><li><strong>Objection:</strong> The ending conflates having a personal hook with possessing the accumulated background knowledge that makes an expert enjoy a dry field.</li><li><strong>Why it lands:</strong> Asking about a griddle gives a beginner immediate <em>relevance</em>, not the dense mental lattice that lets an accountant see how a new paragraph contradicts a colleague or reshapes a practice. Claiming you can "begin there" overpromises a shortcut to expert engagement that the essay's own previous paragraph ("Some of it will stay work") rightly concedes does not exist.</li><li><strong>Severity:</strong> ARGUMENT</li></ul>
 <p>Total objections: 6</p>
-<h2 id="stage-c-machine-supplementary">Supplementary Stage C — machine essay (not official)</h2>
-<p>These two returns were run first, on the prior-issue slate, before the owner changed the official models. They are kept for the record only and are not official Stage C. Kimi K3 (reasoning high) and Claude Opus 4.1.</p>
-<h1 id="supplementary-machine-leg-a-kimi-k3-stage-c-machine-leg-a-kimi-k3">Stage C — machine-leg-a-kimi-k3</h1>
+            <h2 id="stage-c-machine-supplementary">Supplementary Stage C — machine essay (not official)</h2>
+            <p>These two returns were run first, on the prior-issue slate, before the owner changed the official models. They are kept for the record only and are not official Stage C. Kimi K3 (reasoning high) and Claude Opus 4.1.</p>
+            <h1 id="supplementary-machine-leg-a-kimi-k3-stage-c-machine-leg-a-kimi-k3">Stage C — machine-leg-a-kimi-k3</h1>
 <h2 id="supplementary-machine-leg-a-kimi-k3-objections">Objections</h2>
 <ol><li><strong>“Almost always, nothing is being asked of you.”</strong></li></ol>
 <ul><li><strong>Objection:</strong> This is too categorical. Textbooks contain exercises, lectures often include questioning or assigned problem sets, and mandatory compliance modules commonly require quizzes.</li><li><strong>Why it lands:</strong> The essay names formats that frequently do make demands, so the claim undercuts its own four-part diagnosis of boredom. The sharper claim is that the demands are badly timed, generic, or disconnected from the learner’s needs.</li><li><strong>Severity:</strong> ARGUMENT</li></ul>
@@ -209,7 +216,7 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <ol><li><strong>“Reaching that point used to take years… Now it is possible to begin there, with a question about a griddle.”</strong></li></ol>
 <ul><li><strong>Objection:</strong> This conflates two different states. A personalized question can make one topic immediately relevant, but it does not provide the accumulated knowledge that lets an expert’s “each new paragraph… land on something.”</li><li><strong>Why it lands:</strong> The closing claim conflicts with the essay’s own explanation of expert enjoyment. AI can create an entry point or simulate part of the expert’s context; it cannot, by a single conversational move, place a novice where years of conceptual accumulation have placed the expert.</li><li><strong>Severity:</strong> ARGUMENT</li></ul>
 <p><strong>Count: 14 objections.</strong></p>
-<h1 id="supplementary-machine-leg-b-claude-opus-4.1-stage-c-machine-leg-b-claude-opus-4-1">Stage C — machine-leg-b-claude-opus-4.1</h1>
+            <h1 id="supplementary-machine-leg-b-claude-opus-4.1-stage-c-machine-leg-b-claude-opus-4-1">Stage C — machine-leg-b-claude-opus-4.1</h1>
 <h2 id="supplementary-machine-leg-b-claude-opus-4.1-objections">Objections</h2>
 <h3 id="supplementary-machine-leg-b-claude-opus-4.1-1-contradictory-claims-about-ai-truthfulness">1. Contradictory Claims About AI Truthfulness</h3>
 <p><strong>Quote</strong>: "These systems do still say false things with complete composure, so for anything you intend to act on, ask where in the source the claim appears and go read that passage."</p>
@@ -237,8 +244,10 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <p><strong>Why it lands</strong>: Readers familiar with how AI works would recognize this as requiring information the AI likely doesn't have access to.</p>
 <p><strong>Severity</strong>: FLOOR</p>
 <p><strong>Total objections: 5</strong></p>
-<h2 id="sources">Source log</h2>
-<h1 id="SOURCE-LOG-issue-39-source-log">Issue 39 source log</h1>
+          </section>
+          <section class="content-section" id="sources">
+            <h2>Source log</h2>
+            <h1 id="SOURCE-LOG-issue-39-source-log">Issue 39 source log</h1>
 <p>Prepared Nov 29, 2026, PT. Grok Bot review of public pages and local snapshots. Not a paid model protocol.</p>
 <p>Frozen hashes were verified before any critique or claim-script work, and again at write-up:</p>
 <ul><li>Author: <code>author/frozen/issue-039-author-FROZEN.md</code>, sha256 <code>c7e3c152f2fd2e6b86c05b533584b32f1b438ae835d92a94cbcbd047140d086c</code>, 7,277 bytes, 1,233 body words (whitespace tokens; title and dek excluded).</li><li>Machine: <code>machine/frozen/issue-039-machine-FROZEN.md</code>, sha256 <code>841c6de38e4fd69cb505c01f8f6edb930d288860faecd45a00af45589b831345</code>, 7,028 bytes, 1,234 body words. Byte-identical to <code>machine/read/01-claude-fable-5.2.md</code>.</li></ul>
@@ -256,9 +265,11 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <ul><li><strong>Amateur etymology:</strong> Wiktionary, <a href="https://en.wiktionary.org/wiki/amateur">https://en.wiktionary.org/wiki/amateur</a> (fetched Nov 29, 2026). Borrowed from French <em>amateur</em>, from Latin <em>amātor</em> ("lover"), from <em>amāre</em> ("to love"); also, a person who cultivates a pursuit without engaging in it professionally. The essay's "amateur in the original sense, someone motivated by love or curiosity rather than profession" is a fair paraphrase, not a verbatim historical quotation. Etymonline was blocked by a Cloudflare interstitial.</li><li><strong>Dunning–Kruger:</strong> Wikipedia, <a href="https://en.wikipedia.org/wiki/Dunning–Kruger_effect">https://en.wikipedia.org/wiki/Dunning–Kruger_effect</a>. The effect is overconfidence of people with low ability in a specific area (Dunning &amp; Kruger, 1999). Popular culture sometimes flattens this. The essay's "Dunning-Kruger effect now comes with citations and a confident tone of voice" is rhetorical, not a measured finding.</li><li><strong>Hallucination / composed falsehoods:</strong> supported in general by Kestin ("uncanny confidence when giving an incorrect answer") and Bastani (GPT Base hallucinations; "Generative AI is fallible").</li><li><strong>Personal and product details</strong> (never watched a full LA sports game; colleagues; sports pipeline being assembled; Daily State of AI; shorts and memes): accepted by the owner as artistic license. Listed in the dual audit. Not treated as FLOOR unless they make a checkable claim about third parties or the world. None do.</li></ul>
 <h2 id="SOURCE-LOG-failed-or-partial-fetches-disclosed">Failed or partial fetches (disclosed)</h2>
 <ul><li>PNAS page for Bastani: Cloudflare interstitial. Used the author's PDF instead.</li><li>Bloom MIT/JSTOR PDF: citations only, not the article.</li><li>Bloom Syracuse PDF: fetch from this box failed; excerpt taken from the public PDF as indexed.</li><li>VanLehn full PDF: not obtained; abstract and standard reported effect sizes used.</li><li>Etymonline: Cloudflare interstitial; Wiktionary used.</li></ul>
-<h2 id="credits">Credits and cost</h2>
-<p>Actual API-reported total <strong>$5.156202776</strong>. The selected machine run cost $1.656800. The critics of this freeze cost $0.040926 (Kimi K3) and $0.084315 (Claude Opus 4.1).</p>
-<h1 id="CREDITS-credits-and-attribution-issue-39">Credits and attribution — Issue 39</h1>
+          </section>
+          <section class="content-section" id="credits">
+            <h2>Credits and cost</h2>
+            <p>Actual API-reported total <strong>$5.156202776</strong>. The selected machine run cost $1.656800. The critics of this freeze cost $0.040926 (Kimi K3) and $0.084315 (Claude Opus 4.1).</p>
+            <h1 id="CREDITS-credits-and-attribution-issue-39">Credits and attribution — Issue 39</h1>
 <p>Prepared November 29, 2026 (PT), for review. Not published.</p>
 <p><strong>Human/AI essay</strong> (<em>In Praise of the AI Dilettante</em>)</p>
 <ul><li>Muse Wonder wrote the base draft the author selected.</li><li>GPT-6.2 Astra contributed the shorts-and-memes beat, which the author asked to keep.</li><li>Gemini 4 Neon contributed the title and the dek (<em>Welcome to the age of the dilettante.</em>).</li><li>The author made the wording edits that appear in the freeze, including “weakens my efficiency pitch,” and cut material that had been considered in an earlier redline (including a Society of Dilettanti paragraph). The published prose is the freeze the author approved.</li></ul>
@@ -271,13 +282,18 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <p><strong>Supplementary Stage C (not official)</strong></p>
 <ul><li>Kimi K3 (reasoning effort high) and Claude Opus 4.1 were run first, on the prior-issue slate, before the owner changed the official models. Their returns are kept in this record, clearly labeled supplementary, and are not the official critique.</li></ul>
 <p>No audio companion is included yet.</p>
-<p><a href="../">The machine essay on this record</a> · <a href="../../development/">the development record</a> · <a href="../../">the author audit</a>.</p>
-<nav class="cnav " aria-label="Issue 39 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/in-praise-of-the-ai-dilettante/">The essay</a> &middot; <a href="https://open.spotify.com/episode/37FvQ8Ny2wnOAvlza3PJlT">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/0sh3lw5aSSXznofm7qMNz7">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-039-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-</div>
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+            <p><a href="../">The machine essay on this record</a> · <a href="../../development/">the development record</a> · <a href="../../">the author audit</a>.</p>
+          </section>
+          <nav class="cnav " aria-label="Issue 39 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/in-praise-of-the-ai-dilettante/">The essay</a> &middot; <a href="https://open.spotify.com/episode/37FvQ8Ny2wnOAvlza3PJlT">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/0sh3lw5aSSXznofm7qMNz7">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-039-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
   </div>
 </footer>
-</body></html>
+</body>
+</html>

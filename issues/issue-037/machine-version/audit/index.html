@@ -1,39 +1,27 @@
 <!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Machine audit for Signal &amp; Noise Issue 37, Where the Starship Catch Ranks, and What It Could Change. Findings kept, including the disclosed confirmation caveat and the EUV figure.">
-<title>Audit of the Machine's Version - Where the Starship Catch Ranks, and What It Could Change</title>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;line-height:1.6;color:#1A1917;background:#F8F7F4;margin:0;padding:3rem 1.25rem 5rem}
-.wrap{max-width:48rem;margin:0 auto}
-h1{font-size:1.85rem;line-height:1.15;margin:.4rem 0 .6rem}
-h2{font-size:1.35rem;line-height:1.25;margin:2rem 0 .4rem}
-.kicker{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6B64}
-.dek{font-size:1.05rem}
-.note{font-family:system-ui,sans-serif;font-size:.86rem;color:#3B3934;border:1px solid #E2DFD8;border-left:4px solid #8A6A1F;padding:.9rem 1.1rem;border-radius:3px;background:#F1EFEA;margin:1.4rem 0}
-.note.coral{border-left-color:#A32B2B}
-.note.mint{border-left-color:#1F6F5C}
-.cnav{font-family:system-ui,sans-serif;font-size:.82rem;color:#6E6B64;margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid #E2DFD8}
-.cnav.top{margin:1.2rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid #E2DFD8}
-.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}
-.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}
-.cnav dd{margin:0}
-.cnav a{color:#1A1917}
-.cnav .here{font-weight:600}
-@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}
-p{margin:1rem 0}
-a{color:#1A1917}
-code{font-family:ui-monospace,monospace;font-size:.86em}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
-th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #E2DFD8;vertical-align:top}
-
-h1{font-size:1.6rem;line-height:1.2}
-h2{font-size:1.25rem;margin-top:2.6rem;border-bottom:1px solid #E2DFD8;padding-bottom:.4rem}
-h3{font-size:1.05rem;margin-top:1.6rem}
-hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
-</style>  <link rel="stylesheet" href="../../../../assets/sn-header.css">
-</head><body><div class="wrap">
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Machine audit for Signal &amp; Noise Issue 37, Where the Starship Catch Ranks, and What It Could Change. Findings kept, including the disclosed confirmation caveat and the EUV figure.">
+  <title>Audit of the Machine's Version - Where the Starship Catch Ranks, and What It Could Change</title>
+  <link rel="stylesheet" href="../../../../assets/styles.css?v=de2cc137">
+  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+  <script src="../../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+    .dek{font-size:1.05rem}
+  </style>
+</head>
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -45,13 +33,28 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
     </div>
   </div>
 </header>
-
-<nav class="cnav top" aria-label="Issue 37 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/">The essay</a> &middot; <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-037-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-<div class="note mint"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 37, <a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/"><em>What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</em></a>, by Synthia Cipher. The machine landing is freeze <code>machine-essay-FROZEN-v1.0</code> (sha256 <code>f6544821668c6f85880a3bd9dde5659ed1a7450617158261addd166ad85f5a64</code>). The inspection copy is <a href="../">on this record</a>. The author audit is <a href="../../">here</a>. The development record is <a href="../../development/">the conversation behind this</a>. The audio companion is linked above.</p></div>
-<div class="note"><p><strong>The essay companions are live.</strong> Signal &amp; Noise web pull request 51 was merged November 14, 2026, 10:40:15 PM PST, commit <code>d040e51ec8255b3ccf9f8f32c1759a81e528eb40</code>. Rechecked for this record at 10:41 PM PST: each of the three pages returned HTTP 200, and the essay text on each live page rebuilds to its freeze hash. The source page reproduces the verbatim source. This audit record is the inspection surface for those live pages.</p></div>
-<div class="note"><p><strong>Audio companions are published Spotify episodes.</strong> These are plain canonical links. This record does not embed a player and does not store audio files. Author: <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</a>. oEmbed, the canonical page, the embed, and a headless browser load each returned that title on November 15, 2026, about 7:00 AM PST. The embed duration field is 225625 ms, which rounds to 3:46. Machine: <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Where the Starship Catch Ranks, and What It Could Change</a>. oEmbed, the canonical page, the embed, and a headless browser load each returned that title at the same time. The embed duration field is 275127 ms, which rounds to 4:35. Both narrations are xAI eve voice at 1.5&times;: title, the machine essay&rsquo;s dek, and the full frozen text, with no added intro or outro. As in Issue 36, the machine essay&rsquo;s question note and editor&rsquo;s note are not spoken; the editor&rsquo;s note confirming the flight is on the page. The reported API total does not include text-to-speech charges, which the service did not report, and none are added here.</p></div>
-<div class="note"><p><strong>The event both essays rest on happened.</strong> On November 14, 2026, at about 1:20 PM PST, SpaceX caught Ship 42, Starship&rsquo;s upper stage, in the Starbase tower&rsquo;s arms after it returned from orbit. The booster catch on the same flight was aborted after a low-fuel alarm, and the booster was destroyed over the Gulf of Mexico. Sources: <a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-chopsticks-catch-starship-upper-stage-flight-14">Space.com</a>, NPR, CNBC, The Verge and SpaceX (see the source log). Two critics tagged the event FLOOR because they did not know about it. Those tags are resolved, not ignored.</p></div>
-<div class="note coral" id="ruling"><p>Ruling A for both essays, confirmed November 14, 2026: keep both freezes unchanged and record the findings on the audit pages. The author asked to keep the fact checks in the audit, then merged the Issue 37 pull requests (this record, PR 49, at 10:39:47 PM PST; the newsletter pages, PR 51, at 10:40:15 PM PST).</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 37 &middot; November 14, 2026 &middot; Machine&rsquo;s version</p></div>
+          <h1 class="page-title">Where the Starship Catch Ranks, and What It Could Change</h1>
+          <p class="lede">Machine audit for Issue 37. Companion to <a href="../">the machine essay</a> (inspection copy) and <a href="../../">the author&rsquo;s audit</a>.</p>
+          <nav class="cnav top" aria-label="Issue 37 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/">The essay</a> &middot; <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-037-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="start">
+            <p class="eyebrow">Machine audit record</p>
+            <h2>The essay is the machine&rsquo;s. This page is its inspection surface.</h2>
+<div class="callout mint"><p><strong>Canonicality.</strong> This page audits the machine essay. The essay Signal &amp; Noise stands behind is the human/AI Issue 37, <a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/"><em>What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</em></a>, by Synthia Cipher. The machine landing is freeze <code>machine-essay-FROZEN-v1.0</code> (sha256 <code>f6544821668c6f85880a3bd9dde5659ed1a7450617158261addd166ad85f5a64</code>). The inspection copy is <a href="../">on this record</a>. The author audit is <a href="../../">here</a>. The development record is <a href="../../development/">the conversation behind this</a>. The audio companion is linked above.</p></div>
+<div class="callout sun"><p><strong>The essay companions are live.</strong> Signal &amp; Noise web pull request 51 was merged November 14, 2026, 10:40:15 PM PST, commit <code>d040e51ec8255b3ccf9f8f32c1759a81e528eb40</code>. Rechecked for this record at 10:41 PM PST: each of the three pages returned HTTP 200, and the essay text on each live page rebuilds to its freeze hash. The source page reproduces the verbatim source. This audit record is the inspection surface for those live pages.</p></div>
+<div class="callout sun"><p><strong>Audio companions are published Spotify episodes.</strong> These are plain canonical links. This record does not embed a player and does not store audio files. Author: <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</a>. oEmbed, the canonical page, the embed, and a headless browser load each returned that title on November 15, 2026, about 7:00 AM PST. The embed duration field is 225625 ms, which rounds to 3:46. Machine: <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Where the Starship Catch Ranks, and What It Could Change</a>. oEmbed, the canonical page, the embed, and a headless browser load each returned that title at the same time. The embed duration field is 275127 ms, which rounds to 4:35. Both narrations are xAI eve voice at 1.5&times;: title, the machine essay&rsquo;s dek, and the full frozen text, with no added intro or outro. As in Issue 36, the machine essay&rsquo;s question note and editor&rsquo;s note are not spoken; the editor&rsquo;s note confirming the flight is on the page. The reported API total does not include text-to-speech charges, which the service did not report, and none are added here.</p></div>
+<div class="callout sun"><p><strong>The event both essays rest on happened.</strong> On November 14, 2026, at about 1:20 PM PST, SpaceX caught Ship 42, Starship&rsquo;s upper stage, in the Starbase tower&rsquo;s arms after it returned from orbit. The booster catch on the same flight was aborted after a low-fuel alarm, and the booster was destroyed over the Gulf of Mexico. Sources: <a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-chopsticks-catch-starship-upper-stage-flight-14">Space.com</a>, NPR, CNBC, The Verge and SpaceX (see the source log). Two critics tagged the event FLOOR because they did not know about it. Those tags are resolved, not ignored.</p></div>
+<div class="callout coral" id="ruling"><p>Ruling A for both essays, confirmed November 14, 2026: keep both freezes unchanged and record the findings on the audit pages. The author asked to keep the fact checks in the audit, then merged the Issue 37 pull requests (this record, PR 49, at 10:39:47 PM PST; the newsletter pages, PR 51, at 10:40:15 PM PST).</p>
 <ul>
 <li>Both freezes are byte-for-byte unchanged.</li>
 <li>Author freeze <code>author-essay-FROZEN.md</code>, sha256 <code>dd517c993bd5058218c6ef1fb243df141b2d7a0853e12b89261bad59e762babd</code>. It is Claude Fable 5.2's draft, with Gemini 4 Carbon's title and three edits the author approved. The development record lists every difference.</li>
@@ -61,7 +64,9 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <li>The dual audit, Stage C synthesis and execution method were written before publication. Their pre-publication status sentences (review draft, pending ruling, unmerged branches) are historical. The ruling closed that choice; it did not withdraw any finding.</li>
 </ul>
 <p>This is an editorial disposition. It does not certify that the essays are true or that their forecasts will happen.</p></div>
-<h2 id="audit">Dual audit</h2>
+          </section>
+          <section class="content-section" id="audit">
+<h2>Dual audit</h2>
 <p>Machine findings are M1–M11. Author findings A1–A18 are in the same document, so neither set is filed only on the other page.</p>
 <h1 id="dual-audit-signal-noise-issue-37-dual-source-floor-audit">Signal &amp; Noise — Issue 37: dual source/floor audit</h1>
 <p><em>Update after publication: Ruling A was confirmed on November 14, 2026, and the essays are live. The status sentences in this document were written before that and are kept as written.</em></p>
@@ -107,7 +112,9 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <p><strong>Machine forecast (M10):</strong> full reuse cuts the cost to orbit to a few hundred dollars per kg and brings the benefits to people on the ground within 10 years.</p>
 <ul><li><em>Disconfirmers:</em> turnaround stays measured in months; cost per kg stays in the thousands through the early 2030s; direct-to-cell coverage does not reach most of the people still offline.</li></ul>
 <p>These are hypotheses for calibrating the audit. They are not new claims added to either essay.</p>
-<h2 id="stage-c">Stage C synthesis</h2>
+          </section>
+          <section class="content-section" id="stage-c">
+<h2>Stage C synthesis</h2>
 <h1 id="stage-c-synthesis-issue-37-how-the-stage-c-returns-were-handled">Issue 37: how the Stage C returns were handled</h1>
 <p>November 14, 2026 (PST). Models via OpenRouter:</p>
 <ul><li><code>moonshotai/kimi-k3</code>, reasoning effort high.</li><li><code>anthropic/claude-opus-4.1</code>, default reasoning configuration.</li></ul>
@@ -203,7 +210,9 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <p><strong>Why it lands:</strong> Vague hand-waving weakens the argument that Apollo remains uniquely difficult.</p>
 <p><strong>Severity:</strong> HYGIENE</p>
 <p><strong>Total objections: 8</strong></p>
-<h2 id="sources">Source log</h2>
+          </section>
+          <section class="content-section" id="sources">
+<h2>Source log</h2>
 <h1 id="SOURCE-LOG-public-source-checks-issue-37">Public source checks — Issue 37</h1>
 <p>Retrieved or read November 14, 2026 (America/Los_Angeles, PST). Quotes below are exact excerpts from public pages read with WebFetch or curl this evening, unless a row says it comes from the earlier Issue 37 research pass the same day (<code>revision/sources.json</code>). Search snippets were used for discovery only. Company pages are primary about their own hardware but are not independent validation. No private messages or accounts were consulted.</p>
 <h2 id="SOURCE-LOG-s1-space-com-november-14-2026-updated-4-45-p-m-et">S1 — Space.com, November 14, 2026 (updated 4:45 p.m. ET)</h2>
@@ -255,7 +264,9 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <p>Corroborated by the Deutscher Zukunftspreis 2020 page ("no hill on it could be higher than 0.1 millimeter") and ZEISS's High-NA page ("only a tenth of a millimeter"). Used for machine item M5.</p>
 <h2 id="SOURCE-LOG-not-checked-against-a-primary-source-in-this-audit">Not checked against a primary source in this audit</h2>
 <p>These are consistent with widely published figures (NASA, CERN, LIGO, ASML, ITU), but no page was opened for them tonight: JWST's 344 single-point failures; the LHC's 27 km ring, 1.9 K magnets, and beam energy compared to a train; LIGO's sensitivity of 1/10,000 of a proton's width; ASML's 50,000 tin droplets per second; Super Heavy's thrust at more than twice the Saturn V's; the Shuttle at roughly $50,000/kg; about two billion people offline; more than a billion airline passengers a year by 2003. The same goes for the author essay's "launches most of what humanity sends to orbit," "no laws," "ten books," and "lifelong socialist." The audit treats them as unverified here, not as errors.</p>
-<h2 id="credits">Credits and cost</h2>
+          </section>
+          <section class="content-section" id="credits">
+<h2>Credits and cost</h2>
 <p>Actual API-reported total <strong>$7.0226065</strong>. The selected machine run cost $1.879704, and the failed first attempt cost $1.282784. The critics of this freeze cost $0.064116 (Kimi K3) and $0.097035 (Claude Opus 4.1).</p>
 <h1 id="CREDITS-issue-37-credits">Issue 37 credits</h1>
 <p><strong>Human/AI essay, <em>What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</em>:</strong></p>
@@ -266,12 +277,17 @@ hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
 <ul><li><strong>Kimi K3</strong> (<code>moonshotai/kimi-k3</code>, reasoning high) and <strong>Claude Opus 4.1</strong> (<code>anthropic/claude-opus-4.1</code>) were the Stage C critics. Each saw only one essay.</li><li><strong>Grok Bot</strong> did the source checks, adjudication and synthesis.</li></ul>
 <p>All model calls went through OpenRouter. The API-reported total is in <a href="../../source/metadata/costs.json">costs.json</a>. Independence discount: the critics share training culture, prompt and orchestration, and a single adjudicator decided every disposition.</p>
 <p><a href="../">The machine essay on this record</a> · <a href="../../development/">the development record</a> · <a href="../../">the author audit</a>.</p>
-<nav class="cnav " aria-label="Issue 37 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/">The essay</a> &middot; <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-037-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
-</div>
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+          </section>
+          <nav class="cnav " aria-label="Issue 37 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/">The essay</a> &middot; <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">Audio companion</a> &middot; <a href="../../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../">The essay</a> &middot; <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Audio companion</a> &middot; <span class="here" aria-current="page">The audit</span></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-037-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><a href="../../development/">The conversation behind this</a></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
   </div>
 </footer>
-</body></html>
+</body>
+</html>

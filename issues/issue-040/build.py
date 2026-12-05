@@ -432,6 +432,14 @@ def provenance_aside(prefix: str) -> str:
     )
 
 
+AUDIT_RECORD_INLINE_CSS = """    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}"""
+
+
 def author_page() -> str:
     page = ""
     audit = prose_html("audit/dual-audit.md", page)
@@ -455,12 +463,7 @@ def author_page() -> str:
   <link rel="stylesheet" href="../../assets/sn-header.css">
   <script src="../../assets/site.js?v={JS_V}" defer></script>
   <style>
-    .issue-record-content h3,.issue-record-content h4{{margin-top:1.6rem}}
-    .issue-record-content hr{{border:0;border-top:1px solid rgba(0,0,0,.08);margin:1.6rem 0}}
-    .issue-record-content table{{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}}
-    .issue-record-content th,.issue-record-content td{{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}}
-    .table-scroll{{overflow-x:auto}}
-    .issue-record-content code{{font-family:ui-monospace,monospace;font-size:.86em}}
+{AUDIT_RECORD_INLINE_CSS}
   </style>
 </head>
 <body class="issue-record">
@@ -555,13 +558,6 @@ table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
 th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #E2DFD8;vertical-align:top}
 """
 
-AUDIT_CSS = MACHINE_CSS.replace("max-width:44rem", "max-width:48rem").replace("line-height:1.65", "line-height:1.6") + """
-h1{font-size:1.6rem;line-height:1.2}
-h2{font-size:1.25rem;margin-top:2.6rem;border-bottom:1px solid #E2DFD8;padding-bottom:.4rem}
-h3{font-size:1.05rem;margin-top:1.6rem}
-hr{border:0;border-top:1px solid #E2DFD8;margin:1.6rem 0}
-"""
-
 PROVENANCE_CSS = """
 .provenance{font-family:system-ui,sans-serif;font-size:.92rem;line-height:1.45;color:#1A1917;border:1px solid #C5D4DE;border-left:4px solid #1F4E79;background:#F4F8FB;padding:.85rem 1rem;margin:.2rem 0 1.1rem;border-radius:3px}
 .provenance p{margin:.4rem 0}
@@ -596,33 +592,83 @@ def machine_audit_page() -> str:
     page = "machine-version/audit"
     audit = prose_html("audit/dual-audit.md", page)
     synthesis = prose_html("audit/stage-c-synthesis.md", page)
+    method = prose_html("audit/execution-method.md", page)
     credits = prose_html("metadata/CREDITS.md", page)
+    rulings = prose_html("RULINGS.md", page)
     leg_a = prose_html("audit/stage-c/machine-leg-a-gpt-6.2-sol.md", page)
-    ruling = RULING_BLOCK.replace('class="callout coral"', 'class="note coral"')
-    cross = CROSS_PICKS_BLOCK.replace('class="callout mint"', 'class="note mint"').replace('href="development/', 'href="../../development/')
+    machine_words = words(read_src("essays/machine-essay-FROZEN-v1.0.md"))
+    cross = CROSS_PICKS_BLOCK.replace('href="development/', 'href="../../development/')
     return f"""<!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Machine audit for Signal &amp; Noise Issue 40, {html.escape(MACHINE_TITLE)}.">
-<title>Audit of the Machine's Version - {html.escape(MACHINE_TITLE)}</title>
-<style>{AUDIT_CSS}</style><link rel="stylesheet" href="../../../../assets/sn-header.css">
-</head><body><div class="wrap">
-{site_header("../../../../", "inline")}
-{nav_top("machine-audit")}
-<div class="note mint"><p><strong>Canonicality.</strong> This page audits the machine essay for Issue 40 (<code>machine-essay-FROZEN-v1.0.md</code>, sha256 <code>{MACHINE_HASH}</code>). Inspection copy: <a href="../">here</a>. Author audit: <a href="../../">here</a>. Development record: <a href="../../development/">the conversation behind this</a>.</p></div>
-<div class="note">{audio_note_html()}</div>
-{ruling}
-{cross}
-<h2 id="audit">Dual audit</h2>
-{audit}
-<h2 id="stage-c">Stage C synthesis</h2>
-{synthesis}
-<h2 id="stage-c-machine-sol">Official Stage C raw return — machine essay, GPT-6.2 Sol (low)</h2>
-{leg_a}
-<h2 id="credits">Credits and cost</h2>
-<p>Actual OpenRouter API-reported total <strong>${COST_TOTAL}</strong> across 13 calls.</p>
-{credits}
-{nav_bottom("machine-audit")}
-</div></body></html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Machine audit for Signal &amp; Noise Issue 40, {html.escape(MACHINE_TITLE)}: ethical-floor check, GPT-6.2 Sol Stage C objections, cross-picks, and audit trail.">
+  <title>Audit of the Machine's Version - {html.escape(MACHINE_TITLE)}</title>
+  <link rel="stylesheet" href="../../../../assets/styles.css?v={CSS_V}">
+  <link rel="stylesheet" href="../../../../assets/sn-header.css">
+  <script src="../../../../assets/site.js?v={JS_V}" defer></script>
+  <style>
+{AUDIT_RECORD_INLINE_CSS}
+  </style>
+</head>
+<body class="issue-record">
+  {site_header("../../../../")}
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 40 &middot; December 5, 2026 &middot; Machine&rsquo;s version</p></div>
+          <h1 class="page-title">{html.escape(MACHINE_TITLE)}</h1>
+          <p class="lede">Machine audit for Issue 40 (December 5, 2026). Companions: the <a href="{MACHINE_WEB}">machine essay</a> (<a href="../">inspection copy</a>), the <a href="{AUTHOR_WEB}">human/AI essay</a> (<a href="../../">its audit</a>), and the <a href="{SOURCE_WEB}">source material</a> written without AI.</p>
+          {nav_top("machine-audit")}
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="start">
+            <p class="eyebrow">Machine audit record</p>
+            <h2>The essay is the machine&rsquo;s. This page is its inspection surface.</h2>
+            {audio_note_html()}
+            <div class="callout mint"><p><strong>Canonicality.</strong> This page audits the machine essay for Issue 40, <em>{html.escape(MACHINE_TITLE)}</em> (<code>machine-essay-FROZEN-v1.0.md</code>, sha256 <code>{MACHINE_HASH}</code>, {machine_words} whitespace tokens; byte-identical to Claude Fable 5.2). Inspection copy: <a href="../">here</a>. Author audit: <a href="../../">here</a>. Development record: <a href="../../development/">the conversation behind this</a>.</p></div>
+            {RULING_BLOCK}
+            {cross}
+          </section>
+          <section class="content-section" id="audit">
+            <h2>Dual audit</h2>
+            {audit}
+          </section>
+          <section class="content-section" id="rulings">
+            <h2>Rulings</h2>
+            {rulings}
+          </section>
+          <section class="content-section" id="method">
+            <h2>How the audit was run</h2>
+            {method}
+          </section>
+          <section class="content-section" id="stage-c">
+            <h2>Stage C synthesis</h2>
+            {synthesis}
+            <h2 id="stage-c-machine-sol">Official Stage C raw return — machine essay, GPT-6.2 Sol (low)</h2>
+            {leg_a}
+          </section>
+          <section class="content-section" id="credits">
+            <h2>Credits and cost</h2>
+            <p>Actual OpenRouter API-reported total <strong>${COST_TOTAL}</strong> across 13 paid calls (Stage C audits: ${AUDIT_COST}).</p>
+            {credits}
+            <p>Per-run ledger: <a href="../../source/metadata/costs.json">costs.json</a>. Isolation check: <a href="../../source/metadata/isolation.json">isolation.json</a>.</p>
+          </section>
+          {nav_bottom("machine-audit")}
+        </article>
+      </div>
+    </section>
+  </main>
+  {site_footer("../../../../")}
+</body>
+</html>
 """
 
 
@@ -943,6 +989,8 @@ def check_pages() -> None:
             raise SystemExit(f"missing development section {anchor}")
     if "Cross-Picks" not in author or "Cross-Picks" not in maudit:
         raise SystemExit("cross-picks missing from audit pages")
+    if f'assets/styles.css?v={CSS_V}' not in maudit or '<body class="issue-record">' not in maudit:
+        raise SystemExit("machine audit page does not match author audit design system")
     if str(COST_TOTAL) not in author or str(COST_TOTAL) not in dev:
         raise SystemExit("cost missing")
     if not index_lists_issue(index, 40) or not index_lists_issue(index, 39):
