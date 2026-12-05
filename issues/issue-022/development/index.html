@@ -2,15 +2,60 @@
 <html lang="en">
 <head>
   <link rel="icon" href="../../../favicon.ico">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recoverable Partial Development Record - The Price of Being Read</title>
-<link rel="stylesheet" href="../conversation/conversation.css">
-<style>body{max-width:900px}.frame{border:1px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;margin:1.2rem 0 1.6rem;background:#fcfcfc}.frame p{margin:.45rem 0}.frame .label{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}.session{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:2.1rem;color:#333}.thread{margin-top:1.35rem}.turn{max-width:92%;border-radius:16px;margin:.72rem 0;padding:.8rem .95rem}.human{margin-right:16%}.ai{margin-left:8%;max-width:96%}.logged-output .who::after{content:" \00b7 public-safe";font-style:italic;text-transform:none;letter-spacing:0}.bubble-text{white-space:pre-wrap;overflow-wrap:anywhere}.logged-output .bubble-text{font-size:.96rem}.navline{font-size:.9rem;color:var(--muted);margin:1.4rem 0}.navline a{margin-right:.45rem}.gap-note{border-style:dashed;background:#fffdf8}@media(max-width:720px){body{padding-left:1rem;padding-right:1rem}.turn,.ai,.human{max-width:100%;margin-left:0;margin-right:0}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recoverable Partial Development Record - The Price of Being Read</title>
+  <link rel="stylesheet" href="../../../assets/styles.css?v=de2cc137">
   <link rel="stylesheet" href="../../../assets/sn-header.css">
+  <script src="../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record .page-title{font-size:clamp(2.2rem,4.5vw,3.4rem);max-width:26ch;line-height:1.06}
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid var(--line);margin:1.6rem 0}
+    .issue-record-content hr.gap{border:0;border-top:1px dashed var(--line-strong);margin:1.6rem 0}
+    .issue-record-content table,.issue-record-content .legs{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td,.issue-record-content .legs th,.issue-record-content .legs td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+    .issue-record-content .frame{border:1px solid var(--line);border-radius:var(--radius-md);padding:1.1rem 1.25rem;margin:1.25rem 0 1.6rem;background:var(--paper-bright)}
+    .issue-record-content .frame p{margin:.55rem 0;max-width:var(--measure)}
+    .issue-record-content .frame .frame-name,.issue-record-content .frame .label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+    .issue-record-content .gap-note{border-style:dashed;background:var(--paper-bright)}
+    .issue-record-content .share-list{margin:.6rem 0 0;padding-left:1.25rem}
+    .issue-record-content .share-list li{margin:.45rem 0}
+    .issue-record-content .meta{color:var(--muted);font-size:.88rem;margin:.25rem 0 1.25rem}
+    .issue-record-content .navline{font-size:.9rem;color:var(--muted);margin:1.2rem 0}
+    .issue-record-content .navline a{margin-right:.45rem}
+    .issue-record-content .foot{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;color:var(--muted);font-size:.88rem}
+    .issue-record-content pre.seed{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.84rem;line-height:1.5;background:rgba(16,40,58,.035);padding:.85rem 1rem;border-radius:var(--radius-sm);overflow-x:auto;margin:.5rem 0 1rem}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .issue-record-content .redaction{color:#8a6d3b;background:#f7f1e3;border-radius:3px;padding:0 .2em;font-size:.92em}
+    .issue-record-content .upstream-redaction{color:#8a6d3b;background:#f7f1e3;border-radius:3px;padding:0 .25em;font-size:.92em}
+    .issue-record-content .span-note{display:block;margin-top:.45rem;font-size:.82rem;color:var(--muted)}
+    .issue-record-content .span-note b{color:var(--ink-soft);font-weight:600}
+    .issue-record-content .thread{margin:1.35rem 0}
+    .issue-record-content .turn{margin:.72rem 0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;max-width:92%}
+    .issue-record-content .turn .who{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+    .issue-record-content .turn p{margin:.5rem 0;max-width:none}
+    .issue-record-content .turn p:first-of-type{margin-top:0}
+    .issue-record-content .turn p:last-child{margin-bottom:0}
+    .issue-record-content .human{background:var(--paper-blue);border-color:rgba(111,181,190,.45);margin-right:14%}
+    .issue-record-content .ai{background:var(--paper-bright);border-color:var(--line);margin-left:8%;max-width:94%}
+    .issue-record-content .artifact-output{margin-left:4%;max-width:96%}
+    .issue-record-content .external-review{background:var(--paper-bright);border-style:dashed;border-color:var(--line-strong)}
+    .issue-record-content .summary-turn .who::after{content:" \00b7 logged summary, not verbatim";font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+    .issue-record-content .logged-output .who::after{content:" \00b7 public-safe";font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+    .issue-record-content .turn .ctx{font-style:italic;color:var(--muted);margin:0 0 .55rem;font-size:.92rem}
+    .issue-record-content .bubble-text{white-space:pre-wrap;overflow-wrap:anywhere}
+    .issue-record-content .bubble-text p{white-space:normal}
+    .issue-record-content .artifact-output .bubble-text{font-size:.91rem;line-height:1.58}
+    .issue-record-content .logged-output .bubble-text{font-size:.96rem}
+    @media(max-width:720px){.issue-record-content .turn,.issue-record-content .ai,.issue-record-content .human,.issue-record-content .artifact-output{max-width:100%;margin-left:0;margin-right:0}}
+  </style>
 </head>
-<body>
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -20,13 +65,22 @@
       </div>
       <nav class="sn-nav" aria-label="Signal &amp; Noise"><a href="https://www.signalandnoise.email/about/">About</a> <a href="https://www.signalandnoise.email/subscribe/">Follow</a></nav>
     </div>
-    <nav class="sn-subnav" aria-label="The World Behind the Words"><a href="../../../world/">World Behind the Words</a><span class="sn-sep" aria-hidden="true">&middot;</span><a href="../../../signal-noise/">Publication</a><span class="sn-sep" aria-hidden="true">&middot;</span><a href="../../../issues/" aria-current="page">Issues</a></nav>
   </div>
 </header>
-
-<p class="kicker">The World Behind the Words &middot; Issue 22 &middot; Recoverable partial layer &middot; July 28 source gap</p>
-<h1>Recoverable Partial Development Record - The Price of Being Read</h1>
-<p class="lede">This page contains only the public-safe author&ndash;AI turns recoverable from two preserved Issue 22 cloud sessions. It is <strong>not a full development record</strong>: most of the July 28 autonomous-run dialogue is absent upstream, the surviving record begins midstream with an AI packaging tail, and no dialogue has been reconstructed from artifacts or summaries.</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">The World Behind the Words &middot; Issue 22 &middot; Recoverable partial layer &middot; July 28 source gap</p></div>
+          <h1 class="page-title">Recoverable Partial Development Record - The Price of Being Read</h1>
+          <p class="lede">This page contains only the public-safe author&ndash;AI turns recoverable from two preserved Issue 22 cloud sessions. It is <strong>not a full development record</strong>: most of the July 28 autonomous-run dialogue is absent upstream, the surviving record begins midstream with an AI packaging tail, and no dialogue has been reconstructed from artifacts or summaries.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section">
 <div class="frame"><span class="label">Preservation gap — read first</span>
 <p><strong>This is not the full Issue 22 development conversation.</strong> The autonomous cloud source was recovered only after its earlier context had been compacted. Most of its July 28 author and AI turns are no longer present in the recovered source. The surviving record begins midstream with an AI-only packaging tail at 5:45 PM PDT on July 28; no ordinary author turn survives until August 1. The compact summary is excluded because it is a machine-authored synopsis, not verbatim dialogue.</p>
 <p>The autonomous run&rsquo;s commits, edit log, and gate artifacts establish what it produced, but this page does not turn those artifacts into invented conversation. The gap is upstream and permanent unless a separate raw source is later found. The author approved publishing this recoverable partial with the gap disclosed rather than reconstructing missing turns.</p>
@@ -619,8 +673,12 @@ Two things the prompt routes to you rather than deciding: the disclosure-stackin
 </div>
 
 <p class="foot">End of the scoped, recoverable partial record. It closes with the Issue 22 package staged and its publication handoff written, with nothing published in these two cloud sessions. The separate CL-004 claim-ledger check, subsequent local publication and companion work, and the two recovery slash-command records are outside this record and are not reconstructed. The missing July 28 dialogue remains missing.</p>
-
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>

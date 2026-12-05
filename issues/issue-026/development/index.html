@@ -2,15 +2,60 @@
 <html lang="en">
 <head>
   <link rel="icon" href="../../../favicon.ico">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extended Development Record - Civilization at Machine Speed</title>
-<link rel="stylesheet" href="../conversation/conversation.css">
-<style>body{max-width:900px}.frame{border:1px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;margin:1.2rem 0 1.6rem;background:#fcfcfc}.frame p{margin:.45rem 0}.frame .label{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}.session{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:2.1rem;color:#333}.thread{margin-top:1.35rem}.turn{max-width:92%;border-radius:16px;margin:.72rem 0;padding:.8rem .95rem}.human{margin-right:16%}.ai{margin-left:8%;max-width:96%}.logged-output .who::after{content:" \00b7 public-safe";font-style:italic;text-transform:none;letter-spacing:0}.bubble-text{white-space:pre-wrap;overflow-wrap:anywhere}.logged-output .bubble-text{font-size:.96rem}.navline{font-size:.9rem;color:var(--muted);margin:1.4rem 0}.navline a{margin-right:.45rem}.cnav{font-size:.84rem;color:var(--muted);margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}.cnav.top{margin:1.4rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid var(--line)}.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}.cnav dd{margin:0}.cnav .here{font-weight:600;color:var(--ink)}@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}.gap-note{border-style:dashed;background:#fffdf8}@media(max-width:720px){body{padding-left:1rem;padding-right:1rem}.turn,.ai,.human{max-width:100%;margin-left:0;margin-right:0}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extended Development Record - Civilization at Machine Speed</title>
+  <link rel="stylesheet" href="../../../assets/styles.css?v=de2cc137">
   <link rel="stylesheet" href="../../../assets/sn-header.css">
+  <script src="../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record .page-title{font-size:clamp(2.2rem,4.5vw,3.4rem);max-width:26ch;line-height:1.06}
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid var(--line);margin:1.6rem 0}
+    .issue-record-content hr.gap{border:0;border-top:1px dashed var(--line-strong);margin:1.6rem 0}
+    .issue-record-content table,.issue-record-content .legs{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td,.issue-record-content .legs th,.issue-record-content .legs td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+    .issue-record-content .frame{border:1px solid var(--line);border-radius:var(--radius-md);padding:1.1rem 1.25rem;margin:1.25rem 0 1.6rem;background:var(--paper-bright)}
+    .issue-record-content .frame p{margin:.55rem 0;max-width:var(--measure)}
+    .issue-record-content .frame .frame-name,.issue-record-content .frame .label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+    .issue-record-content .gap-note{border-style:dashed;background:var(--paper-bright)}
+    .issue-record-content .share-list{margin:.6rem 0 0;padding-left:1.25rem}
+    .issue-record-content .share-list li{margin:.45rem 0}
+    .issue-record-content .meta{color:var(--muted);font-size:.88rem;margin:.25rem 0 1.25rem}
+    .issue-record-content .navline{font-size:.9rem;color:var(--muted);margin:1.2rem 0}
+    .issue-record-content .navline a{margin-right:.45rem}
+    .issue-record-content .foot{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;color:var(--muted);font-size:.88rem}
+    .issue-record-content pre.seed{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.84rem;line-height:1.5;background:rgba(16,40,58,.035);padding:.85rem 1rem;border-radius:var(--radius-sm);overflow-x:auto;margin:.5rem 0 1rem}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .issue-record-content .redaction{color:#8a6d3b;background:#f7f1e3;border-radius:3px;padding:0 .2em;font-size:.92em}
+    .issue-record-content .upstream-redaction{color:#8a6d3b;background:#f7f1e3;border-radius:3px;padding:0 .25em;font-size:.92em}
+    .issue-record-content .span-note{display:block;margin-top:.45rem;font-size:.82rem;color:var(--muted)}
+    .issue-record-content .span-note b{color:var(--ink-soft);font-weight:600}
+    .issue-record-content .thread{margin:1.35rem 0}
+    .issue-record-content .turn{margin:.72rem 0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;max-width:92%}
+    .issue-record-content .turn .who{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+    .issue-record-content .turn p{margin:.5rem 0;max-width:none}
+    .issue-record-content .turn p:first-of-type{margin-top:0}
+    .issue-record-content .turn p:last-child{margin-bottom:0}
+    .issue-record-content .human{background:var(--paper-blue);border-color:rgba(111,181,190,.45);margin-right:14%}
+    .issue-record-content .ai{background:var(--paper-bright);border-color:var(--line);margin-left:8%;max-width:94%}
+    .issue-record-content .artifact-output{margin-left:4%;max-width:96%}
+    .issue-record-content .external-review{background:var(--paper-bright);border-style:dashed;border-color:var(--line-strong)}
+    .issue-record-content .summary-turn .who::after{content:" \00b7 logged summary, not verbatim";font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+    .issue-record-content .logged-output .who::after{content:" \00b7 public-safe";font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+    .issue-record-content .turn .ctx{font-style:italic;color:var(--muted);margin:0 0 .55rem;font-size:.92rem}
+    .issue-record-content .bubble-text{white-space:pre-wrap;overflow-wrap:anywhere}
+    .issue-record-content .bubble-text p{white-space:normal}
+    .issue-record-content .artifact-output .bubble-text{font-size:.91rem;line-height:1.58}
+    .issue-record-content .logged-output .bubble-text{font-size:.96rem}
+    @media(max-width:720px){.issue-record-content .turn,.issue-record-content .ai,.issue-record-content .human,.issue-record-content .artifact-output{max-width:100%;margin-left:0;margin-right:0}}
+  </style>
 </head>
-<body>
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -22,10 +67,21 @@
     </div>
   </div>
 </header>
-
-<p class="kicker">The World Behind the Words &middot; Issue 26 &middot; Extended Development Record</p>
-<h1>Extended Development Record - Civilization at Machine Speed</h1>
-<p class="lede">The complete author&ndash;AI conversation that produced Issue 26 and everything published inside its record: the ChatGPT session that produced the author&rsquo;s-essay freeze, then a dual-essay experiment in which that freeze sat beside a machine companion written separately, neither side sharing until both froze; then the floor pass and audits, the landings, both Audio companions, and the live push &mdash; 196 turns, about 16,790 words. It closes when the issue is live and the author names the leftover lanes (About-page rewrite, X/profile/pin, Don’s social work, subscriber email), which this record does not carry.</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">The World Behind the Words &middot; Issue 26 &middot; Extended Development Record</p></div>
+          <h1 class="page-title">Extended Development Record - Civilization at Machine Speed</h1>
+          <p class="lede">The complete author&ndash;AI conversation that produced Issue 26 and everything published inside its record: the ChatGPT session that produced the author&rsquo;s-essay freeze, then a dual-essay experiment in which that freeze sat beside a machine companion written separately, neither side sharing until both froze; then the floor pass and audits, the landings, both Audio companions, and the live push &mdash; 196 turns, about 16,790 words. It closes when the issue is live and the author names the leftover lanes (About-page rewrite, X/profile/pin, Don’s social work, subscriber email), which this record does not carry.</p>
+          <nav class="cnav top" aria-label="Issue 26 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/civilization-at-machine-speed/">The essay</a> &middot; <a href="https://open.spotify.com/episode/64mbkMHYJz7YLzkfWD8w2b">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/0nTfvwBxKgbCXXoDETTPDr">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>This record</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section">
 <div class="frame"><span class="label">Read first — what this record is</span>
 <p><strong>This is the full development conversation, not a stage excerpt.</strong> Issue 26 was a dual-essay experiment: the author&rsquo;s freeze was itself drafted with ChatGPT; a machine companion was written separately; and neither Tess nor the machine companion saw that ChatGPT freeze until the author pasted it. The issue then ran a source-check floor pass against the SwarmWorld preprint (arXiv:2608.26081) — not designated high-stakes in the Issue 25 companies-from-documents sense — and published both landings with their audits. All of that is here: the ChatGPT freeze session, the thesis impulse, the parallel-freeze rule, the floor objections and the author’s rulings, the two-row companions map, the live push, and both Audio companions.</p>
 <p>Author bubbles preserve the wording, typos, false starts, and mid-thought changes found in the source logs. AI bubbles preserve the delivered editorial replies, including progress narration and its own recorded errors. Tool calls, shell traces, internal reasoning, compact summaries, system wrappers, and background-agent notifications are omitted or redacted.</p>
@@ -46,7 +102,7 @@
 <p>The record includes the AI’s errors as they happened, uncorrected in place: a fused pair of SwarmWorld assays in the machine freeze, later split on the machine redline; an author Audio URL pointed at the wrong Spotify episode, later rewired to the Civilization episode. The corrections follow in the same thread.</p>
 <p>Redactions by this publication are marked inline in <span class="redaction">[brackets]</span>: credentials and key material, a given/legal name, local paths and identifiers, commit ids, sibling-project names, other agents’ private chatter, and non-public emails. Summaries are marked summaries, never silent cuts.</p>
 </div>
-<nav class="cnav top" aria-label="Issue 26 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/civilization-at-machine-speed/">The essay</a> &middot; <a href="https://open.spotify.com/episode/64mbkMHYJz7YLzkfWD8w2b">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/0nTfvwBxKgbCXXoDETTPDr">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>This record</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+
 <p class="meta">Sources: the public ChatGPT share of the author&rsquo;s-essay drafting session (29 August 2026), then one product-partner session log for Issue 26 production (Buehler/swarm dual-essay, freeze, floor/audit, landings, audio, live push). Hidden system prompts, tool traces, and agent-to-agent messages are omitted. Private operational details are omitted or redacted.</p>
 <div class="thread">
 <h2 class="session">The ChatGPT freeze &mdash; Gemini brainstorm, thesis lock, and the author&rsquo;s-essay draft</h2>
@@ -1800,9 +1856,13 @@ Social/growth is Don, not me. Nothing else open on the S&amp;N repos.</div>
 </div>
 </div>
 <p class="foot">End of the scoped record. It closes when Issue 26 is live — human essay, machine companion, both audits, both Audio companions — and the author names the leftover lanes. The work of those leftover lanes, and the building of this record itself, is outside the record.</p>
-<nav class="cnav" aria-label="Issue 26 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/civilization-at-machine-speed/">The essay</a> &middot; <a href="https://open.spotify.com/episode/64mbkMHYJz7YLzkfWD8w2b">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/0nTfvwBxKgbCXXoDETTPDr">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>This record</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
-
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+          </section>
+          <nav class="cnav" aria-label="Issue 26 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/civilization-at-machine-speed/">The essay</a> &middot; <a href="https://open.spotify.com/episode/64mbkMHYJz7YLzkfWD8w2b">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/0nTfvwBxKgbCXXoDETTPDr">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>This record</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>

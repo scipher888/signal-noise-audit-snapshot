@@ -2,17 +2,62 @@
 <html lang="en">
 <head>
   <link rel="icon" href="../../../favicon.ico">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extended Development Record - We Are Arguing About the Speed of AI. We Have No Plan for the Crash.</title>
-<link rel="stylesheet" href="../conversation/conversation.css">
-<link rel="stylesheet" href="../../edr-chat.css">
-<script src="../../edr-chat.js" defer></script>
-<style>body{max-width:900px}.frame{border:1px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;margin:1.2rem 0 1.6rem;background:#fcfcfc}.frame p{margin:.45rem 0}.frame .frame-name{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}.session{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:2.1rem;color:#333}.navline{font-size:.9rem;color:var(--muted);margin:1.4rem 0}.navline a{margin-right:.45rem}.cnav{font-size:.84rem;color:var(--muted);margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}.cnav.top{margin:1.4rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid var(--line)}.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}.cnav dd{margin:0}.cnav .here{font-weight:600;color:var(--ink)}@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}.legs{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}.legs th,.legs td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top} hr{border:0;border-top:1px solid var(--line);margin:1.4rem 0} pre.seed{white-space:pre-wrap;font-family:inherit;margin:.4rem 0}@media(max-width:720px){body{padding-left:1rem;padding-right:1rem}}.thread{margin-top:1.35rem}.turn{max-width:92%;border-radius:16px;margin:.72rem 0;padding:.8rem .95rem}.human{margin-right:16%}.ai{margin-left:8%;max-width:96%}.bubble-text{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:720px){.turn,.ai,.human{max-width:100%;margin-left:0;margin-right:0}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extended Development Record - We Are Arguing About the Speed of AI. We Have No Plan for the Crash.</title>
+  <link rel="stylesheet" href="../../../assets/styles.css?v=de2cc137">
   <link rel="stylesheet" href="../../../assets/sn-header.css">
+  <link rel="stylesheet" href="../../edr-chat.css">
+  <script src="../../edr-chat.js" defer></script>
+  <script src="../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record .page-title{font-size:clamp(2.2rem,4.5vw,3.4rem);max-width:26ch;line-height:1.06}
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid var(--line);margin:1.6rem 0}
+    .issue-record-content hr.gap{border:0;border-top:1px dashed var(--line-strong);margin:1.6rem 0}
+    .issue-record-content table,.issue-record-content .legs{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td,.issue-record-content .legs th,.issue-record-content .legs td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+    .issue-record-content .frame{border:1px solid var(--line);border-radius:var(--radius-md);padding:1.1rem 1.25rem;margin:1.25rem 0 1.6rem;background:var(--paper-bright)}
+    .issue-record-content .frame p{margin:.55rem 0;max-width:var(--measure)}
+    .issue-record-content .frame .frame-name,.issue-record-content .frame .label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+    .issue-record-content .gap-note{border-style:dashed;background:var(--paper-bright)}
+    .issue-record-content .share-list{margin:.6rem 0 0;padding-left:1.25rem}
+    .issue-record-content .share-list li{margin:.45rem 0}
+    .issue-record-content .meta{color:var(--muted);font-size:.88rem;margin:.25rem 0 1.25rem}
+    .issue-record-content .navline{font-size:.9rem;color:var(--muted);margin:1.2rem 0}
+    .issue-record-content .navline a{margin-right:.45rem}
+    .issue-record-content .foot{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;color:var(--muted);font-size:.88rem}
+    .issue-record-content pre.seed{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.84rem;line-height:1.5;background:rgba(16,40,58,.035);padding:.85rem 1rem;border-radius:var(--radius-sm);overflow-x:auto;margin:.5rem 0 1rem}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .issue-record-content .redaction{color:#8a6d3b;background:#f7f1e3;border-radius:3px;padding:0 .2em;font-size:.92em}
+    .issue-record-content .upstream-redaction{color:#8a6d3b;background:#f7f1e3;border-radius:3px;padding:0 .25em;font-size:.92em}
+    .issue-record-content .span-note{display:block;margin-top:.45rem;font-size:.82rem;color:var(--muted)}
+    .issue-record-content .span-note b{color:var(--ink-soft);font-weight:600}
+    .issue-record-content .chat-legend{background:var(--paper-bright);border-color:var(--line);color:var(--ink-soft);border-radius:var(--radius-md);margin:1rem 0 1.6rem}
+    .issue-record-content .thread{margin:1.35rem 0}
+    .issue-record-content .thread .turn p{max-width:none}
+    .issue-record-content .thread .step{background:var(--paper-bright);border-color:var(--line-strong);color:var(--ink-soft)}
+    .issue-record-content .thread .step b{color:var(--ink)}
+    .issue-record-content .thread .day{color:var(--muted)}
+    .issue-record-content .thread details.artifact{margin:.55rem 0 0;border-radius:var(--radius-sm);background:var(--paper-bright);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .issue-record-content .thread details.artifact+details.artifact{margin-top:.5rem}
+    .issue-record-content .thread .turn.human details.artifact{border-color:rgba(255,255,255,.35)}
+    .issue-record-content .thread details.artifact>summary{font-family:var(--font-sans);font-size:.86rem;font-weight:650;line-height:1.35;padding:.5rem .75rem;color:var(--ink)}
+    .issue-record-content .thread details.artifact>summary::after{width:22px;height:22px;font-size:.88rem}
+    .issue-record-content .thread details.artifact[open]>summary{border-bottom:1px solid var(--line)}
+    .issue-record-content .thread details.artifact .artifact-body{padding:.7rem .95rem .85rem;font-size:.92rem;line-height:1.6;color:var(--ink)}
+    .issue-record-content .thread details.artifact .artifact-body a{color:var(--navy-2)}
+    .issue-record-content .thread details.artifact .artifact-body h1{font-family:var(--font-serif);font-size:1.45rem;line-height:1.18;margin:.4rem 0 .7rem}
+    .issue-record-content .thread details.artifact .artifact-body h2{font-family:var(--font-serif);font-size:1.2rem;line-height:1.22;margin:1.2rem 0 .5rem}
+    .issue-record-content .thread details.artifact .artifact-body h3{font-family:var(--font-serif);font-size:1.05rem;line-height:1.25;margin:1rem 0 .4rem}
+    .issue-record-content .thread details.artifact .artifact-body h4{font-size:.96rem;margin:.9rem 0 .35rem}
+  </style>
 </head>
-<body>
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -24,10 +69,21 @@
     </div>
   </div>
 </header>
-
-<p class="kicker">The World Behind the Words &middot; Issue 34 &middot; Extended Development Record</p>
-<h1>Extended Development Record - We Are Arguing About the Speed of AI. We Have No Plan for the Crash.</h1>
-<p class="lede">Issue 34, October 24, 2026, by Synthia Cipher. What this record holds: the machine seed, the machine transcript summaries, the leak check, Session A (the author editorial run for the human/AI essay: Muse Wonder via OpenRouter, the base draft), Session B (reviewed drafts: Claude Opus 5.5, Kimi K3.1 Pro, Gemini 4 Argon, and GPT-6 Astra), Session C (the editorial thread with Tess, Grok Bot), Session D (the machine essay's first run and the machine comparison runs), the audio companions, the rulings, what the record does not hold, the public dual audit, the Stage C setup and synthesis, and the costs.</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">The World Behind the Words &middot; Issue 34 &middot; Extended Development Record</p></div>
+          <h1 class="page-title">Extended Development Record - We Are Arguing About the Speed of AI. We Have No Plan for the Crash.</h1>
+          <p class="lede">Issue 34, October 24, 2026, by Synthia Cipher. What this record holds: the machine seed, the machine transcript summaries, the leak check, Session A (the author editorial run for the human/AI essay: Muse Wonder via OpenRouter, the base draft), Session B (reviewed drafts: Claude Opus 5.5, Kimi K3.1 Pro, Gemini 4 Argon, and GPT-6 Astra), Session C (the editorial thread with Tess, Grok Bot), Session D (the machine essay's first run and the machine comparison runs), the audio companions, the rulings, what the record does not hold, the public dual audit, the Stage C setup and synthesis, and the costs.</p>
+          <nav class="cnav top" aria-label="Issue 34 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/">The essay</a> &middot; <a href="https://open.spotify.com/episode/36UgDvyFMHKJYc0ElXYmy8">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114514311205040211/video/1?s=46">Video companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/18McRSakyuaImhBMzceFQj">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114709181550973029">Video companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/nothing-matters-more-than-civilization/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section">
 <div class="frame"><span class="frame-name">Read first &mdash; what this record is</span>
 <p><strong>This is the development record that is public, not a claim that every production turn lives here.</strong></p>
 <p>Issue 34 is two essays on the same day. The machine essay answers two questions the author wrote, "What single element is most vital to protecting humanity's long-term quality of life? What primary action should we take to safeguard it?", and never saw the author's draft. The human/AI essay turns the author's raw brain dump into an op-ed about the lack of a plan for a digital-infrastructure crash. The two freezes are issue-034-machine-FROZEN-v1.0 and issue-034-humanai-FROZEN-v1.0. The written-without-AI page is the raw brain dump itself, with typo fixes only, published as its own page, Nothing Matters More Than Civilization. Every model that wrote a human/AI draft saw that dump; the machine-essay model and the Stage C critics did not.</p>
@@ -55,7 +111,7 @@ Cost: $0.0588 (USD). Output not edited.</pre>
 <div class="frame" id="leak-check"><span class="frame-name">Leak check</span>
 <p>The machine essay's seed contained only the two questions. Both runs received the seed as the only message. human_drafts_shown_to_model: false (run A transcript). The Stage C critics saw only the essay text. The house-word-list scan of the essays, the seed and the attribution files is clean.</p>
 </div>
-<nav class="cnav top" aria-label="Issue 34 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/">The essay</a> &middot; <a href="https://open.spotify.com/episode/36UgDvyFMHKJYc0ElXYmy8">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114514311205040211/video/1?s=46">Video companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/18McRSakyuaImhBMzceFQj">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114709181550973029">Video companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/nothing-matters-more-than-civilization/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+
 <div class="thread">
 <h2 class="session">Session A &mdash; Author editorial run for the human/AI essay (Muse Wonder via OpenRouter)</h2>
 <p class="meta">The author&rsquo;s editorial prompt, with the raw brain dump pasted into it, is the author-input turn, quoted verbatim. The same prompt was sent as the only message to four models through OpenRouter (Muse Wonder, Claude Opus 5.5, Kimi K3.1 Pro and Gemini 4 Argon), and the author separately ran GPT-6 Astra in ChatGPT. The Muse Wonder draft is the base that the frozen human/AI essay is built on, so it is Session A; its full output, all four steps, is the AI turn. The other drafts are Session B. The transcript summary follows.</p>
@@ -1095,7 +1151,9 @@ Usage: prompt 102 tokens, completion 5964 tokens (reasoning 4130), total 6066. C
 <li>The cost of the GPT-6 Astra run, the audio render and the Spotify upload was not recorded.</li>
 </ul>
 </div>
-<h2 class="session">Dual audit (public version)</h2>
+          </section>
+          <section class="content-section">
+<h2>Dual audit (public version)</h2>
 <p>Dated October 24, 2026. This audit was written before the author's rulings; the rulings are at the top of the audit pages.</p>
 <h2>Signal &amp; Noise Issue 34 — Dual Audit (machine essay and human/AI essay, public)</h2>
 <p><strong>Date:</strong> 2026-10-24 (PT) · <strong>Pattern:</strong> Issue 33 dual audit (<code>dual-audit-issue-033.md</code>)</p>
@@ -1312,11 +1370,15 @@ Usage: prompt 102 tokens, completion 5964 tokens (reasoning 4130), total 6066. C
 <h2>N. Human/AI essay: source list</h2>
 <p>Pages read in this pass. [F] = fetched and read; [S] = search-result excerpt.</p>
 <ul><li>H1: Microsoft blog, "Helping our customers through the CrowdStrike outage" (20 Jul 2024) [S], <a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/</a> · Reuters [S], <a href="https://www.reuters.com/technology/microsoft-says-about-85-million-its-devices-affected-by-crowdstrike-related-2024-07-20/">https://www.reuters.com/technology/microsoft-says-about-85-million-its-devices-affected-by-crowdstrike-related-2024-07-20/</a> · CrowdStrike, "Technical Details: Falcon Update for Windows Hosts" [S], <a href="https://www.crowdstrike.com/en-us/blog/falcon-update-for-windows-hosts-technical-details/">https://www.crowdstrike.com/en-us/blog/falcon-update-for-windows-hosts-technical-details/</a> · CrowdStrike, External Technical Root Cause Analysis, Channel File 291 (6 Aug 2024) [F, full text], <a href="https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf">https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf</a> · New York Times live coverage [S], <a href="https://www.nytimes.com/live/2024/07/19/business/global-tech-outage">https://www.nytimes.com/live/2024/07/19/business/global-tech-outage</a> · USA Today [S], <a href="https://www.usatoday.com/story/news/nation/2024/07/19/crowdstrike-outages-what-happened/74474725007/">https://www.usatoday.com/story/news/nation/2024/07/19/crowdstrike-outages-what-happened/74474725007/</a> · CNN [S], <a href="https://www.cnn.com/2024/07/19/business/delta-american-airlines-flights-outage-intl-hnk">https://www.cnn.com/2024/07/19/business/delta-american-airlines-flights-outage-intl-hnk</a> · NBC News [S], <a href="https://www.nbcnews.com/news/world/live-blog/live-updates-it-outage-flights-banks-businesses-microsoft-crowdstrike-rcna162669">https://www.nbcnews.com/news/world/live-blog/live-updates-it-outage-flights-banks-businesses-microsoft-crowdstrike-rcna162669</a> · AP on Delta [S], <a href="https://apnews.com/article/outage-airline-delta-40fc208ac838cafab40482b731072018">https://apnews.com/article/outage-airline-delta-40fc208ac838cafab40482b731072018</a></li><li>H3: About CISA [S], <a href="https://www.cisa.gov/about">https://www.cisa.gov/about</a> · DHS/CISA report to Congress, "Critical Infrastructure Outreach" (Oct 2024) [S], <a href="https://www.dhs.gov/sites/default/files/2024-12/2024_1023_cisa_critical_infrastructure_outreach.pdf">https://www.dhs.gov/sites/default/files/2024-12/2024_1023_cisa_critical_infrastructure_outreach.pdf</a> · Federal News Network, Jan 2026 [S], <a href="https://federalnewsnetwork.com/cybersecurity/2026/01/lawmakers-press-acting-cisa-director-on-workforce-reductions/">https://federalnewsnetwork.com/cybersecurity/2026/01/lawmakers-press-acting-cisa-director-on-workforce-reductions/</a> · New York Times, 22 Feb 2026 [S], <a href="https://www.nytimes.com/2026/02/22/us/politics/cyber-agency-dhs-security-setbacks.html">https://www.nytimes.com/2026/02/22/us/politics/cyber-agency-dhs-security-setbacks.html</a> · National Cyber Incident Response Plan [S], <a href="https://www.cisa.gov/sites/default/files/ncirp/National_Cyber_Incident_Response_Plan.pdf">https://www.cisa.gov/sites/default/files/ncirp/National_Cyber_Incident_Response_Plan.pdf</a></li><li>H4: LA County Public Health press release, 10 Mar 2026 [F], <a href="https://lacounty.gov/2026/03/10/los-angeles-county-homeless-mortality-rate-decreases-for-the-first-time/">https://lacounty.gov/2026/03/10/los-angeles-county-homeless-mortality-rate-decreases-for-the-first-time/</a> · LAHSA, 2026 Homeless Count [S], <a href="https://www.lahsa.org/news?article=1079-2026-homeless-count-reveals-bottleneck-stymied-progress">https://www.lahsa.org/news?article=1079-2026-homeless-count-reveals-bottleneck-stymied-progress</a></li><li>H5: Wu et al., "Early Pottery at 20,000 Years Ago in Xianrendong Cave, China," <em>Science</em> [S], <a href="https://www.science.org/doi/10.1126/science.1218643">https://www.science.org/doi/10.1126/science.1218643</a> · Getty, "Where Did Writing Come From?" [S], <a href="https://www.getty.edu/news/where-did-writing-come-from/">https://www.getty.edu/news/where-did-writing-come-from/</a></li><li>H6, H8: UK AISI, "How Far Behind the Frontier are Leading Open Weight Models on Cyber?" (17 Jul 2026) [F], <a href="https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber">https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber</a> · Epoch AI, "Open-weight AI models are 6-7 months behind on cyber" [F], <a href="https://epoch.ai/data-insights/open-closed-cyber-eci-gap">https://epoch.ai/data-insights/open-closed-cyber-eci-gap</a></li><li>H7, H8: Anthropic, "Disrupting an AI-orchestrated cyber espionage campaign" [S], <a href="https://www.anthropic.com/news/disrupting-AI-espionage">https://www.anthropic.com/news/disrupting-AI-espionage</a> · Google Threat Intelligence Group, "Adversaries Leverage AI for Vulnerability Exploitation, Augmented Operations, and Initial Access" (11 May 2026) [F], <a href="https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access">https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access</a></li><li>H9: Federal Reserve, H.6 Money Stock Measures (22 Sep 2026) [S], <a href="https://www.federalreserve.gov/releases/H6/Current/">https://www.federalreserve.gov/releases/H6/Current/</a></li><li>H10: ONC Data Brief 35 [S], <a href="https://healthit.gov/wp-content/uploads/2017/03/2015_hospital_adoption_db_v17.pdf">https://healthit.gov/wp-content/uploads/2017/03/2015_hospital_adoption_db_v17.pdf</a></li><li>H11: Monash Lens, "Empty shelves: When just-in-time systems meet just-in-case people" [S], <a href="https://lens.monash.edu/empty-shelves-when-just-in-time-systems-meet-just-in-case-people/">https://lens.monash.edu/empty-shelves-when-just-in-time-systems-meet-just-in-case-people/</a> · BBC Worklife, "Why grocery shelves won't be empty for long" (2020) [S], <a href="https://www.bbc.com/worklife/article/20200401-COVID-19-why-we-wont-run-out-of-food-during-coronavirus">https://www.bbc.com/worklife/article/20200401-COVID-19-why-we-wont-run-out-of-food-during-coronavirus</a></li><li>H12: ICBA, Sheltered Harbor fact sheet [S], <a href="https://www.icba.org/documents/45248/963569/ShelteredHarborFastFacts.pdf">https://www.icba.org/documents/45248/963569/ShelteredHarborFastFacts.pdf</a> · ABA Banking Journal, 2019 [S], <a href="https://bankingjournal.aba.com/2019/05/aba-trade-group-ceos-to-financial-institutions-join-sheltered-harbor/">https://bankingjournal.aba.com/2019/05/aba-trade-group-ceos-to-financial-institutions-join-sheltered-harbor/</a> · FS-ISAC, "Sheltered Harbor Announces Planned Wind-Down" [F], <a href="https://www.fsisac.com/who-we-are/sheltered-harbor">https://www.fsisac.com/who-we-are/sheltered-harbor</a></li><li>H13: Quote Investigator, "We Only Need To Be Lucky One Time" [S], <a href="https://quoteinvestigator.com/2025/12/08/lucky-always/">https://quoteinvestigator.com/2025/12/08/lucky-always/</a> · Wikipedia, "Brighton hotel bombing" [S], <a href="https://en.wikipedia.org/wiki/Brighton_hotel_bombing">https://en.wikipedia.org/wiki/Brighton_hotel_bombing</a></li><li>H15: NTSB, Safety Recommendations [S], <a href="https://www.ntsb.gov/investigations/Pages/safety-recommendations.aspx">https://www.ntsb.gov/investigations/Pages/safety-recommendations.aspx</a></li><li>H16: Veeam, 2024 Ransomware Trends Report [S] · Sophos, "The impact of compromised backups on ransomware outcomes" [S], <a href="https://www.sophos.com/en-us/blog/the-impact-of-compromised-backups-on-ransomware-outcomes">https://www.sophos.com/en-us/blog/the-impact-of-compromised-backups-on-ransomware-outcomes</a> · CISA advisory AA24-038A [S], <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a">https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a</a> · CSO Online, "Rebuilding after NotPetya: How Maersk moved forward" [S], <a href="https://www.csoonline.com/article/567845/rebuilding-after-notpetya-how-maersk-moved-forward.html">https://www.csoonline.com/article/567845/rebuilding-after-notpetya-how-maersk-moved-forward.html</a></li><li>H18: NPR, "Ransomware attack led to harrowing lapses at Ascension hospitals, staffers say" (19 Jun 2024) [S], <a href="https://www.npr.org/2024/06/19/nx-s1-5010219/ascension-hospital-ransomware-attack-care-lapses">https://www.npr.org/2024/06/19/nx-s1-5010219/ascension-hospital-ransomware-attack-care-lapses</a> · Becker's, "Ascension restores EHR systemwide" [S], <a href="https://www.beckershospitalreview.com/healthcare-information-technology/ehrs/ascension-restores-ehr-systemwide/">https://www.beckershospitalreview.com/healthcare-information-technology/ehrs/ascension-restores-ehr-systemwide/</a></li><li>H19: ENTSO-E, Final Report on the Grid Incident in Spain and Portugal on 28 April 2025 [S], <a href="https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Publications/2025/iberian-blackout/Final%20Report%20on%20the%20Grid%20Incident%20in%20Spain%20and%20Portugal%20on%2028%20April%202025.pdf">https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Publications/2025/iberian-blackout/Final%20Report%20on%20the%20Grid%20Incident%20in%20Spain%20and%20Portugal%20on%2028%20April%202025.pdf</a> · Frontiers in Public Health, Portuguese National Health Service and the April 2025 blackout [S], <a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1630933/full">https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1630933/full</a></li><li>H20: CISA, Cyber Storm IX [S], <a href="https://www.cisa.gov/resources-tools/resources/cyber-storm-ix">https://www.cisa.gov/resources-tools/resources/cyber-storm-ix</a> · NERC, "GridEx VIII – Surge in Participation…" [S], <a href="https://www.nerc.com/newsroom/gridex-viii--surge-in-participation-reflects-importance-of-exercising-emergency-preparedness">https://www.nerc.com/newsroom/gridex-viii--surge-in-participation-reflects-importance-of-exercising-emergency-preparedness</a></li></ul>
-<h2 class="session">Stage C setup</h2>
+          </section>
+          <section class="content-section">
+<h2>Stage C setup</h2>
 <div class="frame"><span class="frame-name">Stage C setup</span>
 <p>moonshotai/kimi-k3 (high reasoning) and anthropic/claude-opus-4.1 via OpenRouter, the same reader-lands-it system prompt for all four calls. Each critic saw only one freeze (the essay text alone, never the raw brain dump or any other draft). HTTP 200 on 4 of 4. Objections: machine 10 (Kimi) and 6 (Opus 4.1); human/AI 12 (Kimi) and 6 (Opus 4.1).</p>
 </div>
-<h2 class="session">Stage C synthesis</h2>
+          </section>
+          <section class="content-section">
+<h2>Stage C synthesis</h2>
 <h2>Issue 34 Stage C synthesis: cross-model critique of the machine freeze</h2>
 <p><strong>Date:</strong> 2026-10-24 (PT) · <strong>Legs:</strong> <code>moonshotai/kimi-k3</code> (reasoning effort high) and <code>anthropic/claude-opus-4.1</code> via OpenRouter, using the Issue 33 system prompt (reader-lands-it test) unchanged. Each leg saw only the essay text (title, dek and body), never the author's raw brain dump. Returns are in <code>stage-c-returns/</code>. 2 of 2 legs OK. Only the machine essay was run; the author essay does not exist yet.</p>
 <table class="legs"><thead><tr><th>Essay</th>
@@ -1341,7 +1403,9 @@ Usage: prompt 102 tokens, completion 5964 tokens (reasoning 4130), total 6066. C
 <p>Resolved: the author ruled A on October 24, 2026. The essay ships as written.</p>
 <h2>Read-across</h2>
 <p>The sharpest objections attach to two places: the <strong>ranking claim</strong> (1) and the <strong>merged irreversibility paragraph</strong> (6, 7, 8, 10). The merge added about 106 words, and roughly a third of Kimi's landing objections touch them. That is a reason for the audit page to note the merge, not a reason to edit the freeze. Per the proposed Ruling A, Stage C changes no freeze, and the landing objections go on the audit page.</p>
-<h2 class="session">Stage C synthesis</h2>
+          </section>
+          <section class="content-section">
+<h2>Stage C synthesis</h2>
 <h2>Issue 34 Stage C synthesis: cross-model critique of the human/AI freeze</h2>
 <p><strong>Date:</strong> 2026-10-24 (PT) · <strong>Essay:</strong> <code>humanai-essay-FROZEN-v1.0.md</code>, "We Are Arguing About the Speed of AI. We Have No Plan for the Crash." (sha256 <code>17f11473c9a2ccbb1d3dc9a426d5e57c654b2977b8ab83d11da49bd0d0f78584</code>, 1,163 words including the headline). <strong>Legs:</strong> <code>moonshotai/kimi-k3</code> (reasoning effort high) and <code>anthropic/claude-opus-4.1</code> via OpenRouter. Same legs, same system prompt (the reader-lands-it test) and the same <code>chat()</code> call as the machine-essay Stage C (<code>run_stage_c.py</code>, imported unchanged by <code>run_stage_c_humanai.py</code>). Key loaded with the <code>load_key()</code> logic from the Issue 31 runner. Each leg saw only the essay text, never the raw brain dump or any other draft. Returns are in <code>stage-c-returns/</code> with the <code>humanai-</code> prefix. 2 of 2 legs OK.</p>
 <table class="legs"><thead><tr><th>Essay</th>
@@ -1375,9 +1439,13 @@ Usage: prompt 102 tokens, completion 5964 tokens (reasoning 4130), total 6066. C
 <p>Costs, Issue 34 (OpenRouter, USD)</p>
 <ul><li>Machine essay: run A $0.0609 + run B $0.0588 = $0.1197.</li><li>Machine comparison runs on the same seed, not used in the text: Kimi K3.1 Pro $0.0318; Gemini 4 Argon $0.0594; Muse Wonder $0.1197.</li><li>Human/AI drafts on the author's prompt: Muse Wonder $0.1596 (base, used); Claude Opus 5.5 $0.1201; Gemini 4 Argon $0.0460; Kimi K3.1 Pro $0.0298; total $0.3554. GPT-6 Astra was run by the author in ChatGPT (cost not recorded).</li><li>Stage C: machine essay $0.115781 (Kimi K3 $0.021492, Opus 4.1 $0.094290); human/AI essay $0.140590 (Kimi K3 $0.036745, Opus 4.1 $0.103845); total $0.256372.</li><li>The fact-check used web search and page fetches only.</li></ul>
 </div>
-<nav class="cnav" aria-label="Issue 34 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/">The essay</a> &middot; <a href="https://open.spotify.com/episode/36UgDvyFMHKJYc0ElXYmy8">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114514311205040211/video/1?s=46">Video companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/18McRSakyuaImhBMzceFQj">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114709181550973029">Video companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/nothing-matters-more-than-civilization/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
-
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+          </section>
+          <nav class="cnav" aria-label="Issue 34 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/we-are-arguing-about-the-speed-of-ai-we-have-no-plan-for-the-crash/">The essay</a> &middot; <a href="https://open.spotify.com/episode/36UgDvyFMHKJYc0ElXYmy8">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114514311205040211/video/1?s=46">Video companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/18McRSakyuaImhBMzceFQj">Audio companion</a> &middot; <a href="https://x.com/signalnoisepub/status/2114709181550973029">Video companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Written without AI</dt><dd><a href="https://www.signalandnoise.email/p/nothing-matters-more-than-civilization/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
