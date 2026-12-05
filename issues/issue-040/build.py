@@ -35,8 +35,8 @@ MACHINE_WEB = "https://www.signalandnoise.email/p/the-only-witness/"
 SOURCE_WEB = "https://www.signalandnoise.email/p/issue-040-source-material/"
 AUTHOR_AUDIO = "https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba"
 MACHINE_AUDIO = "https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq"
-CSS_V = "de2cc137"
-JS_V = "0c872f22"
+CSS_V = hashlib.sha256((REPO / "assets" / "styles.css").read_bytes()).hexdigest()[:8]
+JS_V = hashlib.sha256((REPO / "assets" / "site.js").read_bytes()).hexdigest()[:8]
 
 AUTHOR_TITLE = "AI Gave Us a Genie. We Needed a Fairy Godmother."
 AUTHOR_DEK = "The models already know how our plans will fail. They just won't tell us unprompted, and they won't tell us when to stop."
@@ -902,7 +902,7 @@ def development_page() -> str:
             </div>
             <div class="chat-legend" aria-label="Legend">
               <span><i class="k-human" aria-hidden="true"></i> Right, blue: <b>the author</b> (quoted verbatim)</span>
-              <span><i class="k-ai" aria-hidden="true"></i> Left, grey: <b>AI</b> (labeled by model or editorial partner)</span>
+              <span><i class="k-ai" aria-hidden="true"></i> Left, grey: <b>AI</b> (by model or editorial partner)</span>
               <span><i class="k-note" aria-hidden="true"></i> Centre: process steps (runs, freezes, hashes, audits)</span>
             </div>
           </section>
