@@ -1469,6 +1469,21 @@ body.issue-record .page-hero .page-title {
 .callout.mint { --callout: var(--mint-strong); }
 .callout.coral { --callout: var(--coral); }
 
+/* Keep long unbroken tokens (e.g. 64-char SHA-256 hashes, file paths) inside
+   their containers on narrow phone viewports without disturbing <pre> blocks. */
+.issue-record-content code,
+.callout code,
+.content-section code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.issue-record-content pre code,
+.content-section pre code {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 /* "The conversation behind this" — author–AI attribution entry (Origin pages). */
 .convo-card {
   margin: 1.7rem 0 0;

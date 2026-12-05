@@ -30,7 +30,9 @@
 .thread .turn.summary-turn .who::after,.thread .turn.described .who::after{content:" · described, not verbatim";text-transform:none;letter-spacing:0;font-weight:400;font-style:italic}
 
 /* process / system steps */
-.thread .step{align-self:center;max-width:min(90%,36rem);margin:.7rem auto;padding:.4rem .95rem;border:1px dashed var(--chat-note-edge);border-radius:999px;font-size:.86rem;line-height:1.48;color:var(--chat-note);text-align:center;background:#fff}
+.thread .step{align-self:center;max-width:min(90%,36rem);margin:.7rem auto;padding:.4rem .95rem;border:1px dashed var(--chat-note-edge);border-radius:999px;font-size:.86rem;line-height:1.48;color:var(--chat-note);text-align:center;background:#fff;overflow-wrap:anywhere;word-break:break-word}
+.thread code{overflow-wrap:anywhere;word-break:break-word}
+.thread pre code{overflow-wrap:normal;word-break:normal}
 .thread .step b{color:#444;font-weight:600}
 .thread .step.block{border-radius:12px;text-align:left}
 .thread .day{align-self:center;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--chat-note);margin:1.2rem 0 .3rem}

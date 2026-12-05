@@ -982,7 +982,7 @@ def development_page() -> str:
 </div>
 <div class="chat-legend" aria-label="Legend">
 <span><i class="k-human" aria-hidden="true"></i> Right, blue: <b>Synthia Cipher (author)</b></span>
-<span><i class="k-ai" aria-hidden="true"></i> Left, grey: <b>AI</b>, labeled by model (Fable, Astra, Gemini, Muse, Kimi, Opus) or Grok Bot</span>
+<span><i class="k-ai" aria-hidden="true"></i> Left, grey: <b>AI</b>, by model (Fable, Astra, Gemini, Muse, Kimi, Opus) or Grok Bot</span>
 <span><i class="k-note" aria-hidden="true"></i> Centre: process steps (runs, freezes, hashes, audits)</span>
 <span>The source material is all the author&rsquo;s own text</span>
 </div>
