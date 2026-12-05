@@ -4,15 +4,51 @@
   <link rel="icon" href="../../../favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Extended Development Record for Signal &amp; Noise Issue 40, AI Gave Us a Genie. We Needed a Fairy Godmother.: verbatim author turns, all eight isolated model drafts, revision tie-breaker, cross-picks, and Stage C audit.">
   <title>Extended Development Record - AI Gave Us a Genie. We Needed a Fairy Godmother.</title>
-  <link rel="stylesheet" href="../conversation/conversation.css">
-  <link rel="stylesheet" href="../../edr-chat.css">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=de2cc137">
   <link rel="stylesheet" href="../../../assets/sn-header.css">
+  <link rel="stylesheet" href="../../edr-chat.css">
   <script src="../../edr-chat.js" defer></script>
-  <style>body{max-width:900px}.frame{border:1px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;margin:1.2rem 0 1.6rem;background:#fcfcfc}.frame p{margin:.45rem 0}.frame .frame-name{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}.session{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:2.1rem;color:#333}.cnav{font-size:.84rem;color:var(--muted);margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}.cnav.top{margin:1.4rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid var(--line)}.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}.cnav dd{margin:0}.cnav .here{font-weight:600;color:var(--ink)}@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}hr{border:0;border-top:1px solid var(--line);margin:1.4rem 0}pre.seed{white-space:pre-wrap;font-family:inherit;margin:.4rem 0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:720px){body{padding-left:1rem;padding-right:1rem}}.src-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 1rem;padding:.7rem .9rem;border:1px solid rgba(0,0,0,.1);border-radius:8px;font-family:system-ui,sans-serif;font-size:.86rem}.src-legend p{margin:0}.src-key{display:inline-block;margin-right:.35rem;padding:.08rem .45rem;border-radius:3px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}.src-key-h{background:#fbe9d0;color:#7a1f1f;border-left:3px solid #7a1f1f}.src-mix{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}</style>
+  <script src="../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record .page-title{font-size:clamp(2.2rem,4.5vw,3.4rem);max-width:26ch;line-height:1.06}
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid var(--line);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+    .issue-record-content .frame{border:1px solid var(--line);border-radius:var(--radius-md);padding:1.1rem 1.25rem;margin:1.25rem 0 1.6rem;background:var(--paper-bright)}
+    .issue-record-content .frame p{margin:.55rem 0;max-width:var(--measure)}
+    .issue-record-content .frame .frame-name{display:block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+    .issue-record-content .meta{color:var(--muted);font-size:.88rem;margin:.25rem 0 1.25rem}
+    .issue-record-content pre.seed{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.84rem;line-height:1.5;background:rgba(16,40,58,.035);padding:.85rem 1rem;border-radius:var(--radius-sm);overflow-x:auto;margin:.5rem 0 1rem}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .issue-record-content .chat-legend{background:var(--paper-bright);border-color:var(--line);color:var(--ink-soft);border-radius:var(--radius-md);margin:1rem 0 1.6rem}
+    .issue-record-content .thread{margin:1.35rem 0}
+    .issue-record-content .thread .turn p{max-width:none}
+    .issue-record-content .thread .step{background:var(--paper-bright);border-color:var(--line-strong);color:var(--ink-soft)}
+    .issue-record-content .thread .step b{color:var(--ink)}
+    .issue-record-content .thread .day{color:var(--muted)}
+    .issue-record-content .thread details.artifact{margin:.55rem 0 0;border-radius:var(--radius-sm);background:var(--paper-bright);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .issue-record-content .thread details.artifact+details.artifact{margin-top:.5rem}
+    .issue-record-content .thread .turn.human details.artifact{border-color:rgba(255,255,255,.35)}
+    .issue-record-content .thread details.artifact>summary{font-family:var(--font-sans);font-size:.86rem;font-weight:650;line-height:1.35;padding:.5rem .75rem;color:var(--ink)}
+    .issue-record-content .thread details.artifact>summary::after{width:22px;height:22px;font-size:.88rem}
+    .issue-record-content .thread details.artifact[open]>summary{border-bottom:1px solid var(--line)}
+    .issue-record-content .thread details.artifact .artifact-body{padding:.7rem .95rem .85rem;font-size:.92rem;line-height:1.6;color:var(--ink)}
+    .issue-record-content .thread details.artifact .artifact-body a{color:var(--navy-2)}
+    .issue-record-content .thread details.artifact .artifact-body h1{font-family:var(--font-serif);font-size:1.45rem;line-height:1.18;margin:.4rem 0 .7rem}
+    .issue-record-content .thread details.artifact .artifact-body h2{font-family:var(--font-serif);font-size:1.2rem;line-height:1.22;margin:1.2rem 0 .5rem}
+    .issue-record-content .thread details.artifact .artifact-body h3{font-family:var(--font-serif);font-size:1.05rem;line-height:1.25;margin:1rem 0 .4rem}
+    .issue-record-content .thread details.artifact .artifact-body h4{font-size:.96rem;margin:.9rem 0 .35rem}
+    .src-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 1rem;padding:.7rem .9rem;border:1px solid rgba(0,0,0,.1);border-radius:8px;font-family:system-ui,sans-serif;font-size:.86rem}.src-legend p{margin:0}.src-key{display:inline-block;margin-right:.35rem;padding:.08rem .45rem;border-radius:3px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}.src-key-h{background:#fbe9d0;color:#7a1f1f;border-left:3px solid #7a1f1f}.src-mix{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+  </style>
 </head>
-<body>
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -24,23 +60,36 @@
     </div>
   </div>
 </header>
-<p class="kicker">The World Behind the Words &middot; Issue 40 &middot; Extended Development Record</p>
-<h1>Extended Development Record — AI Gave Us a Genie. We Needed a Fairy Godmother.</h1>
-<p class="lede">Issue 40, December 5, 2026. The conversation behind both essays, start to finish: verbatim author turns, all eight isolated model drafts, the Neon/Muse revision tie-breaker, cross-picks, and the independent GPT-6.2 Sol (low) audit.</p>
-<nav class="cnav top" aria-label="Issue 40 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">The essay</a> &middot; <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-040-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
-<div class="frame"><span class="frame-name">Read first — what this record is</span>
-<p>Issue 40 is the first issue produced under the Signal &amp; Noise v2 Playbook. The human/AI essay is Muse Wonder (rev1) with author edits (em dashes removed, first-person kicker, Option A timeline fix). The machine essay (<em>The Only Witness</em>) is Claude Fable 5.2 verbatim, chosen by an isolated Gemini subagent that never saw the author&rsquo;s brain dump or drafts. Official Stage C critic: GPT-6.2 Sol (<code>low</code>).</p>
-<p><strong>Audio companions are published Spotify episodes.</strong> <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">AI Gave Us a Genie. We Needed a Fairy Godmother.</a> and <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">The Only Witness</a>. Both narrations use xAI eve voice at ~1.0&times; natural speed, loudness-normalized.</p>
-<p>Issue 40 disposition (December 5, 2026): Option A pre-publication Ethical Floor fix applied (replacing Muse Wonder&#x27;s invented &#x27;Three weeks later&#x27; timeline with &#x27;Before long,&#x27;), re-frozen, and re-audited by GPT-6.2 Sol (low). Both final freezes passed the Ethical Floor (FLOOR count: 0). All remaining ARGUMENT and SCOPE critiques live on these audit pages; both essays ship byte-identical to their final freezes with no corrective note above either essay.</p>
-</div>
-<div class="chat-legend" aria-label="Legend">
-<span><i class="k-human" aria-hidden="true"></i> Right, blue: <b>the author</b> (quoted verbatim)</span>
-<span><i class="k-ai" aria-hidden="true"></i> Left, grey: <b>AI</b> (labeled by model or editorial partner)</span>
-<span><i class="k-note" aria-hidden="true"></i> Centre: process steps (runs, freezes, hashes, audits)</span>
-</div>
-<h2 class="session" id="conversation">The conversation, start to finish</h2>
-<p class="meta">Long artifacts are collapsed; open any of them to read the full text.</p>
-<div class="thread" aria-label="Conversation, start to finish"><div class="day">Friday, December 4 – Saturday, December 5, 2026 · times PT</div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 40 &middot; December 5, 2026 &middot; Extended Development Record</p></div>
+          <h1 class="page-title">Extended Development Record &mdash; AI Gave Us a Genie. We Needed a Fairy Godmother.</h1>
+          <p class="lede">Issue 40, December 5, 2026. The conversation behind both essays, start to finish: verbatim author turns, all eight isolated model drafts, the Neon/Muse revision tie-breaker, cross-picks, and the independent GPT-6.2 Sol (low) audit.</p>
+          <nav class="cnav top" aria-label="Issue 40 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">The essay</a> &middot; <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-040-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="overview">
+            <div class="frame"><span class="frame-name">Read first &mdash; what this record is</span>
+              <p>Issue 40 is the first issue produced under the Signal &amp; Noise v2 Playbook. The human/AI essay is Muse Wonder (rev1) with author edits (em dashes removed, first-person kicker, Option A timeline fix). The machine essay (<em>The Only Witness</em>) is Claude Fable 5.2 verbatim, chosen by an isolated Gemini subagent that never saw the author&rsquo;s brain dump or drafts. Official Stage C critic: GPT-6.2 Sol (<code>low</code>).</p>
+              <p><strong>Audio companions are published Spotify episodes.</strong> <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">AI Gave Us a Genie. We Needed a Fairy Godmother.</a> and <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">The Only Witness</a>. Both narrations use xAI eve voice at ~1.0&times; natural speed, loudness-normalized.</p>
+              <p>Issue 40 disposition (December 5, 2026): Option A pre-publication Ethical Floor fix applied (replacing Muse Wonder&#x27;s invented &#x27;Three weeks later&#x27; timeline with &#x27;Before long,&#x27;), re-frozen, and re-audited by GPT-6.2 Sol (low). Both final freezes passed the Ethical Floor (FLOOR count: 0). All remaining ARGUMENT and SCOPE critiques live on these audit pages; both essays ship byte-identical to their final freezes with no corrective note above either essay.</p>
+            </div>
+            <div class="chat-legend" aria-label="Legend">
+              <span><i class="k-human" aria-hidden="true"></i> Right, blue: <b>the author</b> (quoted verbatim)</span>
+              <span><i class="k-ai" aria-hidden="true"></i> Left, grey: <b>AI</b> (labeled by model or editorial partner)</span>
+              <span><i class="k-note" aria-hidden="true"></i> Centre: process steps (runs, freezes, hashes, audits)</span>
+            </div>
+          </section>
+          <section class="content-section" id="conversation">
+            <h2>The conversation, start to finish</h2>
+            <p class="meta">Long artifacts are collapsed; open any of them to read the full text.</p>
+            <div class="thread" aria-label="Conversation, start to finish"><div class="day">Friday, December 4 – Saturday, December 5, 2026 · times PT</div>
 <div class="turn human" id="request" role="group" aria-label="The author · issue request · Dec 4, 9:51 PM"><div class="who">The author · issue request · Dec 4, 9:51 PM</div><div class="bubble-text"><blockquote><p>Question for the machine essay: “When someone is iterating on a complex AI workflow, what is the biggest practical limitation of building with an AI assistant compared to an experienced human collaborator?”</p></blockquote><details class="artifact"><summary>Source material: author brain dump + follow-up note (all written without AI)</summary><div class="artifact-body"><div id="source-material"></div><div class="src-legend" role="note" aria-label="Legend"><p><span class="src-key src-key-h">Author</span> Everything here was written by the author, without AI (original brain dump + revision follow-up note).</p><p>There is no AI research text in this source.</p></div><div class="src-mix">AI gave us a genie. We wanted a fairly god mother.
 
 A genie gives you whatever you ask for. A fairy god mother can also advise you/give direction when you are asking for/building the wrong thing.
@@ -334,9 +383,11 @@ while AI models can also critique your current plan/workflow/design, find the bi
 <ol><li><strong>The ending ranks the failure without making the comparison.</strong></li></ol>
 <ul><li><strong>Passage:</strong> Drift is “the slowest and costliest failure,” and forgotten knowledge is “where most of the damage originates.”</li><li><strong>Objection:</strong> The examples show how these failures can be costly, not that they outrank other failures or account for most of the damage across long iterations.</li><li><strong>Why it lands:</strong> The essay earns the claim that this failure is easy to miss despite apparently successful edits and rising scores. The ranking is broader than the argument needs or supports.</li><li><strong>Severity:</strong> SCOPE</li></ul>
 <p><strong>Objection count: 4</strong> FLOOR count: 0</p></div></details></div></div></div>
-<h2 class="session" id="decision-record">Reference</h2>
-<div class="frame" id="decision"><span class="frame-name">Decision record: decisions, runs, revisions, costs</span>
-<h1 id="DECISION-RECORD-decision-record-issue-40">Decision record — Issue 40</h1>
+          </section>
+          <section class="content-section" id="decision-record">
+            <h2>Reference</h2>
+            <div class="frame" id="decision"><span class="frame-name">Decision record: decisions, runs, revisions, costs</span>
+              <h1 id="DECISION-RECORD-decision-record-issue-40">Decision record — Issue 40</h1>
 <p>Times are in America/Los_Angeles (PT), December 4–5, 2026. Author turns are quoted verbatim, typographic errors included (operational/credential details omitted where noted).</p>
 <h2 id="DECISION-RECORD-1-request-dec-4-9-51-pm">1. Request · Dec 4, 9:51 PM</h2>
 <p>The author sent the Issue 40 seed: a raw brain dump (written without AI, typos kept) and the originating question for the machine essay:</p>
@@ -366,10 +417,10 @@ while AI models can also critique your current plan/workflow/design, find the bi
 <ul><li><strong>Final Author freeze:</strong> <code>author-essay-FROZEN.md</code>, sha256 <code>8ed650fda20251239b43c6d37b5ab25ccf791bd648c0f8b1c815fd00c5965252</code>, <code>1,106</code> body words.</li><li><strong>Final Machine freeze:</strong> <code>machine-essay-FROZEN-v1.0.md</code>, sha256 <code>814fea2d461772d010751b4225c019cddc4a9f3998e02c4c9ea12509a6bbcb3c</code>, <code>1,159</code> body words, byte-identical to Claude Fable 5.2's output.</li><li><strong>Source material:</strong> <code>source-material-PUBLIC.md</code>, sha256 <code>274bd8fe4ca2e02429d6ca6f29343f28019f51e2cb4f1b79c3a3029e8df73d0f</code>.</li></ul>
 <h2 id="DECISION-RECORD-8-cost">8. Cost</h2>
 <p>API-reported OpenRouter total across all 13 calls: <strong>$5.5046595</strong> (<code>$2.162248</code> author initial drafts + <code>$2.834821</code> machine drafts + <code>$0.477900</code> Neon/Muse rev1 + <code>$0.0296905</code> Stage C audits). Per-call ledger in <a href="../source/metadata/costs.json">costs.json</a>.</p>
-</div>
-<div class="frame" id="credits"><span class="frame-name">Credits, cost, isolation</span>
-<p>Actual OpenRouter API-reported total <strong>$5.5046595</strong>.</p>
-<h1 id="CREDITS-credits-and-attribution-issue-40">Credits and attribution — Issue 40</h1>
+            </div>
+            <div class="frame" id="credits"><span class="frame-name">Credits, cost, isolation</span>
+              <p>Actual OpenRouter API-reported total <strong>$5.5046595</strong>.</p>
+              <h1 id="CREDITS-credits-and-attribution-issue-40">Credits and attribution — Issue 40</h1>
 <p>Prepared December 5, 2026 (PT).</p>
 <p><strong>Human/AI essay</strong> (<em>AI Gave Us a Genie. We Needed a Fairy Godmother.</em>)</p>
 <ul><li><strong>Muse Wonder</strong> (<code>meta/muse-wonder</code>) wrote the initial author-assist draft and the revised draft (<code>04-muse-wonder-rev1.md</code>) incorporating the author's follow-up note on infinite critique regress and missing stopping rules.</li><li><strong>The author</strong> directed the thesis, supplied both the original brain dump and the follow-up note without AI, selected Muse Wonder's revised draft over Gemini 4 Neon's revised draft for readability, directed the wording change in the kicker (<em>"I am now exhausted by that sentence."</em>), directed removing the em dashes (15 to 0), and approved the Option A factual timeline fix (<em>"Three weeks later"</em> → <em>"Before long,"</em>) during the audit check.</li><li><strong>Gemini (editorial partner)</strong> orchestrated the isolated OpenRouter runs, prepared the comparative editorial notes, executed the em-dash thinning and redline edits, and built the web and audit records.</li><li><strong>Cross-pick (AI editorial partner's alternative pick):</strong> From the initial four author-assist runs, the AI editorial partner recommended <strong>Claude Fable 5.2</strong> (with GPT-6.2 Astra runner-up) for tight op-ed craft; the author chose <strong>Muse Wonder</strong> for human readability.</li></ul>
@@ -377,8 +428,8 @@ while AI models can also critique your current plan/workflow/design, find the bi
 <ul><li><strong>Claude Fable 5.2</strong> (<code>anthropic/claude-fable-5.2</code>) wrote the published essay verbatim. Zero edits or splicing were applied to its text.</li><li><strong>Isolated Machine Essay Editor (Gemini subagent):</strong> Operated in a completely separate conversation context with zero access to the author's brain dump, editorial prompt, or Stage A drafts. Designed the reflective magazine-craft prompt from the originating question alone, ran all four isolated OpenRouter models (<code>Claude Fable 5.2</code>, <code>GPT-6.2 Astra</code>, <code>Gemini 4 Neon</code>, <code>Muse Wonder</code>), and selected Claude Fable 5.2 verbatim.</li><li><strong>Cross-pick (author's alternative pick):</strong> After the AI editor had locked Claude Fable 5.2, the author read all four machine runs and named <strong>Gemini 4 Neon</strong> (<em>The Trap of Frictionless Repair</em>) as #1 (with Muse Wonder #2), noting that Neon independently converged on the genie problem from the cold question alone.</li></ul>
 <p><strong>Official Stage C Independent Audit</strong></p>
 <ul><li><strong>GPT-6.2 Sol</strong> (<code>openai/gpt-6.2-sol</code>, reasoning effort <code>low</code>) audited both frozen essays in isolated single-turn calls. Because Gemini served as the primary editorial partner on Issue 40, Gemini did not self-audit its own editorial work.</li></ul>
-<h3>costs.json</h3>
-<pre class="seed">{
+              <h3>costs.json</h3>
+              <pre class="seed">{
   &quot;issue&quot;: 40,
   &quot;currency&quot;: &quot;USD&quot;,
   &quot;basis&quot;: &quot;OpenRouter API-reported usage cost per call; not a reconciled card statement. Excludes TTS and interactive editorial turns.&quot;,
@@ -496,8 +547,8 @@ while AI models can also critique your current plan/workflow/design, find the bi
   &quot;actual_api_reported_total&quot;: &quot;5.5046595&quot;
 }
 </pre>
-<h3>isolation.json</h3>
-<pre class="seed">{
+              <h3>isolation.json</h3>
+              <pre class="seed">{
   &quot;issue&quot;: 40,
   &quot;author&quot;: {
     &quot;issue&quot;: 40,
@@ -617,10 +668,12 @@ while AI models can also critique your current plan/workflow/design, find the bi
   }
 }
 </pre>
-</div>
-<h2 class="session" id="files">Source files</h2>
-<p class="meta">Every public file for Issue 40.</p>
-<ul><li><a href="../source/RULINGS.md"><code>RULINGS.md</code></a> (1441 bytes, sha256 2651511b47c8cdbc…)</li>
+            </div>
+          </section>
+          <section class="content-section" id="files">
+            <h2>Source files</h2>
+            <p class="meta">Every public file for Issue 40.</p>
+            <ul><li><a href="../source/RULINGS.md"><code>RULINGS.md</code></a> (1441 bytes, sha256 2651511b47c8cdbc…)</li>
 <li><a href="../source/audit/dual-audit.md"><code>audit/dual-audit.md</code></a> (2908 bytes, sha256 af170d785582898f…)</li>
 <li><a href="../source/audit/execution-method.md"><code>audit/execution-method.md</code></a> (1551 bytes, sha256 5d670e76f6e1efb2…)</li>
 <li><a href="../source/audit/stage-c/author-leg-a-gpt-6.2-sol-v1-pre-fix.md"><code>audit/stage-c/author-leg-a-gpt-6.2-sol-v1-pre-fix.md</code></a> (2887 bytes, sha256 bf0f94c454063c1c…)</li>
@@ -652,6 +705,17 @@ while AI models can also critique your current plan/workflow/design, find the bi
 <li><a href="../source/metadata/CREDITS.md"><code>metadata/CREDITS.md</code></a> (2493 bytes, sha256 392c40b7107d9b40…)</li>
 <li><a href="../source/metadata/costs.json"><code>metadata/costs.json</code></a> (3334 bytes, sha256 c8189644c25a5dfe…)</li>
 <li><a href="../source/metadata/isolation.json"><code>metadata/isolation.json</code></a> (3845 bytes, sha256 198f38e71659427b…)</li></ul>
-<nav class="cnav " aria-label="Issue 40 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">The essay</a> &middot; <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-040-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+          </section>
+          <nav class="cnav " aria-label="Issue 40 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/ai-gave-us-a-genie-we-needed-a-fairy-godmother/">The essay</a> &middot; <a href="https://open.spotify.com/episode/33Zu6rOlctJ5n7jwhRcTba">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/5htAnY5hIDgQVdmTaQ42Xq">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-040-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
+  <div class="sn-foot-inner">
+    <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
+    <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>
+  </div>
+</footer>
 </body>
 </html>

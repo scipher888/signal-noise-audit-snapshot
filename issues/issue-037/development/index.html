@@ -2,17 +2,71 @@
 <html lang="en">
 <head>
   <link rel="icon" href="../../../favicon.ico">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extended Development Record - What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</title>
-<link rel="stylesheet" href="../conversation/conversation.css">
-<link rel="stylesheet" href="../../edr-chat.css">
-<script src="../../edr-chat.js" defer></script>
-<style>body{max-width:900px}.frame{border:1px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;margin:1.2rem 0 1.6rem;background:#fcfcfc}.frame p{margin:.45rem 0}.frame .frame-name{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}.session{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:2.1rem;color:#333}.cnav{font-size:.84rem;color:var(--muted);margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}.cnav.top{margin:1.4rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid var(--line)}.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}.cnav dd{margin:0}.cnav .here{font-weight:600;color:var(--ink)}@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}hr{border:0;border-top:1px solid var(--line);margin:1.4rem 0}pre.seed{white-space:pre-wrap;font-family:inherit;margin:.4rem 0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:720px){body{padding-left:1rem;padding-right:1rem}}.src-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 1rem;padding:.7rem .9rem;border:1px solid rgba(0,0,0,.1);border-radius:8px;font-family:system-ui,sans-serif;font-size:.86rem}.src-legend p{margin:0}.src-key{display:inline-block;margin-right:.35rem;padding:.08rem .45rem;border-radius:3px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}.src-key-h{background:#fbe9d0;color:#7a1f1f;border-left:3px solid #7a1f1f}.src-key-g{background:#e6ecf3;color:#3d4a5c}.src-mix{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.src-h{background:#fbe9d0;color:#7a1f1f;font-weight:600;border-left:3px solid #7a1f1f;padding:.05rem .25rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}.src-h::before{content:'Synthia';font:700 .6rem/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#7a1f1f;padding:.12rem .3rem;border-radius:2px;margin-right:.3rem;vertical-align:.15em}.src-g{background:#e6ecf3;color:#3d4a5c;font-family:system-ui,sans-serif;font-size:.93rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extended Development Record - What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</title>
+  <link rel="stylesheet" href="../../../assets/styles.css?v=de2cc137">
   <link rel="stylesheet" href="../../../assets/sn-header.css">
+  <link rel="stylesheet" href="../../edr-chat.css">
+  <script src="../../edr-chat.js" defer></script>
+  <script src="../../../assets/site.js?v=0c872f22" defer></script>
+  <style>
+    .issue-record .page-title{font-size:clamp(2.2rem,4.5vw,3.4rem);max-width:26ch;line-height:1.06}
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid var(--line);margin:1.6rem 0}
+    .issue-record-content hr.gap{border:0;border-top:1px dashed var(--line-strong);margin:1.6rem 0}
+    .issue-record-content table,.issue-record-content .legs{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td,.issue-record-content .legs th,.issue-record-content .legs td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+    .issue-record-content .frame{border:1px solid var(--line);border-radius:var(--radius-md);padding:1.1rem 1.25rem;margin:1.25rem 0 1.6rem;background:var(--paper-bright)}
+    .issue-record-content .frame p{margin:.55rem 0;max-width:var(--measure)}
+    .issue-record-content .frame .frame-name,.issue-record-content .frame .label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+    .issue-record-content .gap-note{border-style:dashed;background:var(--paper-bright)}
+    .issue-record-content .share-list{margin:.6rem 0 0;padding-left:1.25rem}
+    .issue-record-content .share-list li{margin:.45rem 0}
+    .issue-record-content .meta{color:var(--muted);font-size:.88rem;margin:.25rem 0 1.25rem}
+    .issue-record-content .navline{font-size:.9rem;color:var(--muted);margin:1.2rem 0}
+    .issue-record-content .navline a{margin-right:.45rem}
+    .issue-record-content .foot{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;color:var(--muted);font-size:.88rem}
+    .issue-record-content pre.seed{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.84rem;line-height:1.5;background:rgba(16,40,58,.035);padding:.85rem 1rem;border-radius:var(--radius-sm);overflow-x:auto;margin:.5rem 0 1rem}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .issue-record-content .redaction{color:#8a6d3b;background:#f7f1e3;border-radius:3px;padding:0 .2em;font-size:.92em}
+    .issue-record-content .upstream-redaction{color:#8a6d3b;background:#f7f1e3;border-radius:3px;padding:0 .25em;font-size:.92em}
+    .issue-record-content .span-note{display:block;margin-top:.45rem;font-size:.82rem;color:var(--muted)}
+    .issue-record-content .span-note b{color:var(--ink-soft);font-weight:600}
+    .issue-record-content .chat-legend{background:var(--paper-bright);border-color:var(--line);color:var(--ink-soft);border-radius:var(--radius-md);margin:1rem 0 1.6rem}
+    .issue-record-content .thread{margin:1.35rem 0}
+    .issue-record-content .thread .turn p{max-width:none}
+    .issue-record-content .thread .step{background:var(--paper-bright);border-color:var(--line-strong);color:var(--ink-soft)}
+    .issue-record-content .thread .step b{color:var(--ink)}
+    .issue-record-content .thread .day{color:var(--muted)}
+    .issue-record-content .thread details.artifact{margin:.55rem 0 0;border-radius:var(--radius-sm);background:var(--paper-bright);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .issue-record-content .thread details.artifact+details.artifact{margin-top:.5rem}
+    .issue-record-content .thread .turn.human details.artifact{border-color:rgba(255,255,255,.35)}
+    .issue-record-content .thread details.artifact>summary{font-family:var(--font-sans);font-size:.86rem;font-weight:650;line-height:1.35;padding:.5rem .75rem;color:var(--ink)}
+    .issue-record-content .thread details.artifact>summary::after{width:22px;height:22px;font-size:.88rem}
+    .issue-record-content .thread details.artifact[open]>summary{border-bottom:1px solid var(--line)}
+    .issue-record-content .thread details.artifact .artifact-body{padding:.7rem .95rem .85rem;font-size:.92rem;line-height:1.6;color:var(--ink)}
+    .issue-record-content .thread details.artifact .artifact-body a{color:var(--navy-2)}
+    .issue-record-content .thread details.artifact .artifact-body h1{font-family:var(--font-serif);font-size:1.45rem;line-height:1.18;margin:.4rem 0 .7rem}
+    .issue-record-content .thread details.artifact .artifact-body h2{font-family:var(--font-serif);font-size:1.2rem;line-height:1.22;margin:1.2rem 0 .5rem}
+    .issue-record-content .thread details.artifact .artifact-body h3{font-family:var(--font-serif);font-size:1.05rem;line-height:1.25;margin:1rem 0 .4rem}
+    .issue-record-content .thread details.artifact .artifact-body h4{font-size:.96rem;margin:.9rem 0 .35rem}
+    .src-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 1rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper-bright);font-family:var(--font-sans);font-size:.86rem}
+    .src-legend p{margin:0}
+    .src-key{display:inline-block;margin-right:.35rem;padding:.08rem .45rem;border-radius:3px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+    .src-key-h{background:#fbe9d0;color:#7a1f1f;border-left:3px solid #7a1f1f}
+    .src-key-g{background:#e6ecf3;color:#3d4a5c}
+    .src-mix{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+    .src-h{background:#fbe9d0;color:#7a1f1f;font-weight:600;border-left:3px solid #7a1f1f;padding:.05rem .25rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+    .src-h::before{content:'Synthia';font:700 .6rem/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#7a1f1f;padding:.12rem .3rem;border-radius:2px;margin-right:.3rem;vertical-align:.15em}
+    .src-g{background:#e6ecf3;color:#3d4a5c;font-family:var(--font-sans);font-size:.93rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  </style>
 </head>
-<body>
-<header class="sn-site-head sn-site-head--inline" data-sn-header="1">
+<body class="issue-record">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sn-site-head sn-site-head--shell" data-sn-header="1">
   <div class="sn-head-inner">
     <div class="sn-head-row">
       <div class="sn-mastheads">
@@ -24,11 +78,21 @@
     </div>
   </div>
 </header>
-
-<p class="kicker">The World Behind the Words &middot; Issue 37 &middot; Extended Development Record</p>
-<h1>Extended Development Record — What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</h1>
-<p class="lede">Issue 37, November 14, 2026, by Synthia Cipher. The conversation behind both essays, start to finish: what the author said, what each model returned, and what the editor did. The essay companions are live. Audio companions are linked above.</p>
-<nav class="cnav top" aria-label="Issue 37 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/">The essay</a> &middot; <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-037-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">The World Behind the Words &middot; Issue 37 &middot; Extended Development Record</p></div>
+          <h1 class="page-title">Extended Development Record — What SpaceX Caught in Those Mechanical Arms Is Bigger Than a Rocket</h1>
+          <p class="lede">Issue 37, November 14, 2026, by Synthia Cipher. The conversation behind both essays, start to finish: what the author said, what each model returned, and what the editor did. The essay companions are live. Audio companions are linked above.</p>
+          <nav class="cnav top" aria-label="Issue 37 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/">The essay</a> &middot; <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-037-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section">
 <div class="frame"><span class="frame-name">Read first — what this record is</span>
 <p>Issue 37 is two essays and a source page. The human/AI essay starts from Claude Fable 5.2&rsquo;s draft, with Gemini 4 Carbon&rsquo;s title and three edits the author approved. The machine essay is Claude Fable 5.2&rsquo;s answer to the author&rsquo;s two questions, selected unchanged by Grok Bot; none of the machine runs saw the author&rsquo;s source. The critics were Kimi K3 and Claude Opus 4.1, each shown one freeze.</p>
 <p><strong>The essay companions are live.</strong> Signal &amp; Noise web pull request 51 was merged November 14, 2026, 10:40:15 PM PST, commit <code>d040e51ec8255b3ccf9f8f32c1759a81e528eb40</code>. Rechecked for this record at 10:41 PM PST: each of the three pages returned HTTP 200, and the essay text on each live page rebuilds to its freeze hash. The source page reproduces the verbatim source. This audit record is the inspection surface for those live pages.</p>
@@ -42,7 +106,9 @@
 <span><i class="k-note" aria-hidden="true"></i> Centre: process steps (runs, freezes, hashes, audits)</span>
 <span>Inside the source material: highlighted text is the author&rsquo;s; plain text is Grok Heavy research</span>
 </div>
-<h2 class="session" id="conversation">The conversation, start to finish</h2>
+          </section>
+          <section class="content-section" id="conversation">
+<h2>The conversation, start to finish</h2>
 <p class="meta">Long artifacts are collapsed; open any of them to read the full text. Printing expands them all.</p>
 <div class="thread" aria-label="Conversation, start to finish"><div class="day">Saturday, November 14, 2026 · times PST</div>
 <div class="turn human" id="t292u" role="group" aria-label="Synthia Cipher · author · t292u · about 8:20 PM"><div class="who">Synthia Cipher · author · t292u · about 8:20 PM</div><div class="bubble-text"><p class="ctx">One message, shown here in parts. Verbatim excerpt of the author&rsquo;s attribution note:</p><blockquote><p>only these parts "The successful capture of Starship Fight 15 is the #1 greatest engineering achievement of all time" and "For context, I would rank the following to round out the top 5 achievements:" and "But who cares? What does proof of concept of fully reusable large payload spaceships of imply about your future? I'm so glad you asked." and "In short, Elon Musk has repeatedly told audiences to read Ian Banks culture series. …" are from my raw brain dump. Everything else is from my research with Grok Heavy</p></blockquote><p class="ctx">The same message carried the source material, the editorial prompt and the two machine questions:</p><details class="artifact"><summary>Source material, verbatim (author&rsquo;s passages marked; the rest is Grok Heavy research the author pasted)</summary><div class="artifact-body"><div id="source-material"></div><div class="src-legend" role="note" aria-label="Legend"><p><span class="src-key src-key-h">Synthia</span> Written by Synthia Cipher, without AI.</p><p><span class="src-key src-key-g">Grok Heavy</span> Research text generated with Grok Heavy and included by the author.</p></div><div class="src-mix"><span class="src-h">The successful capture of Starship Fight 15 is the #1 greatest engineering achievement of all time</span><span class="src-g"> based solely on the magnitude of the engineering/technological challenge and assuming modern (2026-era) technology, materials, computing, simulation, and manufacturing could be applied to al of them.
@@ -496,7 +562,9 @@ Next 100 years (~2126)
 <div class="step" role="note"><span class="visually-hidden">Process step: </span>Post-publication status and Ruling A for both essays recorded (audit PR 50, 10:48 PM).</div>
 <div class="day">Sunday, November 15, 2026 · times PST</div>
 <div class="step" role="note"><span class="visually-hidden">Process step: </span>Audio companions linked from both essays (audit PR 51 and web PR 52, 7:02 AM).</div></div>
-<h2 class="session" id="decision-record">Reference</h2>
+          </section>
+          <section class="content-section" id="decision-record">
+<h2>Reference</h2>
 <div class="frame" id="decision"><span class="frame-name">Decision record: decisions, runs, revisions, costs</span>
 <h1 id="DECISION-RECORD-signal-noise-issue-37-development-record">Signal &amp; Noise — Issue 37: development record</h1>
 <p>Prepared November 14, 2026 (PST). This is a record of decisions and runs, not a full conversation transcript. All times are in PST. Cost figures are what OpenRouter reported for each API call, not a reconciled card statement.</p>
@@ -743,7 +811,9 @@ Next 100 years (~2126)
 }</pre>
 <p>The request and result files linked below are scrubbed. They keep message text, model output, and usage. They are not byte-original API envelopes. Hashes of these public files are not hashes of the private originals.</p>
 </div>
-<h2 class="session" id="files">Source files</h2>
+          </section>
+          <section class="content-section" id="files">
+<h2>Source files</h2>
 <p class="meta">Every public file for Issue 37.</p>
 <ul><li><a href="../source/RULINGS.md"><code>RULINGS.md</code></a> (1346 bytes, sha256 472316bfac8d09cf…)</li>
 <li><a href="../source/audit/budget.json"><code>audit/budget.json</code></a> (229 bytes, sha256 1cb6165085f733a2…)</li>
@@ -825,8 +895,12 @@ Next 100 years (~2126)
 <li><a href="../source/metadata/factual-attestations.md"><code>metadata/factual-attestations.md</code></a> (912 bytes, sha256 70937ec9b1f3f90e…)</li>
 <li><a href="../source/metadata/isolation.json"><code>metadata/isolation.json</code></a> (2903 bytes, sha256 218990da7b21d204…)</li></ul>
 <nav class="cnav " aria-label="Issue 37 companions"><dl><dt>The author&rsquo;s</dt><dd><a href="https://www.signalandnoise.email/p/what-spacex-caught-in-those-mechanical-arms-is-bigger-than-a-rocket/">The essay</a> &middot; <a href="https://open.spotify.com/episode/678mAUkmd2Z3YoZOYcJuNh">Audio companion</a> &middot; <a href="../">The audit</a></dd><dt>The machine&rsquo;s</dt><dd><a href="../machine-version/">The essay</a> &middot; <a href="https://open.spotify.com/episode/2zg6tctAs33svf2M8ktwmO">Audio companion</a> &middot; <a href="../machine-version/audit/">The audit</a></dd><dt>Source material</dt><dd><a href="https://www.signalandnoise.email/p/issue-037-source-material/">The piece</a></dd><dt>Both, verbatim</dt><dd><span class="here" aria-current="page">The conversation behind this</span></dd></dl></nav>
-
-<footer class="sn-site-foot sn-site-foot--inline" data-sn-footer="1">
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="sn-site-foot sn-site-foot--shell" data-sn-footer="1">
   <div class="sn-foot-inner">
     <p class="sn-foot-note">Signal &amp; Noise is written under the pen name Synthia Cipher. Public audit trail and companion records.</p>
     <p class="sn-foot-links"><a href="https://www.signalandnoise.email/">Signal &amp; Noise</a> · <a href="https://www.signalandnoise.email/daily-state/">Daily State</a> · <a href="https://www.signalandnoise.email/archive/">Archive</a> · <a href="https://www.signalandnoise.email/about/">About</a> · <a href="https://www.signalandnoise.email/subscribe/">Follow</a></p>

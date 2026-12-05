@@ -532,59 +532,93 @@ def author_page() -> str:
 """
 
 
-MACHINE_CSS = """
-body{font-family:Georgia,'Times New Roman',serif;line-height:1.65;color:#1A1917;background:#F8F7F4;margin:0;padding:3rem 1.25rem 5rem}
-.wrap{max-width:44rem;margin:0 auto}
-h1{font-size:1.85rem;line-height:1.15;margin:.4rem 0 .6rem}
-h2{font-size:1.35rem;line-height:1.25;margin:2rem 0 .4rem}
-.kicker{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6B64}
-.dek{font-size:1.05rem}
-.note{font-family:system-ui,sans-serif;font-size:.86rem;color:#3B3934;border:1px solid #E2DFD8;border-left:4px solid #8A6A1F;padding:.9rem 1.1rem;border-radius:3px;background:#F1EFEA;margin:1.4rem 0}
-.note.coral{border-left-color:#A32B2B}
-.note.mint{border-left-color:#1F6F5C}
-.cnav{font-family:system-ui,sans-serif;font-size:.82rem;color:#6E6B64;margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid #E2DFD8}
-.cnav.top{margin:1.2rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid #E2DFD8}
-.cnav dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}
-.cnav dt{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}
-.cnav dd{margin:0}
-.cnav a{color:#1A1917}
-.cnav .here{font-weight:600}
-@media(max-width:640px){.cnav dl{grid-template-columns:1fr;gap:.1rem}.cnav dt{margin-top:.7rem}.cnav dt:first-of-type{margin-top:0}}
-p{margin:1rem 0}
-a{color:#1A1917}
-code{font-family:ui-monospace,monospace;font-size:.86em}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
-th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #E2DFD8;vertical-align:top}
-"""
+PROVENANCE_CSS = """    .issue-record-content .provenance{margin:0 0 1.5rem;padding:1.15rem 1.35rem;border:1px solid rgba(111,181,190,.35);border-left:4px solid var(--sky-strong);border-radius:0 var(--radius-sm) var(--radius-sm) 0;background:var(--paper-blue);color:var(--ink);font-size:.94rem;line-height:1.55}
+    .issue-record-content .provenance p{margin:.45rem 0;max-width:var(--measure)}
+    .issue-record-content .provenance-label{font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--navy-2);margin:0 0 .35rem}
+    .issue-record-content .provenance-question{font-family:var(--font-serif);font-size:1.14rem;line-height:1.48;color:var(--ink)}
+    .issue-record-content .callout p+p,.issue-record-content .callout ul{margin-top:.65rem}"""
 
-PROVENANCE_CSS = """
-.provenance{font-family:system-ui,sans-serif;font-size:.92rem;line-height:1.45;color:#1A1917;border:1px solid #C5D4DE;border-left:4px solid #1F4E79;background:#F4F8FB;padding:.85rem 1rem;margin:.2rem 0 1.1rem;border-radius:3px}
-.provenance p{margin:.4rem 0}
-.provenance-label{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#1F4E79;margin:0}
-.provenance-question{font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.45}
-"""
+DEVELOPMENT_INLINE_CSS = """    .issue-record .page-title{font-size:clamp(2.2rem,4.5vw,3.4rem);max-width:26ch;line-height:1.06}
+    .issue-record-content h3,.issue-record-content h4{margin-top:1.6rem}
+    .issue-record-content hr{border:0;border-top:1px solid var(--line);margin:1.6rem 0}
+    .issue-record-content table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+    .issue-record-content th,.issue-record-content td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+    .table-scroll{overflow-x:auto}
+    .issue-record-content code{font-family:ui-monospace,monospace;font-size:.86em}
+    .issue-record-content .frame{border:1px solid var(--line);border-radius:var(--radius-md);padding:1.1rem 1.25rem;margin:1.25rem 0 1.6rem;background:var(--paper-bright)}
+    .issue-record-content .frame p{margin:.55rem 0;max-width:var(--measure)}
+    .issue-record-content .frame .frame-name{display:block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+    .issue-record-content .meta{color:var(--muted);font-size:.88rem;margin:.25rem 0 1.25rem}
+    .issue-record-content pre.seed{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.84rem;line-height:1.5;background:rgba(16,40,58,.035);padding:.85rem 1rem;border-radius:var(--radius-sm);overflow-x:auto;margin:.5rem 0 1rem}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .issue-record-content .chat-legend{background:var(--paper-bright);border-color:var(--line);color:var(--ink-soft);border-radius:var(--radius-md);margin:1rem 0 1.6rem}
+    .issue-record-content .thread{margin:1.35rem 0}
+    .issue-record-content .thread .turn p{max-width:none}
+    .issue-record-content .thread .step{background:var(--paper-bright);border-color:var(--line-strong);color:var(--ink-soft)}
+    .issue-record-content .thread .step b{color:var(--ink)}
+    .issue-record-content .thread .day{color:var(--muted)}
+    .issue-record-content .thread details.artifact{margin:.55rem 0 0;border-radius:var(--radius-sm);background:var(--paper-bright);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .issue-record-content .thread details.artifact+details.artifact{margin-top:.5rem}
+    .issue-record-content .thread .turn.human details.artifact{border-color:rgba(255,255,255,.35)}
+    .issue-record-content .thread details.artifact>summary{font-family:var(--font-sans);font-size:.86rem;font-weight:650;line-height:1.35;padding:.5rem .75rem;color:var(--ink)}
+    .issue-record-content .thread details.artifact>summary::after{width:22px;height:22px;font-size:.88rem}
+    .issue-record-content .thread details.artifact[open]>summary{border-bottom:1px solid var(--line)}
+    .issue-record-content .thread details.artifact .artifact-body{padding:.7rem .95rem .85rem;font-size:.92rem;line-height:1.6;color:var(--ink)}
+    .issue-record-content .thread details.artifact .artifact-body a{color:var(--navy-2)}
+    .issue-record-content .thread details.artifact .artifact-body h1{font-family:var(--font-serif);font-size:1.45rem;line-height:1.18;margin:.4rem 0 .7rem}
+    .issue-record-content .thread details.artifact .artifact-body h2{font-family:var(--font-serif);font-size:1.2rem;line-height:1.22;margin:1.2rem 0 .5rem}
+    .issue-record-content .thread details.artifact .artifact-body h3{font-family:var(--font-serif);font-size:1.05rem;line-height:1.25;margin:1rem 0 .4rem}
+    .issue-record-content .thread details.artifact .artifact-body h4{font-size:.96rem;margin:.9rem 0 .35rem}"""
 
 
 def machine_essay_page() -> str:
     body = essay_body_html("essays/machine-essay-FROZEN-v1.0.md", "machine-version", True, True)
     return f"""<!doctype html>
-<html lang="en"><head><link rel="icon" href="../../../favicon.ico"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{html.escape(MACHINE_TITLE)}: the machine essay for Signal &amp; Noise Issue 40, inspection copy of machine-essay-FROZEN-v1.0.">
-<title>The Machine's Version - {html.escape(MACHINE_TITLE)}</title>
-<style>{MACHINE_CSS}{PROVENANCE_CSS}</style><link rel="stylesheet" href="../../../assets/sn-header.css">
-</head><body><div class="wrap">
-{site_header("../../../", "inline")}
-<p class="kicker">The World Behind the Words &middot; Issue 40 &middot; The machine&rsquo;s version &middot; a machine essay</p>
-<h1>{html.escape(MACHINE_TITLE)}</h1>
-<p class="dek"><em>{html.escape(MACHINE_DEK)}</em></p>
-{provenance_aside("../")}
-{nav_top("machine-essay")}
-<div class="note"><p><strong>About this piece.</strong> This is the machine-only essay for Issue 40, selected verbatim by an isolated AI editor subagent with zero access to the author&rsquo;s notes. Findings live on <a href="audit/">its audit</a>. Newsletter page: <a href="{MACHINE_WEB}">{html.escape(MACHINE_TITLE)}</a>. Freeze sha256 <code>{MACHINE_HASH}</code>.</p></div>
-{body}
-<div class="note mint"><p><strong>Cross-Pick.</strong> After the isolated AI editor locked Claude Fable 5.2 (<em>The Only Witness</em>), the human author read all four machine runs and named <strong>#1 Gemini 4 Neon</strong> (<em>The Trap of Frictionless Repair</em>, <a href="../development/#machine-neon">read it here</a>) as their pick.</p></div>
-{nav_bottom("machine-essay")}
-</div></body></html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{html.escape(MACHINE_TITLE)}: the machine essay for Signal &amp; Noise Issue 40, inspection copy of machine-essay-FROZEN-v1.0.">
+  <title>The Machine's Version - {html.escape(MACHINE_TITLE)}</title>
+  <link rel="stylesheet" href="../../../assets/styles.css?v={CSS_V}">
+  <link rel="stylesheet" href="../../../assets/sn-header.css">
+  <script src="../../../assets/site.js?v={JS_V}" defer></script>
+  <style>
+{AUDIT_RECORD_INLINE_CSS}
+{PROVENANCE_CSS}
+  </style>
+</head>
+<body class="issue-record">
+  {site_header("../../../")}
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 40 &middot; December 5, 2026 &middot; The machine&rsquo;s version</p></div>
+          <h1 class="page-title">{html.escape(MACHINE_TITLE)}</h1>
+          <p class="lede"><em>{html.escape(MACHINE_DEK)}</em></p>
+          {nav_top("machine-essay")}
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="essay">
+            {provenance_aside("../")}
+            <div class="callout"><p><strong>About this piece.</strong> This is the machine-only essay for Issue 40, selected verbatim by an isolated AI editor subagent with zero access to the author&rsquo;s notes. Findings live on <a href="audit/">its audit</a>. Newsletter page: <a href="{MACHINE_WEB}">{html.escape(MACHINE_TITLE)}</a>. Freeze sha256 <code>{MACHINE_HASH}</code>.</p></div>
+            {body}
+            <div class="callout mint"><p><strong>Cross-Pick.</strong> After the isolated AI editor locked Claude Fable 5.2 (<em>The Only Witness</em>), the human author read all four machine runs and named <strong>#1 Gemini 4 Neon</strong> (<em>The Trap of Frictionless Repair</em>, <a href="../development/#machine-neon">read it here</a>) as their pick.</p></div>
+          </section>
+          {nav_bottom("machine-essay")}
+        </article>
+      </div>
+    </section>
+  </main>
+  {site_footer("../../../")}
+</body>
+</html>
 """
 
 
@@ -832,48 +866,76 @@ def development_page() -> str:
   <link rel="icon" href="../../../favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Extended Development Record for Signal &amp; Noise Issue 40, {html.escape(AUTHOR_TITLE)}: verbatim author turns, all eight isolated model drafts, revision tie-breaker, cross-picks, and Stage C audit.">
   <title>Extended Development Record - {html.escape(AUTHOR_TITLE)}</title>
-  <link rel="stylesheet" href="../conversation/conversation.css">
-  <link rel="stylesheet" href="../../edr-chat.css">
+  <link rel="stylesheet" href="../../../assets/styles.css?v={CSS_V}">
   <link rel="stylesheet" href="../../../assets/sn-header.css">
+  <link rel="stylesheet" href="../../edr-chat.css">
   <script src="../../edr-chat.js" defer></script>
-  <style>body{{max-width:900px}}.frame{{border:1px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;margin:1.2rem 0 1.6rem;background:#fcfcfc}}.frame p{{margin:.45rem 0}}.frame .frame-name{{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}}.session{{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:2.1rem;color:#333}}.cnav{{font-size:.84rem;color:var(--muted);margin:2.6rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}}.cnav.top{{margin:1.4rem 0 1.6rem;padding:0 0 1rem;border-top:0;border-bottom:1px solid var(--line)}}.cnav dl{{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0;align-items:baseline}}.cnav dt{{font-size:.68rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600;opacity:.85;white-space:nowrap}}.cnav dd{{margin:0}}.cnav .here{{font-weight:600;color:var(--ink)}}@media(max-width:640px){{.cnav dl{{grid-template-columns:1fr;gap:.1rem}}.cnav dt{{margin-top:.7rem}}.cnav dt:first-of-type{{margin-top:0}}}}.table-scroll{{overflow-x:auto}}table{{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}}th,td{{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}}hr{{border:0;border-top:1px solid var(--line);margin:1.4rem 0}}pre.seed{{white-space:pre-wrap;font-family:inherit;margin:.4rem 0}}.visually-hidden{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}@media(max-width:720px){{body{{padding-left:1rem;padding-right:1rem}}}}{SRC_CSS}</style>
+  <script src="../../../assets/site.js?v={JS_V}" defer></script>
+  <style>
+{DEVELOPMENT_INLINE_CSS}
+    {SRC_CSS}
+  </style>
 </head>
-<body>
-{site_header("../../../", "inline")}
-<p class="kicker">The World Behind the Words &middot; Issue 40 &middot; Extended Development Record</p>
-<h1>Extended Development Record — {html.escape(AUTHOR_TITLE)}</h1>
-<p class="lede">Issue 40, December 5, 2026. The conversation behind both essays, start to finish: verbatim author turns, all eight isolated model drafts, the Neon/Muse revision tie-breaker, cross-picks, and the independent GPT-6.2 Sol (low) audit.</p>
-{nav_top("development")}
-<div class="frame"><span class="frame-name">Read first — what this record is</span>
-<p>Issue 40 is the first issue produced under the Signal &amp; Noise v2 Playbook. The human/AI essay is Muse Wonder (rev1) with author edits (em dashes removed, first-person kicker, Option A timeline fix). The machine essay (<em>The Only Witness</em>) is Claude Fable 5.2 verbatim, chosen by an isolated Gemini subagent that never saw the author&rsquo;s brain dump or drafts. Official Stage C critic: GPT-6.2 Sol (<code>low</code>).</p>
-{audio_note_html()}
-<p>{html.escape(STATUS)}</p>
-</div>
-<div class="chat-legend" aria-label="Legend">
-<span><i class="k-human" aria-hidden="true"></i> Right, blue: <b>the author</b> (quoted verbatim)</span>
-<span><i class="k-ai" aria-hidden="true"></i> Left, grey: <b>AI</b> (labeled by model or editorial partner)</span>
-<span><i class="k-note" aria-hidden="true"></i> Centre: process steps (runs, freezes, hashes, audits)</span>
-</div>
-<h2 class="session" id="conversation">The conversation, start to finish</h2>
-<p class="meta">Long artifacts are collapsed; open any of them to read the full text.</p>
-{thread}
-<h2 class="session" id="decision-record">Reference</h2>
-<div class="frame" id="decision"><span class="frame-name">Decision record: decisions, runs, revisions, costs</span>
-{decision}
-</div>
-<div class="frame" id="credits"><span class="frame-name">Credits, cost, isolation</span>
-<p>Actual OpenRouter API-reported total <strong>${COST_TOTAL}</strong>.</p>
-{credits}
-<h3>costs.json</h3>
-<pre class="seed">{costs}</pre>
-<h3>isolation.json</h3>
-<pre class="seed">{isolation}</pre>
-</div>
-<h2 class="session" id="files">Source files</h2>
-<p class="meta">Every public file for Issue 40.</p>
-{index}
-{nav_bottom("development")}
+<body class="issue-record">
+  {site_header("../../../")}
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <div class="issue-eyebrow"><p class="eyebrow">Issue 40 &middot; December 5, 2026 &middot; Extended Development Record</p></div>
+          <h1 class="page-title">Extended Development Record &mdash; {html.escape(AUTHOR_TITLE)}</h1>
+          <p class="lede">Issue 40, December 5, 2026. The conversation behind both essays, start to finish: verbatim author turns, all eight isolated model drafts, the Neon/Muse revision tie-breaker, cross-picks, and the independent GPT-6.2 Sol (low) audit.</p>
+          {nav_top("development")}
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="shell reading-layout">
+        <article class="reading-content issue-record-content">
+          <section class="content-section" id="overview">
+            <div class="frame"><span class="frame-name">Read first &mdash; what this record is</span>
+              <p>Issue 40 is the first issue produced under the Signal &amp; Noise v2 Playbook. The human/AI essay is Muse Wonder (rev1) with author edits (em dashes removed, first-person kicker, Option A timeline fix). The machine essay (<em>The Only Witness</em>) is Claude Fable 5.2 verbatim, chosen by an isolated Gemini subagent that never saw the author&rsquo;s brain dump or drafts. Official Stage C critic: GPT-6.2 Sol (<code>low</code>).</p>
+              {audio_note_html()}
+              <p>{html.escape(STATUS)}</p>
+            </div>
+            <div class="chat-legend" aria-label="Legend">
+              <span><i class="k-human" aria-hidden="true"></i> Right, blue: <b>the author</b> (quoted verbatim)</span>
+              <span><i class="k-ai" aria-hidden="true"></i> Left, grey: <b>AI</b> (labeled by model or editorial partner)</span>
+              <span><i class="k-note" aria-hidden="true"></i> Centre: process steps (runs, freezes, hashes, audits)</span>
+            </div>
+          </section>
+          <section class="content-section" id="conversation">
+            <h2>The conversation, start to finish</h2>
+            <p class="meta">Long artifacts are collapsed; open any of them to read the full text.</p>
+            {thread}
+          </section>
+          <section class="content-section" id="decision-record">
+            <h2>Reference</h2>
+            <div class="frame" id="decision"><span class="frame-name">Decision record: decisions, runs, revisions, costs</span>
+              {decision}
+            </div>
+            <div class="frame" id="credits"><span class="frame-name">Credits, cost, isolation</span>
+              <p>Actual OpenRouter API-reported total <strong>${COST_TOTAL}</strong>.</p>
+              {credits}
+              <h3>costs.json</h3>
+              <pre class="seed">{costs}</pre>
+              <h3>isolation.json</h3>
+              <pre class="seed">{isolation}</pre>
+            </div>
+          </section>
+          <section class="content-section" id="files">
+            <h2>Source files</h2>
+            <p class="meta">Every public file for Issue 40.</p>
+            {index}
+          </section>
+          {nav_bottom("development")}
+        </article>
+      </div>
+    </section>
+  </main>
+  {site_footer("../../../")}
 </body>
 </html>
 """
@@ -989,8 +1051,9 @@ def check_pages() -> None:
             raise SystemExit(f"missing development section {anchor}")
     if "Cross-Picks" not in author or "Cross-Picks" not in maudit:
         raise SystemExit("cross-picks missing from audit pages")
-    if f'assets/styles.css?v={CSS_V}' not in maudit or '<body class="issue-record">' not in maudit:
-        raise SystemExit("machine audit page does not match author audit design system")
+    for pname, pblob in blobs.items():
+        if f'assets/styles.css?v={CSS_V}' not in pblob or '<body class="issue-record">' not in pblob or 'sn-site-foot--shell' not in pblob:
+            raise SystemExit(f"{pname} does not match the unified .issue-record design system")
     if str(COST_TOTAL) not in author or str(COST_TOTAL) not in dev:
         raise SystemExit("cost missing")
     if not index_lists_issue(index, 40) or not index_lists_issue(index, 39):
