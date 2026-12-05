@@ -1,0 +1,117 @@
+{
+  "issue": 40,
+  "currency": "USD",
+  "basis": "OpenRouter API-reported usage cost per call; not a reconciled card statement. Excludes TTS and interactive editorial turns.",
+  "runs": [
+    {
+      "stage": "author-assist",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "0.88192",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "author-assist",
+      "model": "GPT-6.2 Astra",
+      "slug": "openai/gpt-6.2-astra",
+      "actual_api_reported_usd": "1.01276",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "author-assist",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.120168",
+      "finish_reason": "stop",
+      "reasoning": "xhigh"
+    },
+    {
+      "stage": "author-assist",
+      "model": "Muse Wonder",
+      "slug": "meta/muse-wonder",
+      "actual_api_reported_usd": "0.1474",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "machine-only",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "1.292584",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "machine-only",
+      "model": "GPT-6.2 Astra",
+      "slug": "openai/gpt-6.2-astra",
+      "actual_api_reported_usd": "1.00304",
+      "finish_reason": "stop",
+      "reasoning": "max",
+      "note": "Attempt 1 hit a $0.00 mid-stream 400 error; attempt 2 succeeded cleanly."
+    },
+    {
+      "stage": "machine-only",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.385941",
+      "finish_reason": "stop",
+      "reasoning": "xhigh"
+    },
+    {
+      "stage": "machine-only",
+      "model": "Muse Wonder",
+      "slug": "meta/muse-wonder",
+      "actual_api_reported_usd": "0.153256",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "author-assist-rev1",
+      "model": "Gemini 4 Neon (rev1)",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.331032",
+      "finish_reason": "stop",
+      "reasoning": "xhigh"
+    },
+    {
+      "stage": "author-assist-rev1",
+      "model": "Muse Wonder (rev1)",
+      "slug": "meta/muse-wonder",
+      "actual_api_reported_usd": "0.146868",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "stage-c-official-author",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "actual_api_reported_usd": "0.009906",
+      "finish_reason": "stop",
+      "reasoning": "low",
+      "official": false,
+      "note": "Pre-Option-A freeze (had 'Three weeks later'). Superseded by v2."
+    },
+    {
+      "stage": "stage-c-official-machine",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "actual_api_reported_usd": "0.0101985",
+      "finish_reason": "stop",
+      "reasoning": "low",
+      "official": true
+    },
+    {
+      "stage": "stage-c-official-author-v2",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "actual_api_reported_usd": "0.009586",
+      "finish_reason": "stop",
+      "reasoning": "low",
+      "official": true
+    }
+  ],
+  "actual_api_reported_total": "5.5046595"
+}

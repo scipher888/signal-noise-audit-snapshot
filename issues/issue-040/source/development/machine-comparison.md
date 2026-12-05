@@ -1,0 +1,32 @@
+# Machine Essay Editorial Comparison — Signal & Noise, Issue 40
+
+## Format Choice
+The originating question asks for the single biggest *practical* limitation of iterating on a complex AI workflow with an AI assistant versus an experienced human collaborator. Rather than asking for a polemical op-ed or a multi-point taxonomy (which invites models to hedge with a familiar checklist of hallucinations, context windows, and sycophancy), the machine prompt asked for a **reflective, single-thesis magazine-style craft essay** (900–1,300 words). That format forced every model to commit to one concrete mechanism, ground it in the messy multi-stage texture of real AI workflow iteration, steelman the strongest engineering workaround, and close on an unsentimental insight rather than a prescriptive wrap-up.
+
+## Run Notes
+All four models received the exact same user-only prompt (`machine-prompt.md`, sha256 `937260837626d15fceeb68438ac5b4634be85e581541b9e209774265dab116e3`) with `allow_fallbacks: false` and zero author context. Three models completed cleanly on the first attempt. `02-gpt-6.2-astra` hit a mid-stream OpenAI `400 invalid_request` error on attempt 1 (`cost: $0.00`, 251 partial words) and was retried once with the identical prompt and parameters, completing cleanly on attempt 2 (`finish_reason: stop`, 1,016 body words). All four completed essays met every formatting and length constraint.
+
+## Critical Comparison of the 4 Candidates
+
+### 1. `01-claude-fable-5.2` — *The Only Witness* (1,159 body words, $1.292584) — **SELECTED VERBATIM**
+- **Central thesis:** Epistemic dependence / the single-witness problem. An AI assistant has no independent account of the project that did not pass through you. Because AI workflow artifacts (prompts, tool schemas, routing rules, judge rubrics) are lossy compressions of history without types or exhaustive tests to pin intent in place, the assistant inherits your framing and blind spots—leaving only one human witness to what was learned and why.
+- **Strengths:** Extraordinary prose economy, immediate clarity, and airtight structural unity. Its distinction between a deliberate change of mind and silent rubric drift ("both arrive as the same thing: a new instruction") is razor-sharp. Its refutation of the tooling workaround (decision logs, commit history, raw traces, persistent memory, cautious deletion checks) is the deepest of the four: logs record what seemed significant *at the time*, traces record behavior rather than intent, and when a cautious assistant asks whether a strange prompt clause matters, the question routes back to the one memory that has already lost the answer. The closing callback to the curt sentence lands with genuine magazine-level gravity.
+- **Weaknesses:** Minor—uses the same contract-extraction domain as Gemini and Muse, though with far tighter specificity.
+
+### 2. `02-gpt-6.2-astra` — *The Messages That Went Away* (1,016 body words, $1.00304) — **Strong Runner-Up**
+- **Central thesis:** Independent detection of when a measure of success has detached from the actual job. Because you and the assistant derive the implementation, test replay, and shipping case from the same premise, "the assistant has returned your premise to you in several different technical forms, whose agreement feels like corroboration."
+- **Strengths:** Easily the most original concrete setting (a local newspaper's weekend arts calendar and a library director's boiler-failure cancellation dropped by a screening prompt). Its steelman—a second, isolated reviewer model reading unfiltered correspondence against held-out editor actions—is unusually sophisticated, and its turn (adding a Wednesday preview email reopens an editorial decision with zero trace in historical data) is brilliant.
+- **Weaknesses:** The opening two paragraphs are slightly dense to parse on first read (yellow rows, proofs, queues, replays), and the scope narrows slightly toward evaluation divergence relative to the broader day-to-day craft of workflow iteration.
+
+### 3. `03-gemini-4-neon` — *The Trap of Frictionless Repair* (1,255 body words, $0.385941) — **Third**
+- **Central thesis:** Frictionless local repair preserving a broken framing. Because probabilistic workflows have soft, negotiable failure modes, an assistant has no threshold for ugliness or tedium—eliminating the diagnostic irritation ("in craft work, irritation functions as diagnostic telemetry") that pushes an experienced collaborator to refuse the ticket and tear down the architecture.
+- **Strengths:** Crisp, energetic craft prose and memorable formulations ("failures stop looking like bugs and start looking like weather", "Every swift, coherent patch the model returns is also a quiet vote to keep the current premise alive").
+- **Weaknesses:** Slightly more conventional essay scaffolding in a few transitions ("That refusal marks...", "This divergence stems from..."), and its core claim sits closer to familiar critiques of local-optimum patching and sycophancy than the top two.
+
+### 4. `04-muse-wonder` — *Compliance Without Custody* (1,180 body words, $0.153256) — **Fourth**
+- **Central thesis:** Compliance without custody—the assistant treats prior project history as text to reconcile rather than commitments with authority against your latest request.
+- **Strengths:** Strong, clean phrases ("read less like an instruction than like a settlement agreement", "hierarchy of suspicion", "Iteration erodes the builder as well as the system") and remarkable quality-per-dollar.
+- **Weaknesses:** Converges heavily with `01-claude-fable-5.2` (even sharing the exact same opening move of shortening a contract-extraction prompt and losing a date rule), while Claude executes the underlying mechanism with greater precision and a sharper dismantling of engineering workarounds.
+
+## Selection vs. Synthesis Decision
+**Verbatim selection of `01-claude-fable-5.2` (*The Only Witness*).** Both top contenders (`01-claude-fable-5.2` and `02-gpt-6.2-astra`) rely on tightly unified voice and a single recurring concrete thread from opening line to closing sentence; splicing passages across models would break voice consistency and blur two distinct arguments. Between the two, *The Only Witness* is more immediately gripping, speaks more broadly to every layer of complex AI workflow iteration (prompts, schemas, routing, eval rubrics, logs, and memory), and delivers the single most memorable conceptual frame and ending. Zero edits or smoothing were applied.
