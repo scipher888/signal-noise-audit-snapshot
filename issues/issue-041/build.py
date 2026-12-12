@@ -324,7 +324,7 @@ def cnav(page: str) -> str:
     if AUTHOR_AUDIO:
         author_items.append(f'<a href="{AUTHOR_AUDIO}">Audio companion</a>')
     author_items.append(item("author-audit", rel["author-audit"], "The audit"))
-    machine_items = [item("machine-essay", rel["machine-essay"], "The essay")]
+    machine_items = [item("machine-web", MACHINE_WEB, "The essay")]
     if MACHINE_AUDIO:
         machine_items.append(f'<a href="{MACHINE_AUDIO}">Audio companion</a>')
     machine_items.append(item("machine-audit", rel["machine-audit"], "The audit"))
