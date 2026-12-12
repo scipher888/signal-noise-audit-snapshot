@@ -1,0 +1,126 @@
+{
+  "issue": 41,
+  "currency": "USD",
+  "basis": "OpenRouter API-reported usage cost per call (including length-exhausted max-reasoning attempts); not a reconciled card statement. Excludes xAI TTS (~$0.0609 estimated for both eve 1.0x narrations) and interactive editorial turns.",
+  "runs": [
+    {
+      "stage": "author-assist",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "1.293584",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "author-assist-attempt1-length-exhausted",
+      "model": "GPT-6.3 Astra",
+      "slug": "openai/gpt-6.3-astra",
+      "actual_api_reported_usd": "1.285176",
+      "finish_reason": "length",
+      "reasoning": "max",
+      "note": "Attempt 1 exhausted all 32,000 completion tokens in max reasoning with 0 output chars; retried cleanly at reasoning=high with 48,000 max_tokens."
+    },
+    {
+      "stage": "author-assist",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.180399",
+      "finish_reason": "stop",
+      "reasoning": "xhigh"
+    },
+    {
+      "stage": "author-assist",
+      "model": "Muse Wonder",
+      "slug": "meta/muse-wonder",
+      "actual_api_reported_usd": "0.1629268",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "author-assist",
+      "model": "GPT-6.3 Astra",
+      "slug": "openai/gpt-6.3-astra",
+      "actual_api_reported_usd": "0.179536",
+      "finish_reason": "stop",
+      "reasoning": "high"
+    },
+    {
+      "stage": "machine-only-attempt-length-exhausted",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "1.925792",
+      "finish_reason": "length",
+      "reasoning": "max",
+      "note": "Attempt 1 exhausted all 48,000 completion tokens in max reasoning with 0 output chars; model succeeded cleanly on reasoning=high retry."
+    },
+    {
+      "stage": "machine-only-attempt-length-exhausted",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "1.925792",
+      "finish_reason": "length",
+      "reasoning": "max",
+      "note": "Attempt 2 exhausted all 48,000 completion tokens in max reasoning with 0 output chars; model succeeded cleanly on reasoning=high retry."
+    },
+    {
+      "stage": "machine-only-attempt-length-exhausted",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "1.925792",
+      "finish_reason": "length",
+      "reasoning": "max",
+      "note": "Attempt 3 exhausted all 48,000 completion tokens in max reasoning with 0 output chars; model succeeded cleanly on reasoning=high retry."
+    },
+    {
+      "stage": "machine-only",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "0.359512",
+      "finish_reason": "stop",
+      "reasoning": "high"
+    },
+    {
+      "stage": "machine-only",
+      "model": "GPT-6.3 Astra",
+      "slug": "openai/gpt-6.3-astra",
+      "actual_api_reported_usd": "1.023928",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "machine-only",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.34998",
+      "finish_reason": "stop",
+      "reasoning": "xhigh"
+    },
+    {
+      "stage": "machine-only",
+      "model": "Muse Wonder",
+      "slug": "meta/muse-wonder",
+      "actual_api_reported_usd": "0.242484",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "stage-c-official-author",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "actual_api_reported_usd": "0.016451",
+      "finish_reason": "stop",
+      "reasoning": "low",
+      "official": true
+    },
+    {
+      "stage": "stage-c-official-machine",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "actual_api_reported_usd": "0.0118535",
+      "finish_reason": "stop",
+      "reasoning": "low",
+      "official": true
+    }
+  ],
+  "actual_api_reported_total": "10.8832063"
+}

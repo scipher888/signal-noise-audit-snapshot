@@ -1,0 +1,131 @@
+{
+  "issue": 41,
+  "author": {
+    "issue": 41,
+    "stage": "author",
+    "prompt_sha256": "a551f585c5f791f137afbddc190d29e7e1aa599df054e0f99cc4403f2043bc2e",
+    "messages_per_request": 1,
+    "system_prompt": null,
+    "tools": null,
+    "web_search": null,
+    "provider_fallbacks": false,
+    "included": [
+      "user editorial prompt verbatim, with the user brain dump verbatim in place of the placeholder"
+    ],
+    "excluded": [
+      "machine-only question",
+      "other model outputs"
+    ],
+    "runs": [
+      {
+        "label": "claude-fable-5.2",
+        "model": "anthropic/claude-fable-5.2",
+        "reasoning_effort": "max",
+        "max_tokens": 48000
+      },
+      {
+        "label": "gpt-6.3-astra",
+        "model": "openai/gpt-6.3-astra",
+        "reasoning_effort": "max",
+        "max_tokens": 32000
+      },
+      {
+        "label": "gemini-4-neon",
+        "model": "google/gemini-4-neon",
+        "reasoning_effort": "xhigh",
+        "max_tokens": 32000
+      },
+      {
+        "label": "muse-wonder",
+        "model": "meta/muse-wonder",
+        "reasoning_effort": "max",
+        "max_tokens": 32000
+      }
+    ],
+    "created_at_PT": "2026-12-11T22:59:37.167919-08:00",
+    "notes": "openai/gpt-6.3-astra attempt 1 (reasoning=max, max_tokens=32000) exhausted all 32,000 completion tokens on reasoning with 0 output tokens (cost logged); retried identically with reasoning=high, max_tokens=48000."
+  },
+  "machine": {
+    "generated_at_utc": "2026-12-12T07:23:49.264990+00:00",
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "isolation_policy": {
+      "messages_per_request": 1,
+      "system_prompt": null,
+      "tools": [],
+      "web_search": false,
+      "provider_allow_fallbacks": false,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "human_input_beyond_question": false,
+      "read_outside_machine_dir": false
+    },
+    "question_file": "machine-question-VERBATIM.md",
+    "question_sha256": "bad4f1b5691fcfdecefd2ff4506a79baec5162e8067f65fcf51da5338bf45f8a",
+    "prompt_file": "machine-prompt.md",
+    "prompt_sha256": "82c1fd4ed4a56f866f6bc9c2d5c26ebf87819b641d3d0dbd23fae53f474473c9",
+    "models": [
+      {
+        "model": "anthropic/claude-fable-5.2",
+        "display_name": "Claude Fable 5.2",
+        "slug": "claude-fable-5.2",
+        "reasoning": {
+          "effort": "high"
+        },
+        "max_tokens": 48000,
+        "finish_reason": "stop",
+        "failed_attempt_count": 3,
+        "output_file": "alternatives/01-claude-fable-5.2.md",
+        "meta_file": "alternatives/01-claude-fable-5.2.meta.json",
+        "output_sha256": "bc7e9cde5b472589184b3c81c2bd66cc0701d5171beec29aba2aec5638ef5053"
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "display_name": "GPT-6.3 Astra",
+        "slug": "gpt-6.3-astra",
+        "reasoning": {
+          "effort": "max"
+        },
+        "max_tokens": 32000,
+        "finish_reason": "stop",
+        "failed_attempt_count": 0,
+        "output_file": "alternatives/02-gpt-6.3-astra.md",
+        "meta_file": "alternatives/02-gpt-6.3-astra.meta.json",
+        "output_sha256": "6498eb533269cbb23de5971a29c4dff6f46dfe756d8363b6ccc76d1fd5dfdeaf"
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "display_name": "Gemini 4 Neon",
+        "slug": "gemini-4-neon",
+        "reasoning": {
+          "effort": "xhigh"
+        },
+        "max_tokens": 32000,
+        "finish_reason": "stop",
+        "failed_attempt_count": 0,
+        "output_file": "alternatives/03-gemini-4-neon.md",
+        "meta_file": "alternatives/03-gemini-4-neon.meta.json",
+        "output_sha256": "e87b09790c313291f158c61cd16a3b7fe7f2d8b6ad3819399ec1069869e0f8f6"
+      },
+      {
+        "model": "meta/muse-wonder",
+        "display_name": "Muse Wonder",
+        "slug": "muse-wonder",
+        "reasoning": {
+          "effort": "max"
+        },
+        "max_tokens": 32000,
+        "finish_reason": "stop",
+        "failed_attempt_count": 0,
+        "output_file": "alternatives/04-muse-wonder.md",
+        "meta_file": "alternatives/04-muse-wonder.meta.json",
+        "output_sha256": "2b89ece13a7c96c7ab56bb6a4f632a767209c91f907e4416592287cf294b21bd"
+      }
+    ]
+  },
+  "machine_editor_isolation": {
+    "method": "Dedicated isolated subagent with zero access to author raw notes, editorial prompt, or author-assist drafts",
+    "decision": "Selected 02-gpt-6.3-astra (An Education in Reverse) verbatim after reviewing all four isolated machine runs"
+  }
+}
