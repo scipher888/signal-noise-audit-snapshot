@@ -1,0 +1,99 @@
+{
+  "issue": 42,
+  "author_track": {
+    "prompt_sha256": "3050890ffc6c604470e9814fb04bf5dc3e0a6ee01a186218c4480ad703f58149",
+    "messages_per_request": 1,
+    "system_prompt": null,
+    "tools": null,
+    "web_search": null,
+    "provider_fallbacks": false,
+    "included": [
+      "user editorial prompt verbatim, with the user raw notes verbatim in place of the placeholder",
+      "brief AI-verified link reference for the three URLs cited in the author's raw notes (added so offline drafting models do not fabricate link contents)"
+    ],
+    "excluded": [
+      "machine-only question",
+      "pre-drafting question-brainstorm transcript",
+      "other model outputs"
+    ],
+    "runs": [
+      {
+        "label": "claude-fable-5.2",
+        "model": "anthropic/claude-fable-5.2",
+        "reasoning_effort": "high",
+        "max_tokens": 48000
+      },
+      {
+        "label": "gpt-6.3-astra",
+        "model": "openai/gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "max_tokens": 48000
+      },
+      {
+        "label": "gemini-4-neon",
+        "model": "google/gemini-4-neon",
+        "reasoning_effort": "xhigh",
+        "max_tokens": 32000
+      },
+      {
+        "label": "muse-wonder",
+        "model": "meta/muse-wonder",
+        "reasoning_effort": "max",
+        "max_tokens": 32000
+      }
+    ]
+  },
+  "machine_track": {
+    "originating_question_verbatim": "Setting aside healthcare, accessibility, and scams, what will AI's most consequential impact be on how people experience aging and the second half of life?",
+    "prompt_sha256": "7b865a11fdd904a1a71f471854f7ba6f658b1ec18628293c401beca514181fe4",
+    "messages_per_request": 1,
+    "system_prompt": null,
+    "tools": null,
+    "web_search": false,
+    "provider_fallbacks": false,
+    "included": [
+      "verbatim originating question",
+      "AI-editor-designed magazine essay prompt"
+    ],
+    "excluded": [
+      "author raw notes",
+      "pre-drafting question-brainstorm conversation",
+      "author-assist drafts and edits",
+      "other model outputs"
+    ],
+    "runs": [
+      {
+        "label": "01-claude-fable-5.2",
+        "model": "anthropic/claude-fable-5.2",
+        "reasoning_effort": "high",
+        "max_tokens": 48000
+      },
+      {
+        "label": "02-gpt-6.3-astra",
+        "model": "openai/gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "max_tokens": 48000
+      },
+      {
+        "label": "03-gemini-4-neon",
+        "model": "google/gemini-4-neon",
+        "reasoning_effort": "high",
+        "max_tokens": 48000,
+        "fallback_note": "Attempts 1-2 exhausted 32000 reasoning tokens at xhigh with 0 output; Attempt 3 succeeded at high/48000."
+      },
+      {
+        "label": "04-muse-wonder",
+        "model": "meta/muse-wonder",
+        "reasoning_effort": "max",
+        "max_tokens": 32000
+      }
+    ]
+  },
+  "stage_c_audit": {
+    "model": "openai/gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "provider_fallbacks": false,
+    "independent_from_editorial_partner": true,
+    "notes": "Each frozen essay was audited independently with current-date factual context (December 19, 2026) and binary Ethical Floor criteria."
+  }
+}
