@@ -1,0 +1,109 @@
+{
+  "issue": 42,
+  "currency": "USD",
+  "basis": "OpenRouter API-reported usage cost per call (including two length-exhausted Gemini 4 Neon xhigh attempts on the machine track); not a reconciled card statement. Excludes xAI TTS (~$0.0589 estimated for both eve 1.0x narrations) and interactive editorial turns.",
+  "runs": [
+    {
+      "stage": "author-assist",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "0.396016",
+      "finish_reason": "stop",
+      "reasoning": "high"
+    },
+    {
+      "stage": "author-assist",
+      "model": "GPT-6.3 Astra",
+      "slug": "openai/gpt-6.3-astra",
+      "actual_api_reported_usd": "0.195504",
+      "finish_reason": "stop",
+      "reasoning": "high"
+    },
+    {
+      "stage": "author-assist",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.176484",
+      "finish_reason": "stop",
+      "reasoning": "xhigh"
+    },
+    {
+      "stage": "author-assist",
+      "model": "Muse Wonder",
+      "slug": "meta/muse-wonder",
+      "actual_api_reported_usd": "0.10722",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "machine-only",
+      "model": "Claude Fable 5.2",
+      "slug": "anthropic/claude-fable-5.2",
+      "actual_api_reported_usd": "0.30332",
+      "finish_reason": "stop",
+      "reasoning": "high"
+    },
+    {
+      "stage": "machine-only",
+      "model": "GPT-6.3 Astra",
+      "slug": "openai/gpt-6.3-astra",
+      "actual_api_reported_usd": "0.129904",
+      "finish_reason": "stop",
+      "reasoning": "high"
+    },
+    {
+      "stage": "machine-only-attempt-length-exhausted",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.481131",
+      "finish_reason": "length",
+      "reasoning": "xhigh",
+      "note": "Attempt 1 exhausted all 32,000 completion tokens in xhigh reasoning with 0 output chars; Attempt 3 succeeded cleanly at reasoning=high with 48,000 max_tokens."
+    },
+    {
+      "stage": "machine-only-attempt-length-exhausted",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.481131",
+      "finish_reason": "length",
+      "reasoning": "xhigh",
+      "note": "Attempt 2 exhausted all 32,000 completion tokens in xhigh reasoning with 0 output chars; Attempt 3 succeeded cleanly at reasoning=high with 48,000 max_tokens."
+    },
+    {
+      "stage": "machine-only",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "actual_api_reported_usd": "0.327771",
+      "finish_reason": "stop",
+      "reasoning": "high",
+      "note": "Fallback to reasoning=high with 48,000 max_tokens after attempts 1 and 2 exhausted reasoning tokens at xhigh."
+    },
+    {
+      "stage": "machine-only",
+      "model": "Muse Wonder",
+      "slug": "meta/muse-wonder",
+      "actual_api_reported_usd": "0.157844",
+      "finish_reason": "stop",
+      "reasoning": "max"
+    },
+    {
+      "stage": "stage-c-official-author",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "actual_api_reported_usd": "0.012671",
+      "finish_reason": "stop",
+      "reasoning": "low",
+      "official": true
+    },
+    {
+      "stage": "stage-c-official-machine",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "actual_api_reported_usd": "0.0119235",
+      "finish_reason": "stop",
+      "reasoning": "low",
+      "official": true
+    }
+  ],
+  "actual_api_reported_total": "2.7809195"
+}
