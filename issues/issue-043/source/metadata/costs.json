@@ -1,0 +1,140 @@
+{
+  "issue": 43,
+  "date": "2026-12-29",
+  "currency": "USD",
+  "openrouter_calls": 10,
+  "author_stage_usd": "0.544970",
+  "machine_stage_usd": "0.655171",
+  "audit_stage_usd": "0.025247",
+  "actual_api_reported_total": "1.225388",
+  "audio_tts": [
+    {
+      "essay": "author",
+      "voice": "eve",
+      "speed": "1.0x",
+      "duration_mmss": "5:27",
+      "chars": 5726,
+      "estimated_xai_tts_usd": "0.024"
+    },
+    {
+      "essay": "machine",
+      "voice": "eve",
+      "speed": "1.0x",
+      "duration_mmss": "6:41",
+      "chars": 6753,
+      "estimated_xai_tts_usd": "0.0284"
+    }
+  ],
+  "runs": [
+    {
+      "stage": "author-assist",
+      "model": "Claude Opus 5.6",
+      "slug": "anthropic/claude-opus-5.6",
+      "reasoning": "high",
+      "finish_reason": "stop",
+      "prompt_tokens": 4020,
+      "completion_tokens": 5060,
+      "reasoning_tokens": 2390,
+      "actual_api_reported_usd": "0.11728"
+    },
+    {
+      "stage": "author-assist",
+      "model": "GPT-6.3 Astra",
+      "slug": "openai/gpt-6.3-astra",
+      "reasoning": "high",
+      "finish_reason": "stop",
+      "prompt_tokens": 2461,
+      "completion_tokens": 3454,
+      "reasoning_tokens": 953,
+      "actual_api_reported_usd": "0.162764"
+    },
+    {
+      "stage": "author-assist",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "reasoning": "high",
+      "finish_reason": "stop",
+      "prompt_tokens": 2544,
+      "completion_tokens": 6570,
+      "reasoning_tokens": 4273,
+      "actual_api_reported_usd": "0.106182"
+    },
+    {
+      "stage": "author-assist",
+      "model": "Muse Wonder",
+      "slug": "meta/muse-wonder",
+      "reasoning": "max",
+      "finish_reason": "stop",
+      "prompt_tokens": 2466,
+      "completion_tokens": 7444,
+      "reasoning_tokens": 5376,
+      "actual_api_reported_usd": "0.158744"
+    },
+    {
+      "stage": "machine-only",
+      "model": "Claude Opus 5.6",
+      "slug": "anthropic/claude-opus-5.6",
+      "reasoning": "high",
+      "finish_reason": "stop",
+      "prompt_tokens": 493,
+      "completion_tokens": 2368,
+      "reasoning_tokens": 453,
+      "actual_api_reported_usd": "0.049332"
+    },
+    {
+      "stage": "machine-only",
+      "model": "GPT-6.3 Astra",
+      "slug": "openai/gpt-6.3-astra",
+      "reasoning": "high",
+      "finish_reason": "stop",
+      "prompt_tokens": 306,
+      "completion_tokens": 2525,
+      "reasoning_tokens": 1398,
+      "actual_api_reported_usd": "0.103448"
+    },
+    {
+      "stage": "machine-only",
+      "model": "Gemini 4 Neon",
+      "slug": "google/gemini-4-neon",
+      "reasoning": "high",
+      "finish_reason": "stop",
+      "prompt_tokens": 348,
+      "completion_tokens": 21389,
+      "reasoning_tokens": 20088,
+      "actual_api_reported_usd": "0.321879"
+    },
+    {
+      "stage": "machine-only",
+      "model": "Muse Wonder",
+      "slug": "meta/muse-wonder",
+      "reasoning": "max",
+      "finish_reason": "stop",
+      "prompt_tokens": 303,
+      "completion_tokens": 8965,
+      "reasoning_tokens": 7662,
+      "actual_api_reported_usd": "0.180512"
+    },
+    {
+      "stage": "stage-c-official-author",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "reasoning": "low",
+      "finish_reason": "stop",
+      "prompt_tokens": 1499,
+      "completion_tokens": 700,
+      "reasoning_tokens": 0,
+      "actual_api_reported_usd": "0.010746"
+    },
+    {
+      "stage": "stage-c-official-machine",
+      "model": "GPT-6.2 Sol",
+      "slug": "openai/gpt-6.2-sol",
+      "reasoning": "low",
+      "finish_reason": "stop",
+      "prompt_tokens": 1665,
+      "completion_tokens": 1034,
+      "reasoning_tokens": 0,
+      "actual_api_reported_usd": "0.014501"
+    }
+  ]
+}
