@@ -37,6 +37,7 @@ AUTHOR_AUDIO = "https://open.spotify.com/episode/6os4DHI62d5lh7e1c0rz4o"
 MACHINE_AUDIO = "https://open.spotify.com/episode/68bNd2CfZL0c3eTW0LDRsl"
 CSS_V = hashlib.sha256((REPO / "assets" / "styles.css").read_bytes()).hexdigest()[:8]
 JS_V = hashlib.sha256((REPO / "assets" / "site.js").read_bytes()).hexdigest()[:8]
+EDR_CSS_V = hashlib.sha256((REPO / "issues" / "edr-chat.css").read_bytes()).hexdigest()[:8]
 
 AUTHOR_TITLE = 'Why AI Is "GTA 6" for Geezers'
 AUTHOR_DEK = "Forget twitch reflexes and pixelated mayhem. Generative AI has accidentally built the first open-world playground where decades of lived experience are the winning cheat code."
@@ -870,7 +871,7 @@ def development_page() -> str:
   <title>Extended Development Record - {html.escape(AUTHOR_TITLE)}</title>
   <link rel="stylesheet" href="../../../assets/styles.css?v={CSS_V}">
   <link rel="stylesheet" href="../../../assets/sn-header.css">
-  <link rel="stylesheet" href="../../edr-chat.css">
+  <link rel="stylesheet" href="../../edr-chat.css?v={EDR_CSS_V}">
   <script src="../../edr-chat.js" defer></script>
   <script src="../../../assets/site.js?v={JS_V}" defer></script>
   <style>
