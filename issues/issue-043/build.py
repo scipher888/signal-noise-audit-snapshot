@@ -37,6 +37,7 @@ AUTHOR_AUDIO = "https://open.spotify.com/episode/28D9bUeHPJGJnFBviyq0fk"
 MACHINE_AUDIO = "https://open.spotify.com/episode/7qBzJ8lNAvCDNNYrkp8RPJ"
 CSS_V = hashlib.sha256((REPO / "assets" / "styles.css").read_bytes()).hexdigest()[:8]
 JS_V = hashlib.sha256((REPO / "assets" / "site.js").read_bytes()).hexdigest()[:8]
+EDR_CSS_V = hashlib.sha256((REPO / "issues" / "edr-chat.css").read_bytes()).hexdigest()[:8]
 
 AUTHOR_TITLE = "There Is No AI-Proof Career. Take the License Anyway."
 AUTHOR_DEK = "Young people should use regulated work to buy ownership while the window is open, and start now on the parts of a life that no employer can lay off."
@@ -881,7 +882,7 @@ def development_page() -> str:
   <title>Extended Development Record - {html.escape(AUTHOR_TITLE)}</title>
   <link rel="stylesheet" href="../../../assets/styles.css?v={CSS_V}">
   <link rel="stylesheet" href="../../../assets/sn-header.css">
-  <link rel="stylesheet" href="../../edr-chat.css">
+  <link rel="stylesheet" href="../../edr-chat.css?v={EDR_CSS_V}">
   <script src="../../edr-chat.js" defer></script>
   <script src="../../../assets/site.js?v={JS_V}" defer></script>
   <style>
