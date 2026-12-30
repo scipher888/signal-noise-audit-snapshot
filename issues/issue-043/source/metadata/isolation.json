@@ -1,0 +1,103 @@
+{
+  "issue": 43,
+  "date": "2026-12-29",
+  "author_stage": {
+    "issue": 43,
+    "stage": "author",
+    "prompt_sha256": "6d4ad6a4852bb384346d99eadeab80b294de05355baa679597a72f9b8ab2b92a",
+    "messages_per_request": 1,
+    "system_prompt": null,
+    "tools": null,
+    "web_search": null,
+    "provider_fallbacks": false,
+    "included": [
+      "user editorial op-ed template prompt",
+      "author's verbatim human thesis statement",
+      "author's verbatim raw notes extracted from the pre-drafting Gemini brainstorm (Conv 1)",
+      "brief AI-summarized context note of the three structural refinements the author adopted from the brainstorm into the thesis (without unverified third-party statistics)"
+    ],
+    "excluded": [
+      "machine-only question",
+      "machine-only question-refinement transcript (Conv 2)",
+      "other model outputs",
+      "machine essay drafts"
+    ],
+    "runs": [
+      {
+        "label": "claude-opus-5.6",
+        "model": "anthropic/claude-opus-5.6",
+        "reasoning_effort": "high",
+        "max_tokens": 48000
+      },
+      {
+        "label": "gpt-6.3-astra",
+        "model": "openai/gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "max_tokens": 48000
+      },
+      {
+        "label": "gemini-4-neon",
+        "model": "google/gemini-4-neon",
+        "reasoning_effort": "high",
+        "max_tokens": 48000
+      },
+      {
+        "label": "muse-wonder",
+        "model": "meta/muse-wonder",
+        "reasoning_effort": "max",
+        "max_tokens": 32000
+      }
+    ],
+    "created_at_PT": "2026-12-29T11:58:21.813826-08:00"
+  },
+  "machine_stage": {
+    "issue": 43,
+    "stage": "machine",
+    "timestamp_utc": "2026-12-29T19:54:36.128647Z",
+    "prompt_file": "submitted-prompt.md",
+    "prompt_sha256": "0cce14edf7960370c6a32f9f626ade2442fbba1ce20c7d8e6b810ebfc006651e",
+    "messages_per_request": 1,
+    "system_prompt": null,
+    "tools": null,
+    "web_search": null,
+    "provider_fallbacks": false,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "models": [
+      {
+        "slug": "01-claude-opus-5.6",
+        "model": "anthropic/claude-opus-5.6",
+        "reasoning": {
+          "effort": "high"
+        },
+        "max_tokens": 48000
+      },
+      {
+        "slug": "02-gpt-6.3-astra",
+        "model": "openai/gpt-6.3-astra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "max_tokens": 48000
+      },
+      {
+        "slug": "03-gemini-4-neon",
+        "model": "google/gemini-4-neon",
+        "reasoning": {
+          "effort": "high"
+        },
+        "max_tokens": 48000
+      },
+      {
+        "slug": "04-muse-wonder",
+        "model": "meta/muse-wonder",
+        "reasoning": {
+          "effort": "max"
+        },
+        "max_tokens": 32000
+      }
+    ]
+  }
+}
