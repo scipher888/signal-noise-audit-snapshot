@@ -407,8 +407,74 @@ SRC_CSS = (
     ".src-key-h{background:#fbe9d0;color:#7a1f1f;border-left:3px solid #7a1f1f}"
     ".src-key-g{background:#e6ecf3;color:#3d4a5c;border-left:3px solid #3d4a5c}"
     ".src-mix{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}"
-    ".src-g{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;background:#f4f7fb;border-left:3px solid #3d4a5c;padding:.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0}"
+    ".src-mix.src-rich{white-space:normal}"
+    ".src-mix.src-rich h3{margin:1.1rem 0 .45rem;font-size:1.05rem}.src-mix.src-rich h3:first-child{margin-top:0}"
+    ".src-mix.src-rich h4{margin:1rem 0 .35rem;font-size:.96rem}"
+    ".src-mix.src-rich hr{border:0;border-top:1px solid rgba(0,0,0,.12);margin:1rem 0}"
+    ".src-g{white-space:normal;overflow-wrap:anywhere;line-height:1.6;background:#f4f7fb;border-left:3px solid #3d4a5c;padding:.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0}"
+    ".src-g h3{margin:0 0 .5rem;font-size:1rem}.src-g ol{margin:.45rem 0 0 1.25rem;padding:0}.src-g li{margin:.35rem 0}"
 )
+
+
+def _render_inline_src(s: str) -> str:
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*([^*\n]+)\*", r"<em>\1</em>", s)
+    return s
+
+
+def _render_source_md(md: str) -> str:
+    raw_blocks = md.rstrip("\n").split("\n\n")
+    out = []
+    for b in raw_blocks:
+        extra_gap = False
+        if b.startswith("\n"):
+            extra_gap = True
+            b = b[1:]
+        gap_attr = ' data-gap="1"' if extra_gap else ""
+        if b == "---":
+            out.append("<hr>")
+        elif b.startswith("#### "):
+            out.append(f"<h4{gap_attr}>{_render_inline_src(b[5:])}</h4>")
+        elif b.startswith("### "):
+            out.append(f"<h3{gap_attr}>{_render_inline_src(b[4:])}</h3>")
+        else:
+            lines = b.split("\n")
+            list_idx = next((i for i, ln in enumerate(lines) if re.match(r"^\d+\.\s+", ln)), None)
+            if list_idx is not None and all(re.match(r"^\d+\.\s+", ln) for ln in lines[list_idx:]):
+                if list_idx > 0:
+                    pre = "<br>\n".join(_render_inline_src(ln) for ln in lines[:list_idx])
+                    out.append(f"<p{gap_attr}>{pre}</p>")
+                items = "\n".join(
+                    f"<li>{_render_inline_src(re.sub(r'^\\d+\\.\\s+', '', ln))}</li>"
+                    for ln in lines[list_idx:]
+                )
+                out.append(f"<ol>{items}</ol>")
+            else:
+                inner = "<br>\n".join(_render_inline_src(ln) for ln in lines)
+                out.append(f"<p{gap_attr}>{inner}</p>")
+    return "\n".join(out)
+
+
+def _roundtrip_source_md(html_str: str) -> str:
+    tokens = re.findall(r'<(h3|h4|p)( data-gap="1")?>(.*?)</\1>|(<hr>)', html_str, re.S)
+    blocks = []
+    for tag, gap, inner, hr in tokens:
+        if hr:
+            blocks.append("---")
+        else:
+            txt = re.sub(r"<br>\n?", "\n", inner)
+            txt = re.sub(r"<strong>(.*?)</strong>", r"**\1**", txt, flags=re.S)
+            txt = re.sub(r"<em>(.*?)</em>", r"*\1*", txt, flags=re.S)
+            txt = html.unescape(txt)
+            prefix = "\n" if gap else ""
+            if tag == "h3":
+                blocks.append(f"{prefix}### {txt}")
+            elif tag == "h4":
+                blocks.append(f"{prefix}#### {txt}")
+            else:
+                blocks.append(f"{prefix}{txt}")
+    return "\n\n".join(blocks) + "\n"
 
 
 def source_material_html() -> str:
@@ -421,11 +487,11 @@ def source_material_html() -> str:
     )
     return (
         legend
-        + f'<div class="src-mix">{html.escape(text, quote=False)}</div>'
+        + f'<div class="src-mix src-rich">{_render_source_md(text)}</div>'
         + f'<p class="meta">{words(text)} words. Verbatim author turns, typos kept. '
         + f"sha256 of the author&rsquo;s raw notes <code>{SOURCE_MATERIAL_HASH}</code>.</p>"
         + '<p><span class="src-key src-key-g">AI summary</span> Added separately to the offline OpenRouter prompt:</p>'
-        + f'<div class="src-g">{html.escape(ai_ref, quote=False)}</div>'
+        + f'<div class="src-g">{_render_source_md(ai_ref)}</div>'
     )
 
 
@@ -1056,8 +1122,8 @@ def check_pages() -> None:
         plain = _strip_md_for_match(para)
         if plain not in dev_plain:
             raise SystemExit(f"author freeze paragraph missing from development record: {plain[:60]}")
-    mix = re.search(r'<div class="src-mix">(.*?)</div>', dev.split('id="source-material"', 1)[1], re.S).group(1)
-    if html.unescape(re.sub(r"<[^>]+>", "", mix)) != read_src("essays/source-material-PUBLIC.md"):
+    mix = re.search(r'<div class="src-mix src-rich">(.*?)</div>', dev.split('id="source-material"', 1)[1], re.S).group(1)
+    if _roundtrip_source_md(mix) != read_src("essays/source-material-PUBLIC.md"):
         raise SystemExit("source material on development page is not verbatim")
     for anchor in ["conv1-brainstorm", "question-brainstorm", "author-opus", "author-astra", "author-neon", "author-muse", "machine-opus", "machine-astra", "machine-neon", "machine-muse", "machine-question", "revisions", "source-material", "alternatives", "decision", "freeze"]:
         if f'id="{anchor}"' not in dev:
