@@ -446,7 +446,7 @@ def _render_source_md(md: str) -> str:
                     pre = "<br>\n".join(_render_inline_src(ln) for ln in lines[:list_idx])
                     out.append(f"<p{gap_attr}>{pre}</p>")
                 items = "\n".join(
-                    f"<li>{_render_inline_src(re.sub(r'^\\d+\\.\\s+', '', ln))}</li>"
+                    f"<li>{_render_inline_src(re.sub(r'^\d+\.\s+', '', ln))}</li>"
                     for ln in lines[list_idx:]
                 )
                 out.append(f"<ol>{items}</ol>")
